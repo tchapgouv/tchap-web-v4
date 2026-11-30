@@ -1,3 +1,5 @@
+import { CallStore, CallStoreEvent } from "../stores/CallStore";
+import { useEventEmitterState } from "./useEventEmitter";
 import { useAsyncMemo } from "./useAsyncMemo";
 import TchapElementCallSupport, {
     type ElementCallSupportState,
@@ -11,7 +13,11 @@ import TchapElementCallSupport, {
  * the buttons can only disappear once a pm instance has been positively probed.
  */
 export function useElementCallSupport(): ElementCallSupportState {
-    return useAsyncMemo(() => TchapElementCallSupport.getSupportState(), [], {
+    // re-run the check when the RTC transports arrive (they may not be loaded on first render)
+    const transports = useEventEmitterState(CallStore.instance, CallStoreEvent.TransportsUpdated, () =>
+        CallStore.instance.getConfiguredRTCTransports(),
+    );
+    return useAsyncMemo(() => TchapElementCallSupport.getSupportState(), [transports], {
         ecUnblocked: !TchapElementCallSupport.isPersistedBlocked(),
     });
 }

@@ -24,9 +24,7 @@ interface LivekitSfuConfig {
 
 /**
  * Tchap Element Call (LiveKit) support detection.
- *
- * On PM instances (feature_use_ec_in_dm enabled on the homeserver resolved from the user's
- * email), Element Call is only usable if the machine can reach the SFU over WebSocket.
+ * Element Call is only usable if the machine can reach the SFU over WebSocket.
  * A positive result is persisted in localStorage so the room header never flickers: a
  * machine that succeeded once is always considered supported. Negative results are kept
  * in memory only and re-checked on the next app start.
@@ -34,14 +32,24 @@ interface LivekitSfuConfig {
 export default class TchapElementCallSupport {
     private static statePromise: Promise<ElementCallSupportState> | null = null;
     private static pmPromise: Promise<boolean> | null = null;
+    /** Whether the websocket probe actually ran during the last resolution. */
+    private static probeAttempted = false;
 
     /**
      * Resolves once per app session whether the current instance is a PM instance and
      * whether Element Call can be used on this machine.
+     * A negative result caused by the RTC transports not being loaded yet is not cached,
+     * so the next call (e.g. after a TransportsUpdated event) probes again.
      */
     public static getSupportState(): Promise<ElementCallSupportState> {
         if (!TchapElementCallSupport.statePromise) {
-            TchapElementCallSupport.statePromise = TchapElementCallSupport.resolveSupportState();
+            TchapElementCallSupport.probeAttempted = false;
+            TchapElementCallSupport.statePromise = TchapElementCallSupport.resolveSupportState().then((state) => {
+                if (!state.ecUnblocked && !TchapElementCallSupport.probeAttempted) {
+                    TchapElementCallSupport.statePromise = null;
+                }
+                return state;
+            });
         }
         return TchapElementCallSupport.statePromise;
     }
@@ -214,13 +222,18 @@ export default class TchapElementCallSupport {
             return { ecUnblocked: false };
         }
         const result = await TchapElementCallSupport.checkWebsocket(livekitServiceUrl);
+        TchapElementCallSupport.probeAttempted = true;
         const domain = MatrixClientPeg.safeGet().getDomain() ?? "unknown";
         if (!result.ok) {
-            logger.warn(`*** TchapElementCallSupport: websocket check failed (${result.reason}) for ${livekitServiceUrl}`);
+            logger.warn(`TchapElementCallSupport: websocket check failed (${result.reason}) for ${livekitServiceUrl}`);
             // a machine where websockets are blocked stays blocked: persist it so the probe
             // does not run again. network errors are transient and are not persisted.
             if (result.reason === "blocked") {
-                window.localStorage.setItem(TchapElementCallSupport.storageKey(domain), "blocked");
+                try {
+                    window.localStorage.setItem(TchapElementCallSupport.storageKey(domain), "blocked");
+                } catch {
+                    // localStorage unavailable, keep the result in memory only
+                }
             }
             return { ecUnblocked: false };
         }

@@ -1,10 +1,3 @@
-/*
-Copyright 2026 Element Creations Ltd.
-
-SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Commercial
-Please see LICENSE files in the repository root for full details.
-*/
-
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -29,9 +22,11 @@ function resetCaches(): void {
     const caches = TchapElementCallSupport as unknown as {
         statePromise: Promise<ElementCallSupportState> | null;
         pmPromise: Promise<boolean> | null;
+        probeAttempted: boolean;
     };
     caches.statePromise = null;
     caches.pmPromise = null;
+    caches.probeAttempted = false;
 }
 
 /**
@@ -282,6 +277,22 @@ describe("TchapElementCallSupport", () => {
 
             await expect(TchapElementCallSupport.getSupportState()).resolves.toEqual({ ecUnblocked: false });
             expect(fetchMock).not.toHaveBeenCalled();
+        });
+
+        it("re-probes on a pm domain when the livekit service appears after the first attempt", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
+            vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG)));
+            const transportsSpy = vi.mocked(CallStore.instance.getConfiguredRTCTransports);
+            transportsSpy.mockReturnValue([]);
+
+            // transports not loaded yet: negative, but not cached
+            await expect(TchapElementCallSupport.getSupportState()).resolves.toEqual({ ecUnblocked: false });
+
+            transportsSpy.mockReturnValue([{ type: "livekit", livekit_service_url: SERVICE_URL }]);
+            const promise = TchapElementCallSupport.getSupportState();
+            await openConnection();
+            await expect(promise).resolves.toEqual({ ecUnblocked: true });
+            expect(window.localStorage.getItem(STORAGE_KEY)).toBe("true");
         });
     });
 });
