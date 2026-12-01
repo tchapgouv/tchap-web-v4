@@ -58,7 +58,7 @@ import { ElementCallMemberEventType } from "../../../../call-types";
 import { SDKContext } from "../../../../contexts/SDKContext";
 import { SDKContextClass } from "../../../../contexts/SDKContextClass.ts";
 import TchapUIFeature from "../../../..//tchap/util/TchapUIFeature.ts";
-import TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport.ts";
+import * as TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport.ts";
 import TchapRoomUtils from "../../../../tchap/util/TchapRoomUtils.ts";
 import { TchapRoomType } from "../../../../tchap/@types/tchap.ts";
 import Modal from "../../../../Modal.tsx";

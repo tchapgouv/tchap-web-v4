@@ -26,7 +26,7 @@ import type LegacyCallHandler from "../LegacyCallHandler";
 import { CallStore } from "../stores/CallStore";
 import { SDKContextClass } from "../contexts/SDKContextClass";
 import TchapUIFeature from "~tchap-web/src/tchap/util/TchapUIFeature";
-import TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport";
+import * as TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport";
 
 describe("useRoomCall tchap", () => {
     const matrixRTC = createStubMatrixRTC();

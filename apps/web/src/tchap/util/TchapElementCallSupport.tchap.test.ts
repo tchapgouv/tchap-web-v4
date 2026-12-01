@@ -3,9 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type MatrixClient, type Room } from "matrix-js-sdk/src/matrix";
 
-import TchapElementCallSupport, {
-    type ElementCallSupportState,
-} from "./TchapElementCallSupport";
+import * as TchapElementCallSupport from "./TchapElementCallSupport";
 import { mkStubRoom, stubClient } from "test-utils";
 import { MatrixClientPeg } from "~tchap-web/src/MatrixClientPeg";
 import { CallStore } from "~tchap-web/src/stores/CallStore";
@@ -15,16 +13,6 @@ const DOMAIN = "dev02.tchap.incubateur.net";
 const STORAGE_KEY = `tchap:ec_supported:${DOMAIN}`;
 const SERVICE_URL = "https://lk-jwt.example.org";
 const SFU_CONFIG = { url: "wss://sfu.example.org/ws", jwt: "jwt-token" };
-
-/**
- * The class caches its result promises at module level: reset them between tests.
- */
-function resetCaches(): void {
-    const caches = TchapElementCallSupport as unknown as {
-        statePromise: Promise<ElementCallSupportState> | null;
-    };
-    caches.statePromise = null;
-}
 
 /**
  * Minimal controllable WebSocket double.
@@ -94,7 +82,7 @@ describe("TchapElementCallSupport", () => {
         vi.resetAllMocks();
         window.localStorage.clear();
         FakeWebSocket.instances = [];
-        resetCaches();
+        TchapElementCallSupport.clearCache();
     });
 
     describe("getLivekitServiceUrl", () => {
@@ -224,16 +212,28 @@ describe("TchapElementCallSupport", () => {
         });
     });
 
-    describe("clearPersisted", () => {
+    describe("clearCache", () => {
         it("forgets the persisted result of the current homeserver only", () => {
             vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
             window.localStorage.setItem(STORAGE_KEY, persisted("blocked"));
             window.localStorage.setItem("tchap:ec_supported:other.example.org", persisted("blocked"));
 
-            TchapElementCallSupport.clearPersisted();
+            TchapElementCallSupport.clearCache();
 
             expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
             expect(window.localStorage.getItem("tchap:ec_supported:other.example.org")).not.toBeNull();
+        });
+
+        it("forgets the in-memory result", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            window.localStorage.setItem(STORAGE_KEY, persisted("true"));
+            await expect(TchapElementCallSupport.getSupportState()).resolves.toEqual({ ecUnblocked: true });
+
+            TchapElementCallSupport.clearCache();
+            window.localStorage.setItem(STORAGE_KEY, persisted("blocked"));
+
+            await expect(TchapElementCallSupport.getSupportState()).resolves.toEqual({ ecUnblocked: false });
         });
     });
 

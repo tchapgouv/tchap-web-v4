@@ -1,9 +1,8 @@
 import { CallStore, CallStoreEvent } from "../stores/CallStore";
 import { useEventEmitterState } from "./useEventEmitter";
 import { useAsyncMemo } from "./useAsyncMemo";
-import TchapElementCallSupport, {
-    type ElementCallSupportState,
-} from "~tchap-web/src/tchap/util/TchapElementCallSupport";
+import * as TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport";
+import { type ElementCallSupportState } from "~tchap-web/src/tchap/util/TchapElementCallSupport";
 
 /**
  * Whether Element Call (LiveKit) can be used on this machine.
