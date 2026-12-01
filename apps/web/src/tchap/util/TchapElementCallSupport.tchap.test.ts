@@ -9,9 +9,10 @@ import TchapElementCallSupport, {
 import { mkStubRoom, stubClient } from "test-utils";
 import { MatrixClientPeg } from "~tchap-web/src/MatrixClientPeg";
 import { CallStore } from "~tchap-web/src/stores/CallStore";
+import TchapUIFeature from "~tchap-web/src/tchap/util/TchapUIFeature";
 
-const PM_DOMAIN = "dev02.tchap.incubateur.net";
-const STORAGE_KEY = `tchap:ec_supported:${PM_DOMAIN}`;
+const DOMAIN = "dev02.tchap.incubateur.net";
+const STORAGE_KEY = `tchap:ec_supported:${DOMAIN}`;
 const SERVICE_URL = "https://lk-jwt.example.org";
 const SFU_CONFIG = { url: "wss://sfu.example.org/ws", jwt: "jwt-token" };
 
@@ -21,12 +22,8 @@ const SFU_CONFIG = { url: "wss://sfu.example.org/ws", jwt: "jwt-token" };
 function resetCaches(): void {
     const caches = TchapElementCallSupport as unknown as {
         statePromise: Promise<ElementCallSupportState> | null;
-        pmPromise: Promise<boolean> | null;
-        probeAttempted: boolean;
     };
     caches.statePromise = null;
-    caches.pmPromise = null;
-    caches.probeAttempted = false;
 }
 
 /**
@@ -60,6 +57,17 @@ const stubOpenIdToken = (client: MatrixClient): void => {
         matrix_server_name: "example.org",
         expires_in: 3600,
     });
+};
+
+/** The value persisted by the class for a result. */
+const persisted = (result: "true" | "blocked", checkedAt = Date.now()): string =>
+    JSON.stringify({ result, checkedAt });
+
+/** Enables the websocket check on the current homeserver. */
+const enableCheck = (): void => {
+    vi.spyOn(TchapUIFeature, "isFeatureActiveForHomeserver").mockImplementation(
+        (feature) => feature === "feature_ec_websocket_check",
+    );
 };
 
 async function openConnection(): Promise<void> {
@@ -129,6 +137,23 @@ describe("TchapElementCallSupport", () => {
             );
             expect(FakeWebSocket.instances[0].closed).toBe(true);
             expect(vi.mocked(fetchMock).mock.calls[0][0]).toEqual(`${SERVICE_URL}/get_token`);
+            // a joined room, with a dedicated slot so that a real call is never joined
+            const body = JSON.parse(vi.mocked(fetchMock).mock.calls[0][1].body);
+            expect(body.room_id).toEqual("!room:example.org");
+            expect(body.slot_id).toEqual("m.call#connection-test");
+        });
+
+        it("uses a made-up room on the matrix 2.0 endpoint when the user has joined no room", async () => {
+            vi.mocked(client.getRooms).mockReturnValue([]);
+            const fetchMock = vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG));
+            vi.stubGlobal("fetch", fetchMock);
+
+            const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
+            await openConnection();
+
+            await expect(promise).resolves.toEqual({ ok: true });
+            const body = JSON.parse(vi.mocked(fetchMock).mock.calls[0][1].body);
+            expect(body.room_id).toMatch(/^!tchap-connection-test-\w+:/);
         });
 
         it("falls back to the legacy endpoint when the matrix 2.0 endpoint fails", async () => {
@@ -143,6 +168,9 @@ describe("TchapElementCallSupport", () => {
 
             await expect(promise).resolves.toEqual({ ok: true });
             expect(vi.mocked(fetchMock).mock.calls[1][0]).toEqual(`${SERVICE_URL}/sfu/get`);
+            // never a real room: the legacy endpoint would join the room's ongoing call
+            const body = JSON.parse(vi.mocked(fetchMock).mock.calls[1][1].body);
+            expect(body.room).toMatch(/^!tchap-connection-test-\w+:/);
         });
 
         it("reports a network error when the jwt service is unreachable", async () => {
@@ -184,21 +212,28 @@ describe("TchapElementCallSupport", () => {
         });
     });
 
-    describe("isPmInstance", () => {
-        it("detects the pm domain on dev instances", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
-            await expect(TchapElementCallSupport.isPmInstance()).resolves.toBe(true);
+    describe("isWebsocketCheckEnabled", () => {
+        it("is true where the feature_ec_websocket_check feature is active", () => {
+            enableCheck();
+            expect(TchapElementCallSupport.isWebsocketCheckEnabled()).toBe(true);
         });
 
-        it("detects the pm domain on production", async () => {
-            vi.mocked(client.getDomain).mockReturnValue("agent.pm.tchap.gouv.fr");
-            await expect(TchapElementCallSupport.isPmInstance()).resolves.toBe(true);
+        it("is false elsewhere", () => {
+            vi.spyOn(TchapUIFeature, "isFeatureActiveForHomeserver").mockReturnValue(false);
+            expect(TchapElementCallSupport.isWebsocketCheckEnabled()).toBe(false);
         });
+    });
 
-        it("is false on any other domain", async () => {
-            await expect(TchapElementCallSupport.isPmInstance()).resolves.toBe(false);
-            vi.mocked(client.getDomain).mockReturnValue("dev01.tchap.incubateur.net");
-            await expect(TchapElementCallSupport.isPmInstance()).resolves.toBe(false);
+    describe("clearPersisted", () => {
+        it("forgets the persisted result of the current homeserver only", () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            window.localStorage.setItem(STORAGE_KEY, persisted("blocked"));
+            window.localStorage.setItem("tchap:ec_supported:other.example.org", persisted("blocked"));
+
+            TchapElementCallSupport.clearPersisted();
+
+            expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+            expect(window.localStorage.getItem("tchap:ec_supported:other.example.org")).not.toBeNull();
         });
     });
 
@@ -208,7 +243,7 @@ describe("TchapElementCallSupport", () => {
             stubOpenIdToken(client);
         });
 
-        it("allows element call without probing on a non-pm domain", async () => {
+        it("allows element call without probing where the check is disabled", async () => {
             const fetchMock = vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG));
             vi.stubGlobal("fetch", fetchMock);
 
@@ -216,20 +251,22 @@ describe("TchapElementCallSupport", () => {
             expect(fetchMock).not.toHaveBeenCalled();
         });
 
-        it("allows element call on a pm domain when the sfu is reachable and persists the result", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
+        it("allows element call when the sfu is reachable and persists the result", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
             vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG)));
 
             const promise = TchapElementCallSupport.getSupportState();
             await openConnection();
 
             await expect(promise).resolves.toEqual({ ecUnblocked: true });
-            expect(window.localStorage.getItem(STORAGE_KEY)).toBe("true");
+            expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).result).toBe("true");
         });
 
-        it("allows element call on a pm domain without probing when it was persisted", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
-            window.localStorage.setItem(STORAGE_KEY, "true");
+        it("allows element call without probing when it was persisted", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            window.localStorage.setItem(STORAGE_KEY, persisted("true"));
             const fetchMock = vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG));
             vi.stubGlobal("fetch", fetchMock);
 
@@ -237,21 +274,39 @@ describe("TchapElementCallSupport", () => {
             expect(fetchMock).not.toHaveBeenCalled();
         });
 
-        it("blocks element call on a pm domain when the sfu is unreachable and does not persist it", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
+        it("blocks element call when the sfu is unreachable twice and persists it", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
             vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG)));
 
             const promise = TchapElementCallSupport.getSupportState();
             await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
             FakeWebSocket.instances[0].onerror?.();
+            await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(2));
+            FakeWebSocket.instances[1].onerror?.();
 
             await expect(promise).resolves.toEqual({ ecUnblocked: false });
-            expect(window.localStorage.getItem(STORAGE_KEY)).toBe("blocked");
+            expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).result).toBe("blocked");
         });
 
-        it("blocks element call on a pm domain without probing when it was persisted as blocked", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
-            window.localStorage.setItem(STORAGE_KEY, "blocked");
+        it("allows element call when only the second websocket opens", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG)));
+
+            const promise = TchapElementCallSupport.getSupportState();
+            await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
+            FakeWebSocket.instances[0].onerror?.();
+            await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(2));
+            FakeWebSocket.instances[1].onopen?.();
+
+            await expect(promise).resolves.toEqual({ ecUnblocked: true });
+        });
+
+        it("blocks element call without probing when it was persisted as blocked", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            window.localStorage.setItem(STORAGE_KEY, persisted("blocked"));
             const fetchMock = vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG));
             vi.stubGlobal("fetch", fetchMock);
 
@@ -259,8 +314,9 @@ describe("TchapElementCallSupport", () => {
             expect(fetchMock).not.toHaveBeenCalled();
         });
 
-        it("blocks element call on a pm domain when the jwt service is reachable but fails", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
+        it("blocks element call when the jwt service is reachable but fails", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
             const fetchMock = vi.fn().mockResolvedValue(jsonResponse({}, false));
             vi.stubGlobal("fetch", fetchMock);
 
@@ -269,8 +325,65 @@ describe("TchapElementCallSupport", () => {
             expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
         });
 
-        it("blocks element call on a pm domain when no livekit service is configured", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
+        it("keeps a persisted success for 7 days and a blocked state for 1 day", () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            const day = 24 * 60 * 60 * 1000;
+
+            window.localStorage.setItem(STORAGE_KEY, persisted("true", Date.now() - 6 * day));
+            expect(TchapElementCallSupport.isPersistedSupported()).toBe(true);
+            window.localStorage.setItem(STORAGE_KEY, persisted("true", Date.now() - 7 * day - 1));
+            expect(TchapElementCallSupport.isPersistedSupported()).toBe(false);
+
+            window.localStorage.setItem(STORAGE_KEY, persisted("blocked", Date.now() - day + 60_000));
+            expect(TchapElementCallSupport.isPersistedBlocked()).toBe(true);
+            window.localStorage.setItem(STORAGE_KEY, persisted("blocked", Date.now() - day - 1));
+            expect(TchapElementCallSupport.isPersistedBlocked()).toBe(false);
+        });
+
+        it("probes again once a persisted result has expired", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            window.localStorage.setItem(STORAGE_KEY, persisted("blocked", Date.now() - 24 * 60 * 60 * 1000 - 1));
+            vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG)));
+
+            const promise = TchapElementCallSupport.getSupportState();
+            await openConnection();
+
+            await expect(promise).resolves.toEqual({ ecUnblocked: true });
+        });
+
+        it("ignores a value persisted by the previous format", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            window.localStorage.setItem(STORAGE_KEY, "blocked");
+
+            expect(TchapElementCallSupport.isPersistedBlocked()).toBe(false);
+        });
+
+        it("blocks element call, without rejecting, when the check throws", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ url: "not a url", jwt: "jwt" })));
+
+            await expect(TchapElementCallSupport.getSupportState()).resolves.toEqual({ ecUnblocked: false });
+        });
+
+        it("does not cache an unexpected error, and checks again on the next call", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
+            const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ url: "not a url", jwt: "jwt" }));
+            vi.stubGlobal("fetch", fetchMock);
+            await expect(TchapElementCallSupport.getSupportState()).resolves.toEqual({ ecUnblocked: false });
+
+            fetchMock.mockResolvedValue(jsonResponse(SFU_CONFIG));
+            const promise = TchapElementCallSupport.getSupportState();
+            await openConnection();
+            await expect(promise).resolves.toEqual({ ecUnblocked: true });
+        });
+
+        it("blocks element call when no livekit service is configured", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
             const fetchMock = vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG));
             vi.stubGlobal("fetch", fetchMock);
             vi.mocked(CallStore.instance.getConfiguredRTCTransports).mockReturnValue([]);
@@ -279,8 +392,9 @@ describe("TchapElementCallSupport", () => {
             expect(fetchMock).not.toHaveBeenCalled();
         });
 
-        it("re-probes on a pm domain when the livekit service appears after the first attempt", async () => {
-            vi.mocked(client.getDomain).mockReturnValue(PM_DOMAIN);
+        it("re-probes when the livekit service appears after the first attempt", async () => {
+            vi.mocked(client.getDomain).mockReturnValue(DOMAIN);
+            enableCheck();
             vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(SFU_CONFIG)));
             const transportsSpy = vi.mocked(CallStore.instance.getConfiguredRTCTransports);
             transportsSpy.mockReturnValue([]);
@@ -292,7 +406,7 @@ describe("TchapElementCallSupport", () => {
             const promise = TchapElementCallSupport.getSupportState();
             await openConnection();
             await expect(promise).resolves.toEqual({ ecUnblocked: true });
-            expect(window.localStorage.getItem(STORAGE_KEY)).toBe("true");
+            expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!).result).toBe("true");
         });
     });
 });

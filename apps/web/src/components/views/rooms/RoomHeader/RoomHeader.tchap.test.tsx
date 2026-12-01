@@ -131,10 +131,10 @@ describe("RoomHeader", () => {
             roomViewStore: mockRoomViewStore,
         } as unknown as RoomContextType;
 
-        vi.spyOn(
-            TchapUIFeature,
-            "isFeatureActiveForHomeserver",
-        ).mockReturnValue(true);
+        // all tchap features are active, except the websocket check which has its own tests below
+        vi.spyOn(TchapUIFeature, "isFeatureActiveForHomeserver").mockImplementation(
+            (feature) => feature !== "feature_ec_websocket_check",
+        );
 
         // make calls work
         vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation((key) => {
@@ -684,7 +684,7 @@ describe("RoomHeader", () => {
         describe("element call websocket support", () => {
             /**
              * Stubs the element call support detection: true if the sfu websocket is reachable
-             * on a pm instance, and always true on other instances.
+             * where the websocket check is enabled, and always true elsewhere.
              */
             const mockElementCallSupport = (ecUnblocked: boolean): void => {
                 vi.spyOn(TchapElementCallSupport, "isPersistedSupported").mockReturnValue(ecUnblocked);

@@ -132,7 +132,7 @@ export const useRoomCall = (
     }, []);
     const useElementCallExclusively = !enableLegacyCallsVoip || sdkConfigEcOnly;
 
-    // :TCHAP: on PM instances, Element Call is only usable if the SFU websocket is reachable
+    // :TCHAP: where the websocket check is enabled, Element Call is only usable if the SFU websocket is reachable
     const { ecUnblocked } = useElementCallSupport();
     // end :TCHAP:
 

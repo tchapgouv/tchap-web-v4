@@ -134,6 +134,7 @@
         "feature_screenshare_call": ["*"],
         "feature_create_room_non_encrypted": ["*"],
         "feature_use_ec_in_dm": ["*"],
+        "feature_ec_websocket_check": ["dev02.tchap.incubateur.net"],
         "feature_red_list": ["*"],
         "feature_qrcode_login": ["*"]
     },

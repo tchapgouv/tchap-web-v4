@@ -325,7 +325,7 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
 
     // :TCHAP:
     const { currentRoomType }  = useTchapRoom(room);
-    // on PM instances, the group call button is only shown if the SFU websocket is reachable
+    // where the websocket check is enabled, the group call button is only shown if the SFU websocket is reachable
     const { ecUnblocked } = useElementCallSupport();
 
     return (

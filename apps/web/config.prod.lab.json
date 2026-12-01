@@ -241,6 +241,7 @@
             "agent.social.tchap.gouv.fr",
             "agent.ssi.tchap.gouv.fr"
         ],
+        "feature_ec_websocket_check": ["agent.pm.tchap.gouv.fr"],
         "feature_red_list": ["*"],
         "feature_qrcode_login": []
     },

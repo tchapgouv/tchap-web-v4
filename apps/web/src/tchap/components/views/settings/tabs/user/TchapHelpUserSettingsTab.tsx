@@ -29,6 +29,7 @@ import CopyableText from "~tchap-web/src/components/views/elements/CopyableText"
 import ExternalLink from "~tchap-web/src/components/views/elements/ExternalLink";
 import MatrixClientContext from "~tchap-web/src/contexts/MatrixClientContext";
 import { Button } from "@vector-im/compound-web";
+import TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport";
 
 interface IProps {
     closeSettingsFn: () => void;
@@ -88,6 +89,8 @@ export default class HelpUserSettingsTab extends React.Component<IProps, IState>
         // Dev note: please keep this log line, it's useful when troubleshooting a MatrixClient suddenly
         // stopping in the middle of the logs.
         logger.log("Clear cache & reload clicked");
+        // forget the Element Call websocket check result, it is checked again after the reload
+        TchapElementCallSupport.clearPersisted();
         this.context.stopClient();
         this.context.store.deleteAllData().then(() => {
             PlatformPeg.get()?.reload();

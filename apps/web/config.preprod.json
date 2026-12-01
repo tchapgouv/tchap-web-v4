@@ -130,6 +130,7 @@
         "feature_create_room_non_encrypted": ["*"],
         "feature_use_ec_in_dm": ["*"],
         "feature_red_list": ["*"],
+        "feature_ec_websocket_check": ["*"],
         "feature_qrcode_login": []
     },
     "tchap_desktop": {
