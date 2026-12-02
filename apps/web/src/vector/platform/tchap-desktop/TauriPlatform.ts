@@ -8,8 +8,15 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 import { onOpenUrl } from '@tauri-apps/plugin-deep-link';
 import { attachLogger, LogLevel } from '@tauri-apps/plugin-log';
 import { secureRandomString } from 'matrix-js-sdk/src/randomstring';
-import { type MatrixEvent, type Room, type MatrixClient, type SSOAction, type OAuthRegistrationRequest } from 'matrix-js-sdk/src/matrix';
-import { isPermissionGranted, requestPermission } from '@tauri-apps/plugin-notification';
+import { MatrixEventEvent, type MatrixEvent, type Room, type MatrixClient, type SSOAction, type OAuthRegistrationRequest } from 'matrix-js-sdk/src/matrix';
+import {
+    cancel,
+    isPermissionGranted,
+    onAction as onNotificationAction,
+    requestPermission,
+    sendNotification,
+    type ActionPerformed,
+} from '@tauri-apps/plugin-notification';
 import { encodeParams } from 'matrix-js-sdk/src/utils';
 import { resolveResource } from '@tauri-apps/api/path';
 
@@ -30,6 +37,7 @@ import Spinner from '~tchap-web/src/components/views/elements/Spinner';
 import { hideToast as hideUpdateToast, showToast as showUpdateToast} from '~tchap-web/src/toasts/UpdateToast';
 import { type CheckUpdatesPayload } from '~tchap-web/src/dispatcher/payloads/CheckUpdatesPayload';
 import { Action } from '~tchap-web/src/dispatcher/actions';
+import { type ViewRoomPayload } from '~tchap-web/src/dispatcher/payloads/ViewRoomPayload';
 
 // const SSO_ID_KEY = "tchap-desktop-ssoid";
 const POKE_RATE_MS = 10 * 60 * 1000; // Check every 10min for a new update
@@ -68,6 +76,8 @@ export default class TauriPlatform extends BasePlatform {
 
     // this is the opaque token we pass to the HS which when we get it in our callback we can resolve to a profile
     private readonly ssoID: string = secureRandomString(32);
+    // incremented per sent notification; the plugin references notifications by this id, e.g. to cancel them
+    private notificationIdCounter = 0;
     public constructor() {
         super();
 
@@ -84,6 +94,33 @@ export default class TauriPlatform extends BasePlatform {
         this.checkDeepLinkOpen();
 
         this.onDownloadFinish();
+
+        this.registerOnNotificationAction();
+    }
+
+    private registerOnNotificationAction(): void {
+        // on desktop, clicks are only reported for notifications sent while a listener exists,
+        // so this must be registered at startup, before any sendNotification call
+        onNotificationAction((action: ActionPerformed) => {
+            // "tap" is a click on the notification itself, as opposed to one of its action buttons
+            if (action.actionId !== "tap") return;
+
+            const extra = action.notification?.extra;
+            const roomId = extra?.["roomId"];
+            if (typeof roomId !== "string") return;
+
+            const payload: ViewRoomPayload = {
+                action: Action.ViewRoom,
+                room_id: roomId,
+                metricsTrigger: "Notification",
+            };
+            const eventId = extra?.["eventId"];
+            if (typeof eventId === "string") payload.event_id = eventId;
+
+            getCurrentWindow().show();
+            dis.dispatch(payload);
+            getCurrentWindow().show();
+        }).catch((e) => logger.warn("[Tauri] Cannot listen to notification actions", e));
     }
 
     // Tauri logs -> console, recorded by rageshake
@@ -457,7 +494,7 @@ export default class TauriPlatform extends BasePlatform {
         avatarUrl: string,
         room: Room,
         ev?: MatrixEvent,
-    ): Notification {
+    ): Notification | null {
         // GNOME notification spec parses HTML tags for styling...
         // Electron Docs state all supported linux notification systems follow this markup spec
         // https://github.com/electron/electron/blob/master/docs/tutorial/desktop-environment-integration.md#linux
@@ -468,14 +505,31 @@ export default class TauriPlatform extends BasePlatform {
             msg = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
-        const notification = super.displayNotification(title, msg, avatarUrl, room, ev);
+        this.notificationIdCounter = (this.notificationIdCounter + 1) % 0x80000000;
+        const notificationId = this.notificationIdCounter;
 
-        const handler = notification.onclick as () => void;
-        notification.onclick = (): void => {
-            getCurrentWindow().show();
-            handler?.();
-        };
-        return notification;
+        sendNotification({
+            id: notificationId,
+            title,
+            body: msg,
+            silent: true, // we play our own sounds
+            ...(avatarUrl ? { icon: avatarUrl } : {}),
+            // read back by the onAction listener to open the right room when the notification is clicked
+            extra: {
+                roomId: room.roomId,
+                eventId: ev?.getThread() ? ev.getId() : undefined,
+            },
+        });
+
+        if (ev) {
+            // Clear the notification from a redacted event, like the base implementation does with close()
+            ev.once(MatrixEventEvent.BeforeRedaction, () => {
+                void cancel([notificationId]);
+            });
+        }
+
+        // plugin notifications have no web Notification handle; clicks are handled by registerOnNotificationAction
+        return null;
     }
 
     public async loudNotification(ev: MatrixEvent, room: Room): Promise<void> {

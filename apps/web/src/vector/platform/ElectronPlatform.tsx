@@ -335,7 +335,7 @@ export default class ElectronPlatform extends BasePlatform {
         avatarUrl: string,
         room: Room,
         ev?: MatrixEvent,
-    ): Notification {
+    ): Notification | null {
         // GNOME notification spec parses HTML tags for styling...
         // Electron Docs state all supported linux notification systems follow this markup spec
         // https://github.com/electron/electron/blob/master/docs/tutorial/desktop-environment-integration.md#linux
@@ -347,6 +347,7 @@ export default class ElectronPlatform extends BasePlatform {
         }
 
         const notification = super.displayNotification(title, msg, avatarUrl, room, ev);
+        if (!notification) return null;
 
         const handler = notification.onclick as () => void;
         notification.onclick = (): void => {
