@@ -228,6 +228,17 @@ describe("TchapElementCallSupport", () => {
             await expect(promise).resolves.toEqual({ ecUnblocked: true });
         });
 
+        it("checks again after a reset", async () => {
+            enableCheck();
+            const promise = TchapElementCallSupport.getSupportState();
+            await receiveMessage();
+            await promise;
+
+            TchapElementCallSupport.resetSupportState();
+            void TchapElementCallSupport.getSupportState();
+            await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(2));
+        });
+
         it("checks again when the livekit service appears after the first attempt", async () => {
             enableCheck();
             const transportsSpy = vi.mocked(CallStore.instance.getConfiguredRTCTransports);

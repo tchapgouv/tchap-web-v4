@@ -8,7 +8,8 @@ Please see LICENSE files in the repository root for full details.
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { renderHook, waitFor } from "test-utils-rtl";
+import { act, renderHook, waitFor } from "test-utils-rtl";
+import { ClientEvent, SyncState } from "matrix-js-sdk/src/matrix";
 import {
     createStubMatrixRTC,
     getMockClientWithEventEmitter,
@@ -108,6 +109,27 @@ describe("useRoomCall tchap", () => {
             await waitFor(() => expect(result.current.callOptions).toEqual([PlatformCallType.LegacyCall]));
             expect(result.current.showVoiceCallButton).toBe(true);
             expect(result.current.showVideoCallButton).toBe(true);
+        });
+
+        it("checks again when the sync is back after a disconnection", async () => {
+            mockElementCallSupport(false);
+            const { result } = render();
+            await waitFor(() => expect(result.current.callOptions).toEqual([PlatformCallType.LegacyCall]));
+
+            const resetSpy = vi.spyOn(TchapElementCallSupport, "resetSupportState").mockReturnValue();
+            mockElementCallSupport(true);
+            act(() => {
+                client.emit(ClientEvent.Sync, SyncState.Syncing, SyncState.Prepared);
+                client.emit(ClientEvent.Sync, SyncState.Syncing, SyncState.Syncing);
+                client.emit(ClientEvent.Sync, SyncState.Error, SyncState.Syncing);
+            });
+            expect(resetSpy).not.toHaveBeenCalled();
+
+            act(() => {
+                client.emit(ClientEvent.Sync, SyncState.Syncing, SyncState.Error);
+            });
+            expect(resetSpy).toHaveBeenCalledTimes(1);
+            await waitFor(() => expect(result.current.callOptions).toEqual([PlatformCallType.ElementCall]));
         });
 
         it("falls back to legacy call when feature_use_ec_in_dm is disabled", async () => {

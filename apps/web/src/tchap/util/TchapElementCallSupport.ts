@@ -4,7 +4,7 @@
  * On homeservers listed in the `feature_ec_websocket_check` tchap feature, Element Call
  * is only usable if the network lets WebSockets through, which is checked against the
  * `/ws_check` endpoint of the LiveKit JWT service.
- * The result is kept in memory: it is checked again when the app is reloaded.
+ * The result is kept in memory: it is checked again when the app is reloaded or reconnected.
  */
 
 import { type MatrixClient } from "matrix-js-sdk/src/matrix";
@@ -29,7 +29,7 @@ export interface ElementCallSupportState {
 const stateByClient = new WeakMap<MatrixClient, Promise<ElementCallSupportState>>();
 
 /**
- * Resolves once per app session whether Element Call can be used on this machine.
+ * Resolves once, until it is reset, whether Element Call can be used on this machine.
  * When there is no answer yet (RTC transports not loaded, unexpected error), Element Call
  * is blocked and nothing is cached, so the next call (e.g. after a TransportsUpdated event)
  * checks again.
@@ -50,6 +50,11 @@ export function getSupportState(): Promise<ElementCallSupportState> {
         stateByClient.set(client, statePromise);
     }
     return statePromise;
+}
+
+/** Forgets the result, so the next call checks again. */
+export function resetSupportState(): void {
+    stateByClient.delete(MatrixClientPeg.safeGet());
 }
 
 /**

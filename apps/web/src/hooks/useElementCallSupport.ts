@@ -1,5 +1,9 @@
+import { useState } from "react";
+import { ClientEvent, SyncState } from "matrix-js-sdk/src/matrix";
+
+import { useMatrixClientContext } from "../contexts/MatrixClientContext";
 import { CallStore, CallStoreEvent } from "../stores/CallStore";
-import { useEventEmitterState } from "./useEventEmitter";
+import { useEventEmitter, useEventEmitterState } from "./useEventEmitter";
 import { useAsyncMemo } from "./useAsyncMemo";
 import * as TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport";
 import { type ElementCallSupportState } from "~tchap-web/src/tchap/util/TchapElementCallSupport";
@@ -13,7 +17,16 @@ export function useElementCallSupport(): ElementCallSupportState {
     const transports = useEventEmitterState(CallStore.instance, CallStoreEvent.TransportsUpdated, () =>
         CallStore.instance.getConfiguredRTCTransports(),
     );
-    return useAsyncMemo(() => TchapElementCallSupport.getSupportState(), [transports], {
+    // and when the sync is back after a disconnection, as the network may have changed
+    const [reconnectedAt, setReconnectedAt] = useState<number>();
+    useEventEmitter(useMatrixClientContext(), ClientEvent.Sync, (state: SyncState, prevState: SyncState) => {
+        const wasDisconnected = [SyncState.Reconnecting, SyncState.Error, SyncState.Catchup].includes(prevState);
+        if (state === SyncState.Syncing && wasDisconnected) {
+            TchapElementCallSupport.resetSupportState();
+            setReconnectedAt(Date.now());
+        }
+    });
+    return useAsyncMemo(() => TchapElementCallSupport.getSupportState(), [transports, reconnectedAt], {
         ecUnblocked: !TchapElementCallSupport.isWebsocketCheckEnabled(),
     });
 }
