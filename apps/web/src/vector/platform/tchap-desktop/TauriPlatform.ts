@@ -102,6 +102,7 @@ export default class TauriPlatform extends BasePlatform {
         // on desktop, clicks are only reported for notifications sent while a listener exists,
         // so this must be registered at startup, before any sendNotification call
         onNotificationAction((action: ActionPerformed) => {
+            logger.info("[Tauri] in onNotificationAction", action);
             // "tap" is a click on the notification itself, as opposed to one of its action buttons
             if (action.actionId !== "tap") return;
             const { roomId, eventId } = action.notification?.extra ?? {};
@@ -500,7 +501,7 @@ export default class TauriPlatform extends BasePlatform {
         if (navigator.userAgent.includes("Linux")) {
             msg = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
-
+        logger.info("[Tauri] should display notification", msg, ev)
         this.notificationIdCounter = (this.notificationIdCounter + 1) % 0x80000000;
         const notificationId = this.notificationIdCounter;
 
