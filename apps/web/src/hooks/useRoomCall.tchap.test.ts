@@ -58,7 +58,6 @@ describe("useRoomCall tchap", () => {
      * Stubs the element call support detection: true if the sfu websocket is reachable.
      */
     const mockElementCallSupport = (ecUnblocked: boolean): void => {
-        vi.spyOn(TchapElementCallSupport, "isPersistedSupported").mockReturnValue(ecUnblocked);
         vi.spyOn(TchapElementCallSupport, "getSupportState").mockResolvedValue({ ecUnblocked });
     };
 

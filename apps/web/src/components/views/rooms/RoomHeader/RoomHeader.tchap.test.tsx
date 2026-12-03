@@ -687,7 +687,6 @@ describe("RoomHeader", () => {
              * where the websocket check is enabled, and always true elsewhere.
              */
             const mockElementCallSupport = (ecUnblocked: boolean): void => {
-                vi.spyOn(TchapElementCallSupport, "isPersistedSupported").mockReturnValue(ecUnblocked);
                 vi.spyOn(TchapElementCallSupport, "getSupportState").mockResolvedValue({ ecUnblocked });
             };
 
