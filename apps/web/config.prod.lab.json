@@ -243,7 +243,8 @@
         ],
         "feature_ec_websocket_check": ["agent.pm.tchap.gouv.fr"],
         "feature_red_list": ["*"],
-        "feature_qrcode_login": []
+        "feature_qrcode_login": [],
+        "new_support_tool": []
     },
     "map_style_url": "https://openmaptiles.data.gouv.fr/styles/osm-bright/style.json",
     "posthog": {

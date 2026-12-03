@@ -131,7 +131,8 @@
         "feature_use_ec_in_dm": ["*"],
         "feature_red_list": ["*"],
         "feature_ec_websocket_check": ["*"],
-        "feature_qrcode_login": []
+        "feature_qrcode_login": [],
+        "new_support_tool": []
     },
     "tchap_desktop": {
         "deep_link_scheme": "tchap-preprod"
