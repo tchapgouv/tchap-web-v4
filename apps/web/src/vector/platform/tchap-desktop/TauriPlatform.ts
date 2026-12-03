@@ -104,22 +104,18 @@ export default class TauriPlatform extends BasePlatform {
         onNotificationAction((action: ActionPerformed) => {
             // "tap" is a click on the notification itself, as opposed to one of its action buttons
             if (action.actionId !== "tap") return;
-
-            const extra = action.notification?.extra;
-            const roomId = extra?.["roomId"];
+            const { roomId, eventId } = action.notification?.extra ?? {};
+            
             if (typeof roomId !== "string") return;
 
-            const payload: ViewRoomPayload = {
+            dis.dispatch<ViewRoomPayload>({
                 action: Action.ViewRoom,
                 room_id: roomId,
                 metricsTrigger: "Notification",
-            };
-            const eventId = extra?.["eventId"];
-            if (typeof eventId === "string") payload.event_id = eventId;
-
+                ...(typeof eventId === "string" ? { event_id: eventId } : {}),
+            });
             getCurrentWindow().show();
-            dis.dispatch(payload);
-            getCurrentWindow().show();
+            getCurrentWindow().setFocus();
         }).catch((e) => logger.warn("[Tauri] Cannot listen to notification actions", e));
     }
 
