@@ -1,7 +1,7 @@
 {
     "name": "tchap-web",
     "productName": "Tchap",
-    "version": "4.23.1",
+    "version": "4.24.0-rc.1",
     "version-element-web": "1.12.33",
     "description": "Tchap: la messagerie instantanée du secteur public",
     "author": "DINUM",
