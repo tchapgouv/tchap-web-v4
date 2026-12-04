@@ -20,8 +20,6 @@ const WEBSOCKET_CHECK_TIMEOUT_MS = 15_000;
 // the subprotocol of the `/ws_check` endpoint
 const WS_CHECK_PROTOCOL = "tchap.ws_check";
 
-export type WebsocketCheckResult = "ok" | "failed" | "timeout";
-
 export interface ElementCallSupportState {
     ecUnblocked: boolean;
 }
@@ -83,7 +81,7 @@ export function getLivekitServiceUrl(): string | undefined {
  * Opens a WebSocket to the `/ws_check` endpoint of the LiveKit JWT service and waits for its "ok":
  * Any other answer is a failure, as it may not come from the service.
  */
-export async function checkWebsocket(livekitServiceUrl: string): Promise<WebsocketCheckResult> {
+export async function checkWebsocket(livekitServiceUrl: string): Promise<boolean> {
     const serviceUrl = livekitServiceUrl.replace(/^http/, "ws").replace(/\/$/, "");
     const client = MatrixClientPeg.safeGet();
     const { access_token, matrix_server_name } = await client.getOpenIdToken();
@@ -92,18 +90,18 @@ export async function checkWebsocket(livekitServiceUrl: string): Promise<Websock
     return new Promise((resolve) => {
         // the access token goes as a subprotocol, to keep it out of logged URLs
         const ws = new WebSocket(`${serviceUrl}/ws_check?${params}`, [WS_CHECK_PROTOCOL, access_token]);
-        const finish = (result: WebsocketCheckResult): void => {
+        const finish = (ok: boolean): void => {
             clearTimeout(timeout);
             ws.onmessage = null;
             ws.onerror = null;
             ws.onclose = null;
             ws.close();
-            resolve(result);
+            resolve(ok);
         };
-        const timeout = setTimeout(() => finish("timeout"), WEBSOCKET_CHECK_TIMEOUT_MS);
-        ws.onmessage = ({ data }) => finish(data === "ok" ? "ok" : "failed");
-        ws.onerror = () => finish("failed");
-        ws.onclose = () => finish("failed");
+        const timeout = setTimeout(() => finish(false), WEBSOCKET_CHECK_TIMEOUT_MS);
+        ws.onmessage = ({ data }) => finish(data === "ok");
+        ws.onerror = () => finish(false);
+        ws.onclose = () => finish(false);
     });
 }
 
@@ -118,14 +116,9 @@ async function resolveSupportState(): Promise<ElementCallSupportState | null> {
         logger.warn("TchapElementCallSupport: no LiveKit service url configured yet");
         return null;
     }
-    let result = await checkWebsocket(livekitServiceUrl);
-    if (result === "failed") {
-        // a second attempt covers Firefox behind some proxies, where the first websocket fails
-        // (Visio works around it the same way)
-        result = await checkWebsocket(livekitServiceUrl);
-    }
-    if (result !== "ok") {
-        logger.warn(`TchapElementCallSupport: websocket check ${result} for ${livekitServiceUrl}`);
-    }
-    return { ecUnblocked: result === "ok" };
+    // a second attempt covers Firefox behind some proxies, where the first websocket fails
+    // (Visio works around it the same way)
+    const websocketCheckPassed = (await checkWebsocket(livekitServiceUrl)) || (await checkWebsocket(livekitServiceUrl));
+    if (!websocketCheckPassed) logger.warn(`TchapElementCallSupport: websocket check failed for ${livekitServiceUrl}`);
+    return { ecUnblocked: websocketCheckPassed };
 }

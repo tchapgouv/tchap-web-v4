@@ -96,7 +96,7 @@ describe("TchapElementCallSupport", () => {
             const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
             await receiveMessage();
 
-            await expect(promise).resolves.toEqual("ok");
+            await expect(promise).resolves.toBe(true);
             const url = new URL(FakeWebSocket.instances[0].url);
             expect(url.origin + url.pathname).toEqual("wss://lk-jwt.example.org/ws_check");
             expect(Object.fromEntries(url.searchParams)).toEqual({
@@ -111,7 +111,7 @@ describe("TchapElementCallSupport", () => {
             const promise = TchapElementCallSupport.checkWebsocket("https://rtc.example.org/livekit/jwt/");
             await receiveMessage();
 
-            await expect(promise).resolves.toEqual("ok");
+            await expect(promise).resolves.toBe(true);
             expect(FakeWebSocket.instances[0].url).toMatch(/^wss:\/\/rtc\.example\.org\/livekit\/jwt\/ws_check\?/);
         });
 
@@ -120,24 +120,24 @@ describe("TchapElementCallSupport", () => {
             await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
             FakeWebSocket.instances[0][event]?.();
 
-            await expect(promise).resolves.toEqual("failed");
+            await expect(promise).resolves.toBe(false);
         });
 
         it.each(["unauthorized", "<html>blocked</html>", ""])("fails on any other answer: %j", async (answer) => {
             const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
             await receiveMessage(answer);
 
-            await expect(promise).resolves.toEqual("failed");
+            await expect(promise).resolves.toBe(false);
         });
 
-        it("times out when no answer is received", async () => {
+        it("fails when no answer is received in time", async () => {
             vi.useFakeTimers();
 
             try {
                 const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
                 await vi.advanceTimersByTimeAsync(15_000);
 
-                await expect(promise).resolves.toEqual("timeout");
+                await expect(promise).resolves.toBe(false);
                 expect(FakeWebSocket.instances[0].closed).toBe(true);
             } finally {
                 vi.useRealTimers();
