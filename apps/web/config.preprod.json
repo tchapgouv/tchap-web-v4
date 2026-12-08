@@ -134,7 +134,7 @@
         "feature_qrcode_login": [],
         "new_support_tool": []
     },
-    "tchap_ec_websocket_check_url": "",
+    "tchap_ec_websocket_check_url": "https://livekit-jwt.tchap.incubateur.net/ws_check",
     "tchap_desktop": {
         "deep_link_scheme": "tchap-preprod"
     },
