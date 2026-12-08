@@ -257,8 +257,7 @@
         ],
         "feature_ec_websocket_check": ["agent.pm.tchap.gouv.fr"],
         "feature_red_list": ["*"],
-        "feature_qrcode_login": [],
-        "new_support_tool": ["*"]
+        "feature_qrcode_login": []
     },
     "tchap_desktop": {
         "deep_link_scheme": "tchap"
