@@ -3,7 +3,7 @@
  *
  * On homeservers listed in the `feature_ec_websocket_check` tchap feature, Element Call
  * is only usable if the network lets WebSockets through, which is checked against the
- * `/ws_check` endpoint of the LiveKit JWT service.
+ * against the URL set in `tchap_ec_websocket_check_url`, or `/ws_check` endpoint of the LiveKit JWT service.
  * The result is kept in memory: it is checked again when the app is reloaded or reconnected.
  */
 
@@ -11,6 +11,7 @@ import { type MatrixClient } from "matrix-js-sdk/src/matrix";
 import { logger } from "matrix-js-sdk/src/logger";
 
 import { MatrixClientPeg } from "~tchap-web/src/MatrixClientPeg";
+import SdkConfig from "~tchap-web/src/SdkConfig";
 import { CallStore } from "~tchap-web/src/stores/CallStore";
 import TchapUIFeature from "~tchap-web/src/tchap/util/TchapUIFeature";
 
@@ -78,18 +79,28 @@ export function getLivekitServiceUrl(): string | undefined {
 }
 
 /**
- * Opens a WebSocket to the `/ws_check` endpoint of the LiveKit JWT service and waits for its "ok":
+ * The URL of the websocket check: `tchap_ec_websocket_check_url` if set, otherwise the `/ws_check`
+ * endpoint of the LiveKit JWT service, if any.
+ */
+export function getWebsocketCheckUrl(): string | undefined {
+    const configuredUrl = SdkConfig.get("tchap_ec_websocket_check_url");
+    if (configuredUrl) return configuredUrl;
+    const livekitServiceUrl = getLivekitServiceUrl();
+    return livekitServiceUrl && `${livekitServiceUrl.replace(/\/$/, "")}/ws_check`;
+}
+
+/**
+ * Opens a WebSocket to the websocket check URL and waits for its "ok":
  * Any other answer is a failure, as it may not come from the service.
  */
-export async function checkWebsocket(livekitServiceUrl: string): Promise<boolean> {
-    const serviceUrl = livekitServiceUrl.replace(/^http/, "ws").replace(/\/$/, "");
+export async function checkWebsocket(checkUrl: string): Promise<boolean> {
     const client = MatrixClientPeg.safeGet();
     const { access_token, matrix_server_name } = await client.getOpenIdToken();
     const params = new URLSearchParams({ matrix_server_name, claimed_user_id: client.getSafeUserId() });
 
     return new Promise((resolve) => {
         // the access token goes as a subprotocol, to keep it out of logged URLs
-        const ws = new WebSocket(`${serviceUrl}/ws_check?${params}`, [WS_CHECK_PROTOCOL, access_token]);
+        const ws = new WebSocket(`${checkUrl.replace(/^http/, "ws")}?${params}`, [WS_CHECK_PROTOCOL, access_token]);
         const finish = (ok: boolean): void => {
             clearTimeout(timeout);
             ws.onmessage = null;
@@ -110,15 +121,15 @@ async function resolveSupportState(): Promise<ElementCallSupportState | null> {
     if (!isWebsocketCheckEnabled()) return { ecUnblocked: true };
     logger.warn('isWebsocketCheckEnabled: true');
 
-    const livekitServiceUrl = getLivekitServiceUrl();
-    if (!livekitServiceUrl) {
+    const checkUrl = getWebsocketCheckUrl();
+    if (!checkUrl) {
         // the transports may not be loaded yet
-        logger.warn("TchapElementCallSupport: no LiveKit service url configured yet");
+        logger.warn("TchapElementCallSupport: no websocket check url configured yet");
         return null;
     }
     // a second attempt covers Firefox behind some proxies, where the first websocket fails
     // (Visio works around it the same way)
-    const websocketCheckPassed = (await checkWebsocket(livekitServiceUrl)) || (await checkWebsocket(livekitServiceUrl));
-    if (!websocketCheckPassed) logger.warn(`TchapElementCallSupport: websocket check failed for ${livekitServiceUrl}`);
+    const websocketCheckPassed = (await checkWebsocket(checkUrl)) || (await checkWebsocket(checkUrl));
+    if (!websocketCheckPassed) logger.warn(`TchapElementCallSupport: websocket check failed for ${checkUrl}`);
     return { ecUnblocked: websocketCheckPassed };
 }

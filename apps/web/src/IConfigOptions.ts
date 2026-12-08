@@ -26,6 +26,8 @@ export interface ConfigOptions extends WebConfigJson {
     tchap_desktop: {
         deep_link_scheme: string
     };
+    // full url checked by feature_ec_websocket_check (e.g. https://example.org/ws_check), instead of LiveKit's
+    tchap_ec_websocket_check_url?: string;
     // end :TCHAP:
     /**
      * This is not a real config field, we're just abusing the config structure to pass around a validated server config

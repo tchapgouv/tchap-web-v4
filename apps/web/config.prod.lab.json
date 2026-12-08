@@ -246,6 +246,7 @@
         "feature_qrcode_login": [],
         "new_support_tool": []
     },
+    "tchap_ec_websocket_check_url": "",
     "map_style_url": "https://openmaptiles.data.gouv.fr/styles/osm-bright/style.json",
     "posthog": {
         "project_api_key": "phc_gm2O25mu8NTQtKpozdoVwZCixWqdq7PUHLLjDNDzVIe",

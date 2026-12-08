@@ -246,6 +246,7 @@
         "feature_qrcode_login": [],
         "new_support_tool": []
     },
+    "tchap_ec_websocket_check_url": "",
     "tchap_desktop": {
         "deep_link_scheme": "tchap"
     },
