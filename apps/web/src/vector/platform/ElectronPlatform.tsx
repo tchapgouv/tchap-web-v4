@@ -346,7 +346,7 @@ export default class ElectronPlatform extends BasePlatform {
             msg = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
-        const notification = super.displayNotification(title, msg, avatarUrl, room, ev);
+        const notification = super.displayNotification(title, msg, avatarUrl, room, ev)!;
 
         const handler = notification.onclick as () => void;
         notification.onclick = (): void => {
