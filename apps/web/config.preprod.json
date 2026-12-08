@@ -31,6 +31,7 @@
     "uisi_autorageshake_app": "element-auto-uisi",
     "default_country_code": "FR",
     "show_labs_settings": false,
+    "force_verification": false,
     "features": {
         "feature_video_rooms": false,
         "feature_notification_settings2": false,
@@ -129,8 +130,10 @@
         "feature_create_room_non_encrypted": ["*"],
         "feature_use_ec_in_dm": ["*"],
         "feature_red_list": ["*"],
+        "feature_ec_websocket_check": ["a.tchap.gouv.fr"],
         "feature_qrcode_login": []
     },
+    "tchap_ec_websocket_check_url": "https://livekit-jwt.tchap.incubateur.net/ws_check",
     "tchap_desktop": {
         "deep_link_scheme": "tchap-preprod"
     },
@@ -144,7 +147,7 @@
         "use_exclusively": true
     },
     "logout_redirect_url": "#/welcome",
-    "custom_translations_url": "/modules/tchap-translations/tchap_translations.json",
+    "custom_translations_url": "modules/tchap-translations/tchap_translations.json",
     "sentry": {
         "dsn": "https://30cfdd988b77af60c26730c06a4906b5@matrix.i.tchap.gouv.fr/sentry/1",
         "environment": "preprod-web"

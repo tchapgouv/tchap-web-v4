@@ -42,6 +42,10 @@
             "server_name": "Education"
         },
         {
+            "base_url": "https://matrix.agent.education2.tchap.gouv.fr",
+            "server_name": "Education 2"
+        },
+        {
             "base_url": "https://matrix.agent.elysee.tchap.gouv.fr",
             "server_name": "Elysée"
         },
@@ -56,6 +60,10 @@
         {
             "base_url": "https://matrix.agent.interieur.tchap.gouv.fr",
             "server_name": "Interieur"
+        },
+        {
+            "base_url": "https://matrix.agent.interieur2.tchap.gouv.fr",
+            "server_name": "Interieur 2"
         },
         {
             "base_url": "https://matrix.agent.intradef.tchap.gouv.fr",
@@ -87,13 +95,13 @@
     "uisi_autorageshake_app": "element-auto-uisi",
     "default_country_code": "FR",
     "show_labs_settings": false,
+    "force_verification": false,
     "features": {
         "feature_video_rooms": false,
         "feature_notification_settings2": false,
         "feature_new_room_decoration_ui": true,
         "feature_rust_crypto": true,
-        "feature_latex_maths": true,
-        "feature_new_room_list": false
+        "feature_latex_maths": true
     },
     "feedback": {
         "existing_issues_url": "https://github.com/tchapgouv/tchap-web-v4/issues?q=is%3Aopen+is%3Aissue+sort%3Areactions-%2B1-desc",
@@ -111,10 +119,12 @@
             "agent.diplomatie.tchap.gouv.fr",
             "agent.dinum.tchap.gouv.fr",
             "agent.education.tchap.gouv.fr",
+            "agent.education2.tchap.gouv.fr",
             "agent.elysee.tchap.gouv.fr",
             "agent.externe.tchap.gouv.fr",
             "agent.finances.tchap.gouv.fr",
             "agent.interieur.tchap.gouv.fr",
+            "agent.interieur2.tchap.gouv.fr",
             "agent.intradef.tchap.gouv.fr",
             "agent.justice.tchap.gouv.fr",
             "agent.pm.tchap.gouv.fr",
@@ -131,10 +141,12 @@
         "https://matrix.agent.diplomatie.tchap.gouv.fr": false,
         "https://matrix.agent.dinum.tchap.gouv.fr": false,
         "https://matrix.agent.education.tchap.gouv.fr": false,
+        "https://matrix.agent.education2.tchap.gouv.fr": false,
         "https://matrix.agent.elysee.tchap.gouv.fr": false,
         "https://matrix.agent.externe.tchap.gouv.fr": false,
         "https://matrix.agent.finances.tchap.gouv.fr": false,
         "https://matrix.agent.interieur.tchap.gouv.fr": false,
+        "https://matrix.agent.interieur2.tchap.gouv.fr": false,
         "https://matrix.agent.intradef.tchap.gouv.fr": false,
         "https://matrix.agent.justice.tchap.gouv.fr": false,
         "https://matrix.agent.pm.tchap.gouv.fr": false,
@@ -219,8 +231,10 @@
             "agent.social.tchap.gouv.fr",
             "agent.finances.tchap.gouv.fr",
             "agent.education.tchap.gouv.fr",
+            "agent.education2.tchap.gouv.fr",
             "agent.collectivites.tchap.gouv.fr",
             "agent.interieur.tchap.gouv.fr",
+            "agent.interieur2.tchap.gouv.fr",
             "agent.intradef.tchap.gouv.fr"
         ],
         "feature_screenshare_call": ["*"],
@@ -233,6 +247,7 @@
             "agent.dev-durable.tchap.gouv.fr",
             "agent.dinum.tchap.gouv.fr",
             "agent.education.tchap.gouv.fr",
+            "agent.education2.tchap.gouv.fr",
             "agent.externe.tchap.gouv.fr",
             "agent.finances.tchap.gouv.fr",
             "agent.intradef.tchap.gouv.fr",
@@ -240,9 +255,11 @@
             "agent.social.tchap.gouv.fr",
             "agent.ssi.tchap.gouv.fr"
         ],
+        "feature_ec_websocket_check": ["agent.pm.tchap.gouv.fr"],
         "feature_red_list": ["*"],
         "feature_qrcode_login": []
     },
+    "tchap_ec_websocket_check_url": "https://livekitjwt.tchap.gouv.fr/ws_check",
     "tchap_desktop": {
         "deep_link_scheme": "tchap"
     },
@@ -256,7 +273,7 @@
         "use_exclusively": true
     },
     "logout_redirect_url": "#/welcome",
-    "custom_translations_url": "/modules/tchap-translations/tchap_translations.json",
+    "custom_translations_url": "modules/tchap-translations/tchap_translations.json",
     "sentry": {
         "dsn": "https://b2211480868e818c15b6b5623d2b1069@matrix.agent.dinum.tchap.gouv.fr/sentry/1",
         "environment": "prod-web"
