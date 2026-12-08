@@ -262,6 +262,7 @@
     "tchap_desktop": {
         "deep_link_scheme": "tchap"
     },
+    "tchap_ec_websocket_check_url": "https://livekitjwt.tchap.gouv.fr/ws_check",
     "map_style_url": "https://openmaptiles.data.gouv.fr/styles/osm-bright/style.json",
     "posthog": {
         "project_api_key": "phc_gm2O25mu8NTQtKpozdoVwZCixWqdq7PUHLLjDNDzVIe",
