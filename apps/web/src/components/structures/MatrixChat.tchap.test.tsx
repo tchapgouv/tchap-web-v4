@@ -83,12 +83,60 @@ import { type QrLoginCredentials } from "../../components/views/auth/LoginWithQR
 import { storeAuthContext } from "../../utils/oauth/persistOAuthSettings.ts";
 // :TCHAP: same dialog as the one opened by MatrixChat on Action.CreateRoom
 import CreateRoomDialog from "~tchap-web/src/tchap/components/views/dialogs/TchapCreateRoomDialog";
+import TchapUtils from "~tchap-web/src/tchap/util/TchapUtils";
 // end :TCHAP:
 
 // Stub out ThemeWatcher as the necessary bits for themes are done in element-web's index.html and thus are lacking here,
 // plus JSDOM's implementation of CSSStyleDeclaration has a bunch of differences to real browsers which cause issues.
 vi.mock("../../settings/watchers/ThemeWatcher");
 vi.mock("../../theme");
+
+// :TCHAP: Tchap's PasswordLogin renders require("~tchap-web/res/img/grey-eye.svg") at render time.
+// That runtime require is resolved by Node (not by vite), so the ~tchap-web alias does not apply
+// and the Login page crashes under vitest. Tchap's real login entry point is the email-based
+// SSO precheck flow, so replace the password form with an equivalent Username/Password form.
+vi.mock("../../components/views/auth/PasswordLogin", async () => {
+    const React = await import("react");
+    return {
+        __esModule: true,
+        default: class PasswordLoginStub extends React.Component<
+            { username: string; onUsernameChanged?(username: string): void; onSubmit(...args: any[]): void },
+            { password: string }
+        > {
+            public state = { password: "" };
+            public render(): React.ReactNode {
+                return (
+                    <form>
+                        <label>
+                            Username
+                            <input
+                                value={this.props.username}
+                                onChange={(e) => this.props.onUsernameChanged?.(e.target.value)}
+                            />
+                        </label>
+                        <label>
+                            Password
+                            <input
+                                type="password"
+                                value={this.state.password}
+                                onChange={(e) => this.setState({ password: e.target.value })}
+                            />
+                        </label>
+                        <button
+                            type="button"
+                            onClick={() =>
+                                this.props.onSubmit(this.props.username, undefined, undefined, this.state.password)
+                            }
+                        >
+                            Sign in
+                        </button>
+                    </form>
+                );
+            }
+        },
+    };
+});
+// end :TCHAP:
 
 vi.mock("../../async-components/views/dialogs/security/NewRecoveryMethodDialog", () => ({
     __test: true,
@@ -563,7 +611,12 @@ describe("<MatrixChat />", () => {
             await flushPromises();
             const dialog = await screen.findByRole("dialog");
 
-            await waitFor(() => expect(within(dialog).getByText(errorMessage)).toBeInTheDocument());
+            // :TCHAP: in Tchap, getOAuthErrorMessage (utils/oauth/error.ts) appends the raw error
+            // message to the generic auth error ("<message> : <error>"), so the dialog text is
+            // longer than errorMessage — match on a prefix instead of the exact text
+            const matcher = new RegExp(`^${errorMessage.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
+            await waitFor(() => expect(within(dialog).getByText(matcher)).toBeInTheDocument());
+            // end :TCHAP:
         };
 
         beforeEach(() => {
@@ -940,7 +993,8 @@ describe("<MatrixChat />", () => {
                         });
                     });
                 });
-
+                
+                //:TCHAP:
                 describe("create_room", () => {
                     beforeEach(async () => {
                         await clearAllModals();
@@ -987,6 +1041,7 @@ describe("<MatrixChat />", () => {
                         );
                     });
                 });
+                // end :TCHAP:
 
                 describe("leave_room", () => {
                     beforeEach(async () => {
@@ -1409,6 +1464,13 @@ describe("<MatrixChat />", () => {
                 // Given we have force verification on, and an existing logged-in session
                 // that is not verified (see beforeEach())
 
+                // :TCHAP: in Tchap, SetupEncryptionBody only renders the "Confirm your digital
+                // identity" panel when the user has another verified device or a recovery key;
+                // the default mock crypto has neither, so Tchap would show the alternative
+                // "can't confirm" panel — give the mock crypto a verified device
+                mockClient.getCrypto.mockReturnValue(createMockCrypto());
+                // end :TCHAP:
+
                 // When we render MatrixChat
                 getComponent();
 
@@ -1483,7 +1545,15 @@ describe("<MatrixChat />", () => {
                     // Given force_verification is on (outer describe)
                     // And we just logged in via OIDC (inner describe)
 
-                    vi.mocked(loginClient.getCrypto()!.userHasCrossSigningKeys).mockResolvedValue(true);
+                    // :TCHAP: in Tchap, SetupEncryptionBody only renders the "Confirm your digital
+                    // identity" panel when the user has another verified device or a recovery key;
+                    // the default mock crypto has neither, so Tchap would show the alternative
+                    // "can't confirm" panel — give the mock crypto a verified device
+                    loginClient.getCrypto.mockReturnValue({
+                        ...createMockCrypto(),
+                        userHasCrossSigningKeys: vi.fn().mockResolvedValue(true),
+                    } as unknown as CryptoApi);
+                    // end :TCHAP:
 
                     // When we load the page
                     getComponent({ urlParams });
@@ -1598,6 +1668,17 @@ describe("<MatrixChat />", () => {
                 user_id: userId,
             });
             loginClient.loginFlows.mockClear().mockResolvedValue({ flows: [{ type: "m.login.password" }] });
+
+            // :TCHAP: Tchap's Login.onPasswordLogin first resolves the homeserver from the
+            // entered email (TchapUtils.fetchHomeserverForEmail, a network call to the identity
+            // servers) and rebuilds the server config from it — stub both so the login proceeds
+            // against the mocked test server
+            vi.spyOn(TchapUtils, "fetchHomeserverForEmail").mockResolvedValue({
+                base_url: serverConfig.hsUrl,
+                server_name: serverConfig.hsName,
+            });
+            vi.spyOn(TchapUtils, "makeValidatedServerConfig").mockResolvedValue(serverConfig);
+            // end :TCHAP:
         });
 
         it("should render login page", async () => {
@@ -1695,6 +1776,18 @@ describe("<MatrixChat />", () => {
             it("should show complete security screen when user has cross signing set up", async () => {
                 vi.spyOn(loginClient.getCrypto()!, "userHasCrossSigningKeys").mockResolvedValue(true);
 
+                // :TCHAP: in Tchap, SetupEncryptionBody only renders the "Confirm your digital
+                // identity" panel when the user has another verified device or a recovery key;
+                // this mock crypto has neither, so Tchap would show the alternative "can't
+                // confirm" panel — give it another verified device
+                const crypto = loginClient.getCrypto()! as any;
+                crypto.getUserDeviceInfo = vi.fn().mockReturnValue({
+                    get: () =>
+                        new Map([["devid", { deviceId: "devid", dehydrated: false, getIdentityKey: () => "k" }]]),
+                });
+                crypto.getDeviceVerificationStatus = vi.fn().mockResolvedValue({ signedByOwner: true });
+                // end :TCHAP:
+
                 await getComponentAndLogin();
 
                 // Complete security begin screen is rendered
@@ -1790,7 +1883,11 @@ describe("<MatrixChat />", () => {
                 const dialog = await screen.findByRole("dialog");
 
                 // warning dialog
-                expect(within(dialog).getByText("Something went wrong. Please try again later.")).toBeInTheDocument();
+                // :TCHAP: Tchap customizes connection errors (messageForConnectionError in
+                // utils/ErrorUtils.tsx uses Tchapi18nUtils.getServerDownMessage), so the dialog
+                // shows Tchap's "server down" text instead of "Something went wrong. Please try again later."
+                expect(within(dialog).getByText(/Tchap is not available at the moment/)).toBeInTheDocument();
+                // end :TCHAP:
             });
 
             it("should not clear storage", async () => {
@@ -1820,7 +1917,12 @@ describe("<MatrixChat />", () => {
 
                 // just check we called the clearStorage function
                 await waitFor(() => expect(loginClient.clearStores).toHaveBeenCalled());
-                expect(localStorage.getItem("mx_sso_hs_url")).toBe(null);
+                // :TCHAP: in Tchap, clearStorage({ delegatedLoginSuccess: true }) deliberately
+                // restores mx_sso_hs_url (and the IS/IDP urls) right after wiping localStorage
+                // (see Lifecycle.ts) so the SSO callback does not hit "sso_failed_missing_storage",
+                // so the SSO homeserver URL is still there after a successful delegated login
+                expect(localStorage.getItem("mx_sso_hs_url")).toEqual(serverConfig.hsUrl);
+                // end :TCHAP:
                 expect(localStorageClearSpy).toHaveBeenCalled();
             });
 
