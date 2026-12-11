@@ -52,7 +52,6 @@ import { Tags as Tags_2 } from '@element-hq/element-web-module-api';
 import { Text as Text_2 } from '@vector-im/compound-web';
 import { TransitionEventHandler } from 'react';
 import { Translations } from '@element-hq/element-web-module-api';
-import { UrlPreview } from 'shared-types';
 import { Variables } from '@element-hq/element-web-module-api';
 import { VirtuosoHandle } from 'react-virtuoso';
 import { VirtuosoMockContext } from 'react-virtuoso';
@@ -742,6 +741,45 @@ export declare const DEFAULT_EVENT_PRESENTATION: EventPresentation;
  * @returns {number} Either the value or the default value, whichever is a number.
  */
 export declare function defaultNumber(i: unknown, def: number): number;
+
+/**
+ * Asks the user to confirm deleting key storage, and shows progress until the deletion has finished.
+ *
+ * Both buttons are disabled while the deletion runs, so it cannot be cancelled or started twice,
+ * and the delete button shows a spinner in place of its icon.
+ *
+ * @example
+ * ```tsx
+ * <DeleteKeyStorageView vm={deleteKeyStorageViewModel} />
+ * ```
+ */
+export declare function DeleteKeyStorageView({ vm }: Readonly<DeleteKeyStorageViewProps>): JSX.Element;
+
+/** User actions emitted by the delete key storage confirmation. */
+export declare interface DeleteKeyStorageViewActions {
+    /** Invoked when the user confirms deleting key storage. */
+    confirm: () => void;
+    /** Invoked when the user backs out without deleting key storage. */
+    cancel: () => void;
+}
+
+/** View model contract for the delete key storage confirmation. */
+export declare type DeleteKeyStorageViewModel = ViewModel<DeleteKeyStorageViewSnapshot, DeleteKeyStorageViewActions>;
+
+declare interface DeleteKeyStorageViewProps {
+    /**
+     * The view model for the delete key storage confirmation.
+     */
+    vm: DeleteKeyStorageViewModel;
+}
+
+/** Snapshot data for the delete key storage confirmation. */
+export declare interface DeleteKeyStorageViewSnapshot {
+    /** True while key storage is being deleted. */
+    busy: boolean;
+    /** True if the last attempt to delete key storage failed. */
+    failed: boolean;
+}
 
 /**
  * A component to display a user's profile with optional disambiguation.
@@ -6000,7 +6038,7 @@ export declare interface TimelineSeparatorProps {
     role?: "separator" | "none";
 }
 
-export declare function TimelineView({ vm, renderItem }: TimelineViewProps): JSX.Element;
+export declare function TimelineView({ vm, renderItem, ref }: TimelineViewProps): JSX.Element;
 
 export declare interface TimelineViewActions {
     /** Called when the view reaches the start; VM decides whether to paginate. */
@@ -6031,6 +6069,15 @@ export declare interface TimelineViewActions {
     /** Mark all currently-visible messages as read, clearing the read marker. */
     onMarkAllAsRead(): void;
     /**
+     * Navigate to the start of the room.
+     *
+     * `scrollNow` is invoked synchronously when the window already reaches the start.
+     * Otherwise the VM reloads the window at the start and the scroll happens via
+     * `pendingAnchor` after the load. If the start cannot be loaded, the VM goes to the
+     * top of the loaded window instead.
+     */
+    onJumpToStart(scrollNow: ImmediateScroll): void;
+    /**
      * Navigate to the live end of the timeline.
      *
      * `scrollNow` is invoked synchronously when the window already reaches
@@ -6039,6 +6086,29 @@ export declare interface TimelineViewActions {
      * `pendingAnchor` after the load.
      */
     onJumpToLive(scrollNow: ImmediateScroll): void;
+}
+
+/**
+ * Controls the view exposes through its `ref`: paging for the app's page up/down shortcuts,
+ * and the immediate scroll that the view model's jump actions take. Everything here only
+ * moves the viewport over what is already loaded; fetching more history stays with the view
+ * model, which the view asks in the usual way once the scroll reaches an end.
+ *
+ * Moving between messages one at a time (arrow up/down, home/end) is not here: the view
+ * handles those keys itself.
+ */
+export declare interface TimelineViewHandle {
+    /**
+     * Move by a page of messages: `-1` towards older messages, `1` towards newer ones. A
+     * page is as many rows as are currently on screen.
+     */
+    scrollByPage(direction: -1 | 1): void;
+    /**
+     * Scroll to a loaded row straight away. This is the same handle the view gives the view
+     * model's actions, so an outside caller can drive those actions too, e.g.
+     * `vm.onJumpToLive(handle.scrollNow)`.
+     */
+    scrollNow: ImmediateScroll;
 }
 
 export declare type TimelineViewModel = ViewModel<TimelineViewSnapshot, TimelineViewActions>;
@@ -6050,6 +6120,8 @@ export declare interface TimelineViewProps {
      * The shared container calls this for every visible item.
      */
     renderItem: (item: TimelineItem) => ReactNode;
+    /** Receives the view's {@link TimelineViewHandle} once it has mounted. */
+    ref?: Ref<TimelineViewHandle>;
 }
 
 export declare interface TimelineViewSnapshot {
@@ -6223,6 +6295,89 @@ export declare interface UploadButtonViewSnapshot {
         label: string;
         icon?: ComponentType<SVGAttributes<SVGElement>>;
     }[];
+}
+
+declare interface UrlPreview {
+    /**
+     * The URL for the preview.
+     */
+    link: string;
+    /**
+     * Should the link have a tooltip. Should be `true` if the platform does not provide a tooltip.
+     */
+    showTooltipOnLink: boolean;
+    /**
+     * The title of the page being previewed.
+     */
+    title: string;
+    /**
+     * The site name to be displayed alongside the title.
+     */
+    siteName: string;
+    /**
+     * The og:url value of the page, could be different from link
+     */
+    ogUrl?: string;
+    /**
+     * The HTTP URI of the the sites icon.
+     */
+    siteIcon?: string;
+    /**
+     * Description of the site. May contain links.
+     */
+    description?: string;
+    /**
+     * Preview image to display.
+     */
+    image?: {
+        /**
+         * The HTTP URI of the the thumbnail.
+         */
+        imageThumb: string;
+        /**
+         * The HTTP URI of the full image.
+         */
+        imageFull: string;
+        /**
+         * The mxc:// URI of the full image.
+         */
+        mxcImageFull: string;
+        /**
+         * The type/subtype of the image format
+         */
+        imageType?: string;
+        /**
+         * File size in bytes.
+         */
+        fileSize?: number;
+        /**
+         * The width of the thumbnail.
+         */
+        width?: number;
+        /**
+         * The height of the thumbnail.
+         */
+        height?: number;
+        /**
+         * Alt text for the image
+         */
+        alt?: string;
+
+        /**
+         * Is the media playable.
+         */
+        playable: boolean;
+    };
+
+    /**
+     * Author of the content, if specified.
+     */
+    author?: string;
+
+    /**
+     * Additional keys to be included in a bundled preview. May be undefined.
+     */
+    additionalBundleContent?: Record<string, unknown>;
 }
 
 /**
@@ -6941,15 +7096,3 @@ export declare interface WidgetPipViewSnapshot {
 }
 
 export { }
-
-
-
-declare global {
-    type TranslationKey = _TranslationKey<typeof Translations>;
-}
-
-declare module "vitest/browser" {
-    interface BrowserCommands {
-        parkPointer: () => Promise<void>;
-    }
-}
