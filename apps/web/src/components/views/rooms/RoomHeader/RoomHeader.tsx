@@ -27,12 +27,8 @@ import { RightPanelPhases } from "../../../../stores/right-panel/RightPanelStore
 import { useRoomMemberCount, useRoomMembers } from "../../../../hooks/useRoomMembers.ts";
 import { _t } from "../../../../languageHandler";
 import { getPlatformCallTypeProps, useRoomCall } from "../../../../hooks/room/useRoomCall";
-<<<<<<< HEAD
 import { useElementCallSupport } from "../../../../hooks/useElementCallSupport";
-||||||| 45671bc88f
-=======
 import { useDocumentPip } from "../../../../hooks/room/useDocumentPip";
->>>>>>> v1.12.36
 import { useRoomThreadNotifications } from "../../../../hooks/room/useRoomThreadNotifications.ts";
 import { useGlobalNotificationState } from "../../../../hooks/useGlobalNotificationState.ts";
 import { useFeatureEnabled } from "../../../../hooks/useSettings.ts";
@@ -85,12 +81,7 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
         showVoiceCallButton,
         showVideoCallButton,
     } = useRoomCall(room);
-<<<<<<< HEAD
-
-||||||| 45671bc88f
-=======
     const documentPip = useDocumentPip(room);
->>>>>>> v1.12.36
     const threadNotifications = useRoomThreadNotifications(room);
     const globalNotificationState = useGlobalNotificationState();
 
@@ -365,12 +356,9 @@ function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: 
                 joinCallButton
             ) : (
                 <>
-<<<<<<< HEAD
-                    { /* :TCHAP: customize-room-header-bar - activate video call only if directmessage and if feature is activated on homeserver }
-||||||| 45671bc88f
-=======
                     {!isVideoRoom && pipButton}
->>>>>>> v1.12.36
+                    { /* :TCHAP: customize-room-header-bar - activate video call only if directmessage and if feature is activated on homeserver }
+                    {!isVideoRoom && pipButton}
                     {!isVideoRoom && videoCallButton}
                     */ }
                     {!isDirectMessage && TchapUIFeature.isFeatureActiveForHomeserver("feature_video_group_call") &&

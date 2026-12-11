@@ -14,10 +14,10 @@ import { _t } from "../../../../languageHandler";
 import { SettingsHeader } from "../SettingsHeader";
 import { useKeyStoragePanelViewModel } from "../../../viewmodels/settings/encryption/KeyStoragePanelViewModel";
 import SdkConfig from "../../../../SdkConfig";
-<<<<<<< HEAD
+import { useMatrixClientContext } from "../../../../contexts/MatrixClientContext";
+import { openDeleteKeyStorageDialog } from "../../dialogs/DeleteKeyStorageDialog";
 
 import TchapUrls from "~tchap-web/src/tchap/util/TchapUrls";
-import { useMatrixClientContext } from "~tchap-web/src/contexts/MatrixClientContext";
 import { useAsyncMemo } from "~tchap-web/src/hooks/useAsyncMemo";
 
 // :TCHAP: taken from recovery panel
@@ -29,24 +29,6 @@ import { useAsyncMemo } from "~tchap-web/src/hooks/useAsyncMemo";
  */
 type State = "loading" | "missing_recovery_key" | "good";
 // end :TCHAP:
-interface Props {
-    /**
-     * Called when the user turns off the "allow key storage" toggle
-     */
-    onKeyStorageDisableClick: () => void;
-}
-||||||| 45671bc88f
-
-interface Props {
-    /**
-     * Called when the user turns off the "allow key storage" toggle
-     */
-    onKeyStorageDisableClick: () => void;
-}
-=======
-import { useMatrixClientContext } from "../../../../contexts/MatrixClientContext";
-import { openDeleteKeyStorageDialog } from "../../dialogs/DeleteKeyStorageDialog";
->>>>>>> v1.12.36
 
 /**
  * This component allows the user to set up or change their recovery key.
@@ -58,8 +40,6 @@ export const KeyStoragePanel: React.FC = () => {
     const { isEnabled, enable, loading, busy } = useKeyStoragePanelViewModel();
 
     // :TCHAP: move this check from recoverypanel to here, since the section have been fused
-    const matrixClient = useMatrixClientContext();
-    
     const state = useAsyncMemo<State>(
         async () => {
             // Check if the user has a recovery key

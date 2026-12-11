@@ -359,28 +359,16 @@ export default class SecurityUserSettingsTab extends React.Component<EmptyObject
             }
         }
 
-<<<<<<< HEAD
         // :TCHAP: UIFeature.ThirdPartyID is true in conf so that invite by email work (render send email invite suggestion in dialog)
         const discoverySection = null;
-        // let discoverySection = null;
-        // if (SettingsStore.getValue(UIFeature.ThirdPartyID)) {
+        // // Discovery binds 3PIDs to the identity server. UIFeature.IdentityServer is forced off when
+        // // UIFeature.ThirdPartyID is off, so checking it covers both flags.
+        // let discoverySection;
+        // if (SettingsStore.getValue(UIFeature.IdentityServer)) {
         //     discoverySection = <DiscoverySettings />;
         // }
         // end :TCHAP:
 
-||||||| 45671bc88f
-        let discoverySection;
-        if (SettingsStore.getValue(UIFeature.ThirdPartyID)) {
-            discoverySection = <DiscoverySettings />;
-        }
-=======
-        // Discovery binds 3PIDs to the identity server. UIFeature.IdentityServer is forced off when
-        // UIFeature.ThirdPartyID is off, so checking it covers both flags.
-        let discoverySection;
-        if (SettingsStore.getValue(UIFeature.IdentityServer)) {
-            discoverySection = <DiscoverySettings />;
-        }
->>>>>>> v1.12.36
 
         let privacySection;
         if (discoverySection || posthogSection) {

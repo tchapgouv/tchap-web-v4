@@ -85,38 +85,6 @@ export function ResetIdentityBody({ onCancelClick, onReset, variant }: ResetIden
             description={descriptionForVariant(variant)}
         >
             <EncryptionCardEmphasisedContent>
-<<<<<<< HEAD
-                <VisualList>
-                    <VisualListItem Icon={CheckCircle} success={true}>
-                        {_t("settings|encryption|advanced|breadcrumb_first_description")}
-                    </VisualListItem>
-                    <VisualListItem Icon={VisibilityOff}>
-                        {/* :TCHAP: {_t("settings|encryption|advanced|breadcrumb_second_description")} */}
-                        {_t("settings|encryption|advanced|breadcrumb_second_description", {}, {
-                            a : (sub) => (
-                                <ExternalLink href={TchapUrls.helpReinitializeSC}>
-                                    {sub}
-                                </ExternalLink>)
-                            }
-                        )}
-                    </VisualListItem>
-                    <VisualListItem Icon={Group}>
-                        {_t("settings|encryption|advanced|breadcrumb_third_description")}
-                    </VisualListItem>
-                </VisualList>
-||||||| 45671bc88f
-                <VisualList>
-                    <VisualListItem Icon={CheckCircle} success={true}>
-                        {_t("settings|encryption|advanced|breadcrumb_first_description")}
-                    </VisualListItem>
-                    <VisualListItem Icon={VisibilityOff}>
-                        {_t("settings|encryption|advanced|breadcrumb_second_description")}
-                    </VisualListItem>
-                    <VisualListItem Icon={Group}>
-                        {_t("settings|encryption|advanced|breadcrumb_third_description")}
-                    </VisualListItem>
-                </VisualList>
-=======
                 {variant === "no_encrypted_rooms" ? (
                     <VisualList>
                         <VisualListItem Icon={CheckCircle} success={true}>
@@ -129,7 +97,14 @@ export function ResetIdentityBody({ onCancelClick, onReset, variant }: ResetIden
                             {_t("settings|encryption|advanced|breadcrumb_first_description")}
                         </VisualListItem>
                         <VisualListItem Icon={VisibilityOff}>
-                            {_t("settings|encryption|advanced|breadcrumb_second_description")}
+                            {/* :TCHAP: {_t("settings|encryption|advanced|breadcrumb_second_description")} */}
+                            {_t("settings|encryption|advanced|breadcrumb_second_description", {}, {
+                                a : (sub) => (
+                                    <ExternalLink href={TchapUrls.helpReinitializeSC}>
+                                        {sub}
+                                    </ExternalLink>)
+                                }
+                            )}
                         </VisualListItem>
                         <VisualListItem Icon={Group}>
                             {_t("settings|encryption|advanced|breadcrumb_third_description")}
@@ -141,7 +116,6 @@ export function ResetIdentityBody({ onCancelClick, onReset, variant }: ResetIden
                         )}
                     </VisualList>
                 )}
->>>>>>> v1.12.36
                 {variant === "compromised" && <span>{_t("settings|encryption|advanced|breadcrumb_warning")}</span>}
             </EncryptionCardEmphasisedContent>
             {alertForVariant(variant)}

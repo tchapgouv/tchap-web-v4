@@ -904,14 +904,6 @@
         "en": "Copy and continue",
         "fr": "Copier et continuer"
     },
-    "encryption|verification|modal_success_title": {
-        "en": "Verification code configured",
-        "fr": "Code de vérification configuré"
-    },
-    "encryption|verification|modal_success_description": {
-        "en": "Keep your verification code in a safe place, it will allow you to verify your identity for every new connection and restore your message history.",
-        "fr": "Gardez votre code de vérification dans un endroit sûr, il vous permettra de vérifier votre identité lors de toute nouvelle connexion et à restaurer votre historique."
-    },
     "settings|security|message_search_indexed_rooms": {
         "en": "Processed rooms:",
         "fr": "Salon traités :"

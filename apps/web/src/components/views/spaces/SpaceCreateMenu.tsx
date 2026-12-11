@@ -50,12 +50,9 @@ import { useSettingValue } from "../../../hooks/useSettings.ts";
 import { UIFeature } from "../../../settings/UIFeature.ts";
 import SpacePillButton from "../../structures/SpacePillButton.tsx";
 
-<<<<<<< HEAD
 import TchapUrls from "~tchap-web/src/tchap/util/TchapUrls"; // :TCHAP: space-remove-public-and-subspace
 import ExternalAccountHandler from "~tchap-web/src/tchap/ext/ExternalAccountHandler.ts";
 
-||||||| 45671bc88f
-=======
 /**
  * Creates a space.
  *
@@ -69,7 +66,6 @@ import ExternalAccountHandler from "~tchap-web/src/tchap/ext/ExternalAccountHand
  * @param otherOpts - Extra options for {@link createRoom}.
  * @returns The ID of the new space, or null if creating it was aborted or failed.
  */
->>>>>>> v1.12.36
 export const createSpace = async (
     client: MatrixClient,
     name: string,

@@ -147,17 +147,9 @@ export function EncryptionUserSettingsTab({ initialState = "main" }: Readonly<Pr
                 default:
                     content = (
                         <>
-<<<<<<< HEAD
-                            <KeyStoragePanel onKeyStorageDisableClick={() => setState("key_storage_delete")} />
+                            <KeyStoragePanel />
                             {/* :TCHAP: encryption-panel-recovery-code add separator because no more text for recovery code button */}
                             {state !== "main" && <Separator kind="section" /> }
-||||||| 45671bc88f
-                            <KeyStoragePanel onKeyStorageDisableClick={() => setState("key_storage_delete")} />
-                            <Separator kind="section" />
-=======
-                            <KeyStoragePanel />
-                            <Separator kind="section" />
->>>>>>> v1.12.36
                             {/* We only show the "Recovery" panel if key storage is enabled.*/}
                             {isBackupEnabled && (
                                 <>

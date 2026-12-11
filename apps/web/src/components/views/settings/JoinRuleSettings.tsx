@@ -255,29 +255,17 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
     } else if (joinRule === JoinRule.Public) {
         definitions.push({
             value: JoinRule.Public,
-<<<<<<< HEAD
             label: _t("common|public"),
             description: (
                 <>
                     {_t("room_settings|security|join_rule_public_description")}
                 </>
             ),
+            disabled: disabled || !allowPublicRooms,
         });
     }
     // end :TCHAP:
     
-||||||| 45671bc88f
-            label: withRecommendLabel(_t("room_settings|security|join_rule_public"), JoinRule.Public),
-            description: <>{_t("room_settings|security|join_rule_public_description")}</>,
-        },
-    ];
-=======
-            label: withRecommendLabel(_t("room_settings|security|join_rule_public"), JoinRule.Public),
-            description: <>{_t("room_settings|security|join_rule_public_description")}</>,
-            disabled: disabled || !allowPublicRooms,
-        },
-    ];
->>>>>>> v1.12.36
 
     if (roomSupportsRestricted || preferredRestrictionVersion || joinRule === JoinRule.Restricted) {
         let description;

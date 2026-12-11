@@ -129,13 +129,7 @@
         "node": ">=20.0.0"
     },
     "peerDependencies": {
-<<<<<<< HEAD
         "@vector-im/compound-web": "catalog:",
-||||||| 45671bc88f
-        "@vector-im/compound-web": "^8.3.5 || ^9.0.0",
-=======
-        "@vector-im/compound-web": "^8.3.5 || ^9.0.0 || ^10.0.0",
->>>>>>> v1.12.36
         "react-dom": "catalog:",
         "react": "catalog:"
     }

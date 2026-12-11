@@ -26,17 +26,9 @@ catalog:
     "playwright-core": 1.65.0
     serve: 14.2.7
     # Compound
-<<<<<<< HEAD
-    # :TCHAP: "@vector-im/compound-design-tokens": 11.2.0
+    # :TCHAP: "@vector-im/compound-design-tokens": 11.3.0
     "@vector-im/compound-design-tokens": github:tchapgouv/compound-design-tokens#adb175d69a4fff4040268387da125928c4682c15
-    "@vector-im/compound-web": 10.3.1
-||||||| 45671bc88f
-    "@vector-im/compound-design-tokens": 11.2.0
-    "@vector-im/compound-web": 10.3.1
-=======
-    "@vector-im/compound-design-tokens": 11.3.0
     "@vector-im/compound-web": "10.4.0"
->>>>>>> v1.12.36
     # i18n
     matrix-web-i18n: 3.6.0
     # emojibase
@@ -137,7 +129,6 @@ patchedDependencies:
     storybook-addon-vis@4: patches/storybook-addon-vis@4.3.1.patch
     # :TCHAP: simple squarer button for compound-web, workaround because error with pnpm x patch-package, normal tchap patch system
     "@vector-im/compound-web": patches/@vector-im__compound-web.patch
-    '@vector-im/compound-web@9.9.0': patches/@vector-im__compound-web@9.9.0.patch
 
 peerDependencyRules:
     allowedVersions:

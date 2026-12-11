@@ -20,7 +20,6 @@ const serverSupportMap: {
     };
 } = {};
 
-<<<<<<< HEAD
 // TODO : this doesnt work, so the token was added directly to contentscanner file
 const isTchapMediaUri = (url: URL) : boolean => url.pathname.startsWith("/_matrix/media_proxy/unstable/thumbnail") ||
     url.pathname.startsWith("/_matrix/media_proxy/unstable/download") ||
@@ -28,12 +27,7 @@ const isTchapMediaUri = (url: URL) : boolean => url.pathname.startsWith("/_matri
     url.pathname.startsWith("/_matrix/media_proxy/unstable/scan") ||
     url.pathname.startsWith("/_matrix/media_proxy/unstable/scan_encrypted")
 
-global.addEventListener("install", (event) => {
-||||||| 45671bc88f
-global.addEventListener("install", (event) => {
-=======
 self.addEventListener("install", (event) => {
->>>>>>> v1.12.36
     // We skipWaiting() to update the service worker more frequently, particularly in development environments.
     event.waitUntil(self.skipWaiting());
 });
