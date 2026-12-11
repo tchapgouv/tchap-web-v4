@@ -35,12 +35,18 @@ describe("<ChangeRecoveryKeyBody /> (Tchap)", () => {
         // end :TCHAP:
     });
 
-    function renderComponent(userHasRecoveryKey = true, onFinish = vi.fn(), onCancelClick = vi.fn()) {
+    function renderComponent(
+        userHasRecoveryKey = true,
+        onFinish = vi.fn(),
+        onCancelClick = vi.fn(),
+        enableKeyBackupIfOff?: boolean,
+    ) {
         return render(
             <ChangeRecoveryKeyBody
                 userHasRecoveryKey={userHasRecoveryKey}
                 onFinish={onFinish}
                 onCancelClick={onCancelClick}
+                enableKeyBackupIfOff={enableKeyBackupIfOff}
             />,
             withClientContextRenderOptions(matrixClient),
         );
@@ -248,6 +254,78 @@ describe("<ChangeRecoveryKeyBody /> (Tchap)", () => {
             await waitFor(() => expect(mockFn).toHaveBeenCalledTimes(1));
         });
     });
+
+    // :TCHAP: logout-recovery-enables-backup
+    describe("when asked to turn key backup on (logout dialog)", () => {
+        async function confirmKey(enableKeyBackupIfOff?: boolean): Promise<ReturnType<typeof vi.fn>> {
+            vi.spyOn(DeviceListener.sharedInstance(), "keyStorageOutOfSyncNeedsBackupReset").mockResolvedValue(false);
+            const user = userEvent.setup();
+            const onFinish = vi.fn();
+            renderComponent(false, onFinish, vi.fn(), enableKeyBackupIfOff);
+            await waitFor(() => user.click(screen.getByRole("button", { name: "action" })));
+            await waitFor(() => expect(screen.getByText("Enter your recovery key to confirm")).toBeInTheDocument());
+            await userEvent.type(screen.getByTitle("Enter recovery key"), "encoded private key");
+            await user.click(screen.getByRole("button", { name: "Finish set up" }));
+            await waitFor(() => expect(onFinish).toHaveBeenCalled());
+            return onFinish;
+        }
+
+        it("turns key backup on before saving the key when backup is off", async () => {
+            const crypto = vi.mocked(matrixClient.getCrypto()!);
+            crypto.getActiveSessionBackupVersion.mockResolvedValue(null);
+            const setAccountDataSpy = vi.spyOn(matrixClient, "setAccountData");
+
+            await confirmKey(true);
+
+            expect(crypto.resetKeyBackup).toHaveBeenCalledTimes(1);
+            expect(setAccountDataSpy).toHaveBeenCalledWith("m.key_backup", { enabled: true });
+            expect(crypto.resetKeyBackup.mock.invocationCallOrder[0]).toBeLessThan(
+                crypto.bootstrapSecretStorage.mock.invocationCallOrder[0],
+            );
+        });
+
+        it("keeps a usable server backup instead of creating a new one", async () => {
+            const crypto = vi.mocked(matrixClient.getCrypto()!);
+            crypto.getActiveSessionBackupVersion.mockResolvedValue(null);
+            crypto.checkKeyBackupAndEnable.mockResolvedValue({
+                backupInfo: { version: "1" },
+                trustInfo: { trusted: true, matchesDecryptionKey: true },
+            } as any);
+
+            await confirmKey(true);
+
+            expect(crypto.resetKeyBackup).not.toHaveBeenCalled();
+        });
+
+        it("does nothing to the backup when it is already on", async () => {
+            const crypto = vi.mocked(matrixClient.getCrypto()!);
+            crypto.getActiveSessionBackupVersion.mockResolvedValue("1");
+            const setAccountDataSpy = vi.spyOn(matrixClient, "setAccountData");
+
+            await confirmKey(true);
+
+            expect(crypto.resetKeyBackup).not.toHaveBeenCalled();
+            expect(setAccountDataSpy).not.toHaveBeenCalledWith(
+                expect.stringContaining("key_backup"),
+                expect.anything(),
+            );
+        });
+
+        it("does nothing to the backup when not asked to", async () => {
+            const crypto = vi.mocked(matrixClient.getCrypto()!);
+            crypto.getActiveSessionBackupVersion.mockResolvedValue(null);
+            const setAccountDataSpy = vi.spyOn(matrixClient, "setAccountData");
+
+            await confirmKey(false);
+
+            expect(crypto.resetKeyBackup).not.toHaveBeenCalled();
+            expect(setAccountDataSpy).not.toHaveBeenCalledWith(
+                expect.stringContaining("key_backup"),
+                expect.anything(),
+            );
+        });
+    });
+    // end :TCHAP:
 
     describe("flow to change the recovery key", () => {
         it("should display the recovery key", async () => {
