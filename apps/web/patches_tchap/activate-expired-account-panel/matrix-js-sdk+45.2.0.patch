@@ -1,8 +1,8 @@
 diff --git a/node_modules/matrix-js-sdk/src/http-api/fetch.ts b/node_modules/matrix-js-sdk/src/http-api/fetch.ts
-index f52b7d4..17b8dee 100644
+index 0e3baa5..6d919d3 100644
 --- a/node_modules/matrix-js-sdk/src/http-api/fetch.ts
 +++ b/node_modules/matrix-js-sdk/src/http-api/fetch.ts
-@@ -199,6 +199,12 @@ export class FetchHttpApi<O extends IHttpOpts> {
+@@ -211,6 +211,12 @@ export class FetchHttpApi<O extends IHttpOpts> {
              } else if (error.errcode == "M_CONSENT_NOT_GIVEN") {
                  this.eventEmitter.emit(HttpApiEvent.NoConsent, error.message, error.data.consent_uri);
              }
@@ -41,10 +41,10 @@ index bc71d86..0656e1f 100644
  
  export interface UploadProgress {
 diff --git a/node_modules/matrix-js-sdk/src/sync.ts b/node_modules/matrix-js-sdk/src/sync.ts
-index 2dfda23..d7dae18 100644
+index 6ff02fb..83fb4e7 100644
 --- a/node_modules/matrix-js-sdk/src/sync.ts
 +++ b/node_modules/matrix-js-sdk/src/sync.ts
-@@ -599,6 +599,14 @@ export class SyncApi {
+@@ -598,6 +598,14 @@ export class SyncApi {
              this.updateSyncState(SyncState.Error, { error });
              return true;
          }
