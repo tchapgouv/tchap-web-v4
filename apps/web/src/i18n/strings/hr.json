@@ -1532,8 +1532,6 @@
         "currently_experimental": "Trenutačno u eksperimentalnoj fazi.",
         "document_previews": "Eksperimentalni pretpregledi dokumenata",
         "document_previews_description": "Otvorite PDF i Markdown privitke na desnoj ploči.",
-        "dynamic_room_predecessors": "Dinamički prethodnici soba",
-        "dynamic_room_predecessors_description": "Omogući MSC3946 (za podršku naknadno pristiglim arhivama soba)",
         "element_call_video_rooms": "Videosobe u Element Callu",
         "encrypted_state_events": "Događaji šifriranog stanja (MSC4362)",
         "encrypted_state_events_description": "Omogućuje eksperimentalnu podršku za šifriranje događaja stanja, čime se od poslužitelja skrivaju metapodatci, poput naziva soba i tema. Ti metapodatci bit će skriveni i od osoba koje se poslije pridruže sobama i od onih čiji klijenti ne podržavaju MSC4362.",
@@ -2571,14 +2569,6 @@
             },
             "confirm_key_storage_off": "Jeste li sigurni da želite da pohrana ključeva ostane isključena?",
             "confirm_key_storage_off_description": "Ako uklonite sve svoje uređaje, izgubit ćete povijest poruka i trebat ćete ponovno potvrditi sve svoje postojeće kontakte. <a>Saznajte više</a>",
-            "delete_key_storage": {
-                "breadcrumb_page": "Brisanje pohrane ključeva",
-                "confirm": "Brisanje pohrane ključeva",
-                "description": "Brisanjem pohrane ključeva uklonit ćete svoj digitalni identitet i ključeve poruka s poslužitelja te isključiti sljedeće sigurnosne značajke:",
-                "list_first": "Na novim uređajima nećete imati šifriranu povijest poruka",
-                "list_second": "Izgubit ćete pristup svojim šifriranim porukama ako niste prijavljeni ni na jedan uređaj",
-                "title": "Želite li isključiti i izbrisati pohranu ključeva?"
-            },
             "device_not_verified_button": "Potvrdi ovaj uređaj",
             "device_not_verified_description": "Morate potvrditi ovaj uređaj kako biste vidjeli postavke šifriranja.",
             "device_not_verified_title": "Uređaj nije potvrđen",
@@ -3012,7 +3002,6 @@
             "web_session": "Preglednik"
         },
         "show_avatar_changes": "Prikaži promjene profilne slike",
-        "show_breadcrumbs": "Prikaži prečace do nedavno pregledanih soba iznad popisa soba",
         "show_chat_effects": "Prikaži efekte razgovora (animacije prilikom primanja npr. konfeta)",
         "show_displayname_changes": "Prikaži promjene imena za prikaz",
         "show_join_leave": "Prikaži poruke o pridruživanju/odlasku (pozivi/uklanjanja/zabrane ostaju nepromijenjene)",

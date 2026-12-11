@@ -27,6 +27,7 @@ type FileMediaHelper = Pick<MediaEventHelper, "fileName" | "sourceBlob">;
 // end :TCHAP:
 
 export class MBodyTileViewModel extends MediaPreviewGroupViewModel {
+<<<<<<< HEAD
     private readonly mxEvent: MatrixEvent;
     // :TCHAP: content-scanner
     // private readonly mediaEventHelper: MediaEventHelper;
@@ -40,8 +41,21 @@ export class MBodyTileViewModel extends MediaPreviewGroupViewModel {
         super(MBodyTileViewModel.buildSnapshot(mxEvent, mediaEventHelper, documentPreviewsEnabled));
         this.mxEvent = mxEvent;
         this.mediaEventHelper = mediaEventHelper;
+||||||| 45671bc88f
+    private readonly mxEvent: MatrixEvent;
+    private readonly mediaEventHelper: MediaEventHelper;
+
+    public constructor(mxEvent: MatrixEvent, mediaEventHelper: MediaEventHelper, documentPreviewsEnabled = false) {
+        super(MBodyTileViewModel.buildSnapshot(mxEvent, mediaEventHelper, documentPreviewsEnabled));
+        this.mxEvent = mxEvent;
+        this.mediaEventHelper = mediaEventHelper;
+=======
+    public constructor(mxEvent: MatrixEvent, mediaEventHelper: MediaEventHelper) {
+        super(MBodyTileViewModel.buildSnapshot(mxEvent, mediaEventHelper));
+>>>>>>> v1.12.36
     }
 
+<<<<<<< HEAD
     /**
      * Re-derive the tile for a new value of the document previews lab. The setting can be toggled while
      * the tile is already on screen, so the entry has to be rebuilt rather than only built on construction.
@@ -60,11 +74,29 @@ export class MBodyTileViewModel extends MediaPreviewGroupViewModel {
         // end :TCHAP:
         documentPreviewsEnabled: boolean,
     ): MediaPreviewGroupSnapshot {
+||||||| 45671bc88f
+    /**
+     * Re-derive the tile for a new value of the document previews lab. The setting can be toggled while
+     * the tile is already on screen, so the entry has to be rebuilt rather than only built on construction.
+     *
+     * @param documentPreviewsEnabled Whether the document previews lab is currently enabled.
+     */
+    public setDocumentPreviewsEnabled(documentPreviewsEnabled: boolean): void {
+        this.setProps(MBodyTileViewModel.buildSnapshot(this.mxEvent, this.mediaEventHelper, documentPreviewsEnabled));
+    }
+
+    private static buildSnapshot(
+        mxEvent: MatrixEvent,
+        mediaEventHelper: MediaEventHelper,
+        documentPreviewsEnabled: boolean,
+    ): MediaPreviewGroupSnapshot {
+=======
+    private static buildSnapshot(mxEvent: MatrixEvent, mediaEventHelper: MediaEventHelper): MediaPreviewGroupSnapshot {
+>>>>>>> v1.12.36
         const downloader = new FileDownloader();
         const content = mxEvent.getContent<MediaEventContent>();
         const size = content.info?.size;
-        // Behind the same lab as the legacy file body's viewers.
-        const viewer = documentPreviewsEnabled ? documentViewerForEvent(mxEvent) : undefined;
+        const viewer = documentViewerForEvent(mxEvent);
         // includes the download buttonn if mediaEventHelper is not undefined
         const buttons: MediaPreviewEntryButton[] | undefined = mediaEventHelper && [
             ...(viewer

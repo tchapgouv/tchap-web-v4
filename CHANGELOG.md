@@ -1,3 +1,99 @@
+Changes in [1.12.36](https://github.com/element-hq/element-web/releases/tag/v1.12.36) (2026-11-24)
+==================================================================================================
+## 🦖 Deprecations
+
+* Remove feature\_dynamic\_room\_predecessors ([#35759](https://github.com/element-hq/element-web/pull/35759)). Contributed by @Half-Shot.
+
+## ✨ Features
+
+* [Backport staging] Update banner module to v2.2.0 in Dockerfile ([#35924](https://github.com/element-hq/element-web/pull/35924)). Contributed by @RiotRobot.
+* Take document previews out of labs ([#35869](https://github.com/element-hq/element-web/pull/35869)). Contributed by @ZacksBot.
+* Disable release announcement for restricted guest user ([#35566](https://github.com/element-hq/element-web/pull/35566)). Contributed by @florianduros.
+* Add keyboard navigation to the new timeline(labs) ([#35545](https://github.com/element-hq/element-web/pull/35545)). Contributed by @langleyd.
+* Hook up new timeline(labs) to RoomView's timeline shortcuts ([#35544](https://github.com/element-hq/element-web/pull/35544)). Contributed by @langleyd.
+* New timeline(labs) add jump to event and queuing  ([#35543](https://github.com/element-hq/element-web/pull/35543)). Contributed by @langleyd.
+* Add homeserver URL to profile module API ([#35786](https://github.com/element-hq/element-web/pull/35786)). Contributed by @dbkr.
+* Element Desktop sign `.dll` \& `.node` files ([#35776](https://github.com/element-hq/element-web/pull/35776)). Contributed by @t3chguy.
+* Add module apis for watching for deviceId ([#35741](https://github.com/element-hq/element-web/pull/35741)). Contributed by @Half-Shot.
+* Add isEncrypted watchable to module room object ([#35717](https://github.com/element-hq/element-web/pull/35717)). Contributed by @dbkr.
+* Add module api to wait for the client to be started ([#35712](https://github.com/element-hq/element-web/pull/35712)). Contributed by @dbkr.
+* Expose document viewer as a module API ([#35440](https://github.com/element-hq/element-web/pull/35440)). Contributed by @Half-Shot.
+* Room list: add EC preview on room tile ([#35670](https://github.com/element-hq/element-web/pull/35670)). Contributed by @florianduros.
+* Add module API for extending the credits section with additional credits  ([#35683](https://github.com/element-hq/element-web/pull/35683)). Contributed by @Half-Shot.
+* Check the recovery key without leaving the logout dialog ([#35404](https://github.com/element-hq/element-web/pull/35404)). Contributed by @kaylendog.
+* Add support for m.livekit ([#35602](https://github.com/element-hq/element-web/pull/35602)). Contributed by @Johennes.
+
+## 🐛 Bug Fixes
+
+* Fix whitespace-only names being accepted when creating a room or space ([#35883](https://github.com/element-hq/element-web/pull/35883)). Contributed by @ciefa.
+* Fix the Add button being taller than Cancel in the add subspace dialog ([#35853](https://github.com/element-hq/element-web/pull/35853)). Contributed by @VityaSchel.
+* Fix custom theme Compound overrides being ignored when the theme has font faces ([#35888](https://github.com/element-hq/element-web/pull/35888)). Contributed by @lazerg.
+* Center the avatars of collapsed event summaries on their text ([#35834](https://github.com/element-hq/element-web/pull/35834)). Contributed by @VityaSchel.
+* Display name of a room from when previewed ([#35867](https://github.com/element-hq/element-web/pull/35867)). Contributed by @florianduros.
+* Fix room list notification menu not updating after changing the notification setting ([#35866](https://github.com/element-hq/element-web/pull/35866)). Contributed by @ciefa.
+* Disregard the bits property of keyInfo.passphrase ([#35870](https://github.com/element-hq/element-web/pull/35870)). Contributed by @andybalaam.
+* Improve message retention(labs) ([#35820](https://github.com/element-hq/element-web/pull/35820)). Contributed by @langleyd.
+* Space the language and timezone settings like other form fields ([#35852](https://github.com/element-hq/element-web/pull/35852)). Contributed by @VityaSchel.
+* Fix status emoji being hidden by long display names in the member list ([#35841](https://github.com/element-hq/element-web/pull/35841)). Contributed by @mxandreas.
+* Fix untranslated "Unable to decrypt" text in room list message previews ([#35819](https://github.com/element-hq/element-web/pull/35819)). Contributed by @ciefa.
+* Fix inconsistent knocked room in the room list ([#35791](https://github.com/element-hq/element-web/pull/35791)). Contributed by @florianduros.
+* Hide discovery settings when UIFeature.identityServer is disabled ([#35775](https://github.com/element-hq/element-web/pull/35775)). Contributed by @langleyd.
+* Allow exporting keys when key storage is out of sync or the device is unverified ([#35707](https://github.com/element-hq/element-web/pull/35707)). Contributed by @kaylendog.
+* Fix not being able to rejoin an Element Call after reloading ([#35723](https://github.com/element-hq/element-web/pull/35723)). Contributed by @Half-Shot.
+* Avoid showing room encryption badge while encryption state is loading ([#35708](https://github.com/element-hq/element-web/pull/35708)). Contributed by @kaylendog.
+* Show the URL preview's thumbnail in the timeline, not the original image ([#35624](https://github.com/element-hq/element-web/pull/35624)). Contributed by @n3tman.
+* Fix missing icon in new room intro ([#35695](https://github.com/element-hq/element-web/pull/35695)). Contributed by @florianduros.
+* Fix `New room` offered when lacking space permissions ([#35692](https://github.com/element-hq/element-web/pull/35692)). Contributed by @t3chguy.
+* Fix Sign in with QR out of band confirmation logic ([#35251](https://github.com/element-hq/element-web/pull/35251)). Contributed by @hughns.
+
+
+Changes in [1.12.35](https://github.com/element-hq/element-web/releases/tag/v1.12.35) (2026-11-12)
+==================================================================================================
+## 🐛 Bug Fixes
+
+* [Backport staging] Fall back to synchronous safeStorage ([#35807](https://github.com/element-hq/element-web/pull/35807)). Contributed by @RiotRobot.
+
+
+Changes in [1.12.34](https://github.com/element-hq/element-web/releases/tag/v1.12.34) (2026-11-11)
+==================================================================================================
+## Security
+
+* Includes a fix for GHSA-jx97-gwvc-pfxx
+* Includes a fix for GHSA-pqp6-f7wc-6498
+
+## ✨ Features
+
+* Add ability to disable public rooms entirely via modules ([#35641](https://github.com/element-hq/element-web/pull/35641)). Contributed by @dbkr.
+* Harden banner module ([#35646](https://github.com/element-hq/element-web/pull/35646)). Contributed by @t3chguy.
+* Use the (now available) npm package for the element-call component ([#35637](https://github.com/element-hq/element-web/pull/35637)). Contributed by @toger5.
+* Tweak Can't confirm dialog to match designs exactly ([#35574](https://github.com/element-hq/element-web/pull/35574)). Contributed by @andybalaam.
+* Allow "userTimezone" to be configured via the config. ([#35631](https://github.com/element-hq/element-web/pull/35631)). Contributed by @Half-Shot.
+* Add a softer reset warning screen if the user has no encrypted chats ([#35415](https://github.com/element-hq/element-web/pull/35415)). Contributed by @andybalaam.
+* Persist active filter selection ([#35420](https://github.com/element-hq/element-web/pull/35420)). Contributed by @Johennes.
+* OS level Picture-in-Picture for ElementCall (Using Document Picture-in-Picture API) ([#35002](https://github.com/element-hq/element-web/pull/35002)). Contributed by @toger5.
+* Use the asynchronous safeStorage APIs ([#34965](https://github.com/element-hq/element-web/pull/34965)). Contributed by @hughns.
+* Allow generating a recovery key when logging out and this is the last device ([#35401](https://github.com/element-hq/element-web/pull/35401)). Contributed by @kaylendog.
+* Show read receipts in the new timeline(labs) ([#35276](https://github.com/element-hq/element-web/pull/35276)). Contributed by @langleyd.
+
+## 🐛 Bug Fixes
+
+* [Backport staging] Fix startup exit when migrating plaintext secrets on macOS and Windows ([#35752](https://github.com/element-hq/element-web/pull/35752)). Contributed by @RiotRobot.
+* Fix user status being clipped by user menu ([#35649](https://github.com/element-hq/element-web/pull/35649)). Contributed by @florianduros.
+* Surface configured timezone in dropdown ([#35650](https://github.com/element-hq/element-web/pull/35650)). Contributed by @Half-Shot.
+* Fix "UIFeature.AllowCreatingPublic[Rooms|Spaces]" ([#35591](https://github.com/element-hq/element-web/pull/35591)). Contributed by @dbkr.
+* Fix header color in encryption tab ([#35643](https://github.com/element-hq/element-web/pull/35643)). Contributed by @florianduros.
+* Fix timestamp overlap on caption text in bubble layout ([#35644](https://github.com/element-hq/element-web/pull/35644)). Contributed by @florianduros.
+* Fix type errors with shared-components ([#35616](https://github.com/element-hq/element-web/pull/35616)). Contributed by @Half-Shot.
+* Correctly pass X.509-related data over the Electron IPC ([#35601](https://github.com/element-hq/element-web/pull/35601)). Contributed by @kaylendog.
+* Don't set custom profile fields to `null` when deletion is meant. ([#34844](https://github.com/element-hq/element-web/pull/34844)). Contributed by @reivilibre.
+* Fix UI elements displayed despite being disable by restricted guest module  ([#35562](https://github.com/element-hq/element-web/pull/35562)). Contributed by @florianduros.
+* Compute X.509 certificate chain validity using the minimum `validTo` of all certs ([#35522](https://github.com/element-hq/element-web/pull/35522)). Contributed by @kaylendog.
+
+## 🧰 Maintenance
+
+* Update embedded Element Call package to 0.28.2 ([#35720](https://github.com/element-hq/element-web/pull/35720)). Contributed by @robintown.
+
+
 Changes in [1.12.33](https://github.com/element-hq/element-web/releases/tag/v1.12.33) (2026-10-27)
 ==================================================================================================
 ## ✨ Features

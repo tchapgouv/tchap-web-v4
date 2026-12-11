@@ -26,6 +26,7 @@ import { Action } from "../../../dispatcher/actions";
 import { type ViewRoomPayload } from "../../../dispatcher/payloads/ViewRoomPayload";
 import { doesRoomVersionSupport, PreferredRoomVersions } from "../../../utils/PreferredRoomVersions";
 import SettingsStore from "../../../settings/SettingsStore";
+import { UIFeature } from "../../../settings/UIFeature";
 import LabelledCheckbox from "../elements/LabelledCheckbox";
 import { SDKContextClass } from "../../../contexts/SDKContextClass.ts";
 import TchapRoomUtils from "~tchap-web/src/tchap/util/TchapRoomUtils.ts";
@@ -55,6 +56,9 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
     const cli = room.client;
 
     const askToJoinEnabled = SettingsStore.getValue("feature_ask_to_join");
+    const allowPublicRooms = room.isSpaceRoom()
+        ? SettingsStore.getValue(UIFeature.AllowCreatingPublicSpaces)
+        : SettingsStore.getValue(UIFeature.AllowCreatingPublicRooms);
     const roomSupportsKnock = doesRoomVersionSupport(room.getVersion(), PreferredRoomVersions.KnockRooms);
     const preferredKnockVersion = !roomSupportsKnock && promptUpgrade ? PreferredRoomVersions.KnockRooms : undefined;
 
@@ -251,6 +255,7 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
     } else if (joinRule === JoinRule.Public) {
         definitions.push({
             value: JoinRule.Public,
+<<<<<<< HEAD
             label: _t("common|public"),
             description: (
                 <>
@@ -261,6 +266,18 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
     }
     // end :TCHAP:
     
+||||||| 45671bc88f
+            label: withRecommendLabel(_t("room_settings|security|join_rule_public"), JoinRule.Public),
+            description: <>{_t("room_settings|security|join_rule_public_description")}</>,
+        },
+    ];
+=======
+            label: withRecommendLabel(_t("room_settings|security|join_rule_public"), JoinRule.Public),
+            description: <>{_t("room_settings|security|join_rule_public_description")}</>,
+            disabled: disabled || !allowPublicRooms,
+        },
+    ];
+>>>>>>> v1.12.36
 
     if (roomSupportsRestricted || preferredRestrictionVersion || joinRule === JoinRule.Restricted) {
         let description;

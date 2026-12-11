@@ -66,6 +66,7 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
     const { timelineRenderingType } = useContext(RoomContext);
     const refIFrame = useRef<HTMLIFrameElement>(null) as RefObject<HTMLIFrameElement>;
     const refLink = useRef<HTMLAnchorElement>(null) as RefObject<HTMLAnchorElement>;
+<<<<<<< HEAD
     // Replace MediaEventHelper with ContentScannerMediaHelper
     // :TCHAP: content-scanner
     const [scanState, setScanState] = useState<ScanState>("scanning");
@@ -83,6 +84,10 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
         }
     });
     //  end :TCHAP:
+||||||| 45671bc88f
+    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
+=======
+>>>>>>> v1.12.36
 
     const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
     const vm = useCreateAutoDisposedViewModel(
@@ -96,7 +101,6 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
                 timelineRenderingType,
                 refIFrame,
                 refLink,
-                documentPreviewsEnabled,
             }),
     );
 
@@ -108,9 +112,14 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
             forExport,
             showFileInfo,
             timelineRenderingType,
-            documentPreviewsEnabled,
         });
+<<<<<<< HEAD
     }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, documentPreviewsEnabled, vm, scanningMediaHelper]);
+||||||| 45671bc88f
+    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, documentPreviewsEnabled, vm]);
+=======
+    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, vm]);
+>>>>>>> v1.12.36
 
 
     // :TCHAP: return <FileBodyView vm={vm} refIFrame={refIFrame} refLink={refLink} className="mx_MFileBody" />;
@@ -123,6 +132,7 @@ interface PreviewFileBodyProps {
 }
 
 /// the new preview file tile
+<<<<<<< HEAD
 // :TCHAP: content-scanner
 // function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
 function PreviewFileBody({ mxEvent }: PreviewFileBodyProps): JSX.Element {
@@ -154,6 +164,21 @@ function PreviewFileBody({ mxEvent }: PreviewFileBodyProps): JSX.Element {
     useEffect(() => {
         vm.setDocumentPreviewsEnabled(documentPreviewsEnabled);
     }, [documentPreviewsEnabled, vm]);
+||||||| 45671bc88f
+function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
+    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
+    const vm = useCreateAutoDisposedViewModel(
+        () => new MBodyTileViewModel(mxEvent, mediaEventHelper, documentPreviewsEnabled),
+    );
+
+    // The view model is built once, so turning the lab on has to reach an already-rendered tile.
+    useEffect(() => {
+        vm.setDocumentPreviewsEnabled(documentPreviewsEnabled);
+    }, [documentPreviewsEnabled, vm]);
+=======
+function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
+    const vm = useCreateAutoDisposedViewModel(() => new MBodyTileViewModel(mxEvent, mediaEventHelper));
+>>>>>>> v1.12.36
 
     return (
         <div className="mx_EventTile_content">
