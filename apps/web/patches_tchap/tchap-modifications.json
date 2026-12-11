@@ -334,9 +334,9 @@
             "packages/shared-components/src/room/HistoryVisibilityBadge/__snapshots__/HistoryVisibilityBadge.test.tsx.snap"
         ]
     },
-    "hide-check-recovery-key-button": {
-        "comment": "Hidden until element ships a real recovery key check: https://github.com/element-hq/element-web/pull/35404",
-        "files": ["src/components/views/dialogs/LogoutDialog.tsx"]
+    "missing-pop-in-icon": {
+        "comment": "The pop-in icon used by the Element Call picture-in-picture button is not in the tchapgouv/compound-design-tokens fork (10.2.3) yet: use pop-out for both states",
+        "files": ["src/components/views/rooms/RoomHeader/RoomHeader.tsx"]
     },
     "legacy-crypto-unsupported-send-logs": {
         "comment": "Element asks to downgrade to an Element version, which Tchap users cannot do: offer to send logs to support instead",
