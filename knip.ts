@@ -88,10 +88,9 @@ export default {
                 "@types/sdp-transform",
             ],
         },
-<<<<<<< HEAD
         // // :TCHAP:
         // "apps/desktop": {
-        //     entry: ["src/preload.cts!", "electron-builder.ts!", "scripts/**"],
+        //     entry: ["src/preload.cts!", "electron-builder.ts!"],
         //     project: ["**/*.{js,ts,pcss}"],
         //     ignoreBinaries: [
         //         // Used by the fetch-package script (optional)
@@ -99,25 +98,6 @@ export default {
         //     ],
         // },
         // end :TCHAP:
-||||||| 45671bc88f
-        "apps/desktop": {
-            entry: ["src/preload.cts!", "electron-builder.ts!", "scripts/**"],
-            project: ["**/*.{js,ts,pcss}"],
-            ignoreBinaries: [
-                // Used by the fetch-package script (optional)
-                "gpg",
-            ],
-        },
-=======
-        "apps/desktop": {
-            entry: ["src/preload.cts!", "electron-builder.ts!"],
-            project: ["**/*.{js,ts,pcss}"],
-            ignoreBinaries: [
-                // Used by the fetch-package script (optional)
-                "gpg",
-            ],
-        },
->>>>>>> v1.12.36
         "modules": {
             project: ["**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,pcss}!", "!playwright/**!"],
             ignoreDependencies: [

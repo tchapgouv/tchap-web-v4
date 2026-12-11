@@ -66,7 +66,6 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
     const { timelineRenderingType } = useContext(RoomContext);
     const refIFrame = useRef<HTMLIFrameElement>(null) as RefObject<HTMLIFrameElement>;
     const refLink = useRef<HTMLAnchorElement>(null) as RefObject<HTMLAnchorElement>;
-<<<<<<< HEAD
     // Replace MediaEventHelper with ContentScannerMediaHelper
     // :TCHAP: content-scanner
     const [scanState, setScanState] = useState<ScanState>("scanning");
@@ -84,12 +83,7 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
         }
     });
     //  end :TCHAP:
-||||||| 45671bc88f
-    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
-=======
->>>>>>> v1.12.36
 
-    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
     const vm = useCreateAutoDisposedViewModel(
         () =>
             new FileBodyViewModel({
@@ -113,13 +107,7 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
             showFileInfo,
             timelineRenderingType,
         });
-<<<<<<< HEAD
-    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, documentPreviewsEnabled, vm, scanningMediaHelper]);
-||||||| 45671bc88f
-    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, documentPreviewsEnabled, vm]);
-=======
-    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, vm]);
->>>>>>> v1.12.36
+    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, vm, scanningMediaHelper]);
 
 
     // :TCHAP: return <FileBodyView vm={vm} refIFrame={refIFrame} refLink={refLink} className="mx_MFileBody" />;
@@ -132,12 +120,10 @@ interface PreviewFileBodyProps {
 }
 
 /// the new preview file tile
-<<<<<<< HEAD
 // :TCHAP: content-scanner
 // function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
 function PreviewFileBody({ mxEvent }: PreviewFileBodyProps): JSX.Element {
 // end :TCHAP:
-    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
     // :TCHAP: content-scanner
     // The helper has the same lifetime as the tile view model.
     const [scanningMediaHelper] = useState(() => new ContentScannerMediaHelper(mxEvent));
@@ -155,30 +141,11 @@ function PreviewFileBody({ mxEvent }: PreviewFileBodyProps): JSX.Element {
     // end :TCHAP:
     const vm = useCreateAutoDisposedViewModel(
         // :TCHAP: content-scanner
-        // () => new MBodyTileViewModel(mxEvent, mediaEventHelper, documentPreviewsEnabled),
-        () => new MBodyTileViewModel(mxEvent, scanningMediaHelper, documentPreviewsEnabled),
+        // () => new MBodyTileViewModel(mxEvent, mediaEventHelper),
+        () => new MBodyTileViewModel(mxEvent, scanningMediaHelper),
         // end :TCHAP:
     );
 
-    // The view model is built once, so turning the lab on has to reach an already-rendered tile.
-    useEffect(() => {
-        vm.setDocumentPreviewsEnabled(documentPreviewsEnabled);
-    }, [documentPreviewsEnabled, vm]);
-||||||| 45671bc88f
-function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
-    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
-    const vm = useCreateAutoDisposedViewModel(
-        () => new MBodyTileViewModel(mxEvent, mediaEventHelper, documentPreviewsEnabled),
-    );
-
-    // The view model is built once, so turning the lab on has to reach an already-rendered tile.
-    useEffect(() => {
-        vm.setDocumentPreviewsEnabled(documentPreviewsEnabled);
-    }, [documentPreviewsEnabled, vm]);
-=======
-function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
-    const vm = useCreateAutoDisposedViewModel(() => new MBodyTileViewModel(mxEvent, mediaEventHelper));
->>>>>>> v1.12.36
 
     return (
         <div className="mx_EventTile_content">

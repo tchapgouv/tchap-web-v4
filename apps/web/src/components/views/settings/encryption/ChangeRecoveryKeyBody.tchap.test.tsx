@@ -12,10 +12,6 @@ import { ChangeRecoveryKeyBody } from "./ChangeRecoveryKeyBody";
 import Modal from "../../../../Modal";
 import ErrorDialog from "../../dialogs/ErrorDialog";
 import { DeviceListener } from "../../../../device-listener";
-// :TCHAP: recovery-code-flow-improve
-import Spinner from "../../elements/Spinner";
-import TchapRecoveryCodeSuccessDialog from "~tchap-web/src/tchap/components/views/dialogs/TchapRecoveryCodeSuccessDialog";
-// end :TCHAP:
 
 vi.mock("@element-hq/element-web-shared-utils", async () => ({
     ...(await vi.importActual("@element-hq/element-web-shared-utils")),
@@ -31,7 +27,7 @@ describe("<ChangeRecoveryKeyBody /> (Tchap)", () => {
 
     beforeEach(() => {
         matrixClient = createTestClient();
-        // :TCHAP: recovery-code-flow-improve - Tchap opens a spinner then a success dialog, which must close for onFinish to run
+        // :TCHAP: recovery-code-flow-improve - no OK button to click in the error test without a real modal
         vi.spyOn(Modal, "createDialog").mockReturnValue({
             finished: Promise.resolve([true]),
             close: vi.fn(),
@@ -103,10 +99,10 @@ describe("<ChangeRecoveryKeyBody /> (Tchap)", () => {
 
             await user.click(finishButton);
             expect(setAccountDataSpy).toHaveBeenCalledWith("io.element.recovery", { enabled: true });
-            // :TCHAP: recovery-code-flow-improve - key copied on continue, spinner then success dialog before finishing
+            // :TCHAP: recovery-code-flow-improve - key copied on continue, and no modal opened on top of the
+            // hosting dialog: it would unmount the dialog, which would restart the flow when shown again
             expect(copyPlainTextToClipboard).toHaveBeenCalledWith("encoded private key");
-            expect(Modal.createDialog).toHaveBeenCalledWith(Spinner, undefined, "mx_Dialog_spinner");
-            expect(Modal.createDialog).toHaveBeenCalledWith(TchapRecoveryCodeSuccessDialog);
+            expect(Modal.createDialog).not.toHaveBeenCalled();
             // end :TCHAP:
             expect(onFinish).toHaveBeenCalledWith();
         });
@@ -195,6 +191,31 @@ describe("<ChangeRecoveryKeyBody /> (Tchap)", () => {
                 new Error("can't bootstrap"),
             );
         });
+
+        // :TCHAP: recovery-code-flow-improve
+        it("should show a spinner in place of the form while the key is saved", async () => {
+            vi.spyOn(DeviceListener.sharedInstance(), "keyStorageOutOfSyncNeedsBackupReset").mockResolvedValue(false);
+            let resolveBootstrap!: () => void;
+            vi.mocked(matrixClient.getCrypto()!).bootstrapSecretStorage.mockImplementation(
+                () => new Promise<void>((r) => (resolveBootstrap = r)),
+            );
+
+            const user = userEvent.setup();
+            const onFinish = vi.fn();
+            renderComponent(false, onFinish);
+
+            await waitFor(() => user.click(screen.getByRole("button", { name: "action" })));
+            await waitFor(() => expect(screen.getByText("Enter your recovery key to confirm")).toBeInTheDocument());
+            await userEvent.type(screen.getByTitle("Enter recovery key"), "encoded private key");
+            await user.click(screen.getByRole("button", { name: "Finish set up" }));
+
+            await waitFor(() => expect(screen.getByTestId("spinner")).toBeInTheDocument());
+            expect(screen.queryByTitle("Enter recovery key")).not.toBeInTheDocument();
+
+            resolveBootstrap();
+            await waitFor(() => expect(onFinish).toHaveBeenCalledWith());
+        });
+        // end :TCHAP:
 
         it("should disallow repeated attempts to change the recovery key", async () => {
             vi.spyOn(DeviceListener.sharedInstance(), "keyStorageOutOfSyncNeedsBackupReset").mockResolvedValue(false);

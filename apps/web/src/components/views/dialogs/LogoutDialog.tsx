@@ -166,7 +166,8 @@ export default function LogoutDialog(props: IProps): JSX.Element {
             >
                 <EncryptionCardEmphasisedContent>
                     <Text>{_t("auth|logout_dialog|setup_secure_backup_description")}</Text>
-                    <Text as="a" target="_blank" href="https://element.io/en/help#encryption16">
+                    {/* :TCHAP: <Text as="a" target="_blank" href="https://element.io/en/help#encryption16"> */}
+                    <Text as="a" target="_blank" href={TchapUrls.lockedMessagesPage}>
                         {_t("action|learn_more")} <PopOutIcon />
                     </Text>
                 </EncryptionCardEmphasisedContent>
@@ -182,158 +183,6 @@ export default function LogoutDialog(props: IProps): JSX.Element {
         );
     }
 
-<<<<<<< HEAD
-        case BackupStatus.NO_CRYPTO:
-            return <ConfirmLogout onFinished={onFinished} />;
-
-        case BackupStatus.BACKUP_ACTIVE:
-            // Only device, but recovery is set up: make sure the user still has their recovery key
-            return (
-                <BaseDialog
-                    contentId="mx_Dialog_content"
-                    hasCancel={true}
-                    onFinished={onFinished}
-                    className="mx_LogoutDialog"
-                    aria-label={_t("action|sign_out")}
-                >
-                    <EncryptionCard
-                        Icon={InfoIcon}
-                        title={_t("auth|logout_dialog|check_recovery_key_title")}
-                        className="mx_EncryptionCard_noBorder"
-                    >
-                        <EncryptionCardEmphasisedContent>
-                            <Text>{_t("auth|logout_dialog|setup_secure_backup_description")}</Text>
-                        </EncryptionCardEmphasisedContent>
-                        <EncryptionCardButtons>
-                            <Button destructive={true} onClick={onLogoutConfirm} Icon={DeleteIcon}>
-                                {_t("auth|logout_dialog|continue")}
-                            </Button>
-                            {/* :TCHAP: hide-check-recovery-key-button - it only opens the encryption settings, until element ships a real check (element-hq/element-web#35404)
-                            <Button kind="secondary" onClick={() => openSettingsWithState("main")}>
-                                {_t("auth|logout_dialog|check_recovery_key")}
-                            </Button>
-                            end :TCHAP: */}
-                            <Button kind="tertiary" onClick={() => openSettingsWithState("change_recovery_key")}>
-                                {_t("auth|logout_dialog|generate_recovery_key")}
-                            </Button>
-                        </EncryptionCardButtons>
-                    </EncryptionCard>
-                </BaseDialog>
-            );
-
-        case BackupStatus.NO_BACKUP:
-        case BackupStatus.SERVER_BACKUP_BUT_DISABLED:
-        case BackupStatus.ERROR:
-        case BackupStatus.BACKUP_NO_RECOVERY: {
-            return (
-                <BaseDialog
-                    contentId="mx_Dialog_content"
-                    hasCancel={true}
-                    onFinished={onFinished}
-                    className="mx_LogoutDialog"
-                    aria-label={_t("action|sign_out")}
-                >
-                    <EncryptionCard
-                        Icon={ErrorIcon}
-                        destructive={true}
-                        title={_t("auth|logout_dialog|setup_key_backup_title")}
-                        className="mx_EncryptionCard_noBorder"
-                    >
-                        <EncryptionCardEmphasisedContent>
-                            <Text>{_t("auth|logout_dialog|setup_secure_backup_description")}</Text>
-                            {/* :TCHAP: */}
-                            <Text as="a" target="_blank" href={TchapUrls.lockedMessagesPage}>
-                                {_t("action|learn_more")} <PopOutIcon />
-                            </Text>
-                        </EncryptionCardEmphasisedContent>
-                        <EncryptionCardButtons>
-                            <Button onClick={() => openSettingsWithState("set_recovery_key")} Icon={KeyIcon}>
-                                {_t("settings|encryption|recovery|set_up_recovery")}
-                            </Button>
-                            <Button kind="tertiary" destructive={true} onClick={onLogoutConfirm} Icon={SignOutIcon}>
-                                {_t("auth|logout_dialog|skip_key_backup")}
-                            </Button>
-                        </EncryptionCardButtons>
-                    </EncryptionCard>
-                </BaseDialog>
-            );
-        }
-    }
-||||||| 45671bc88f
-        case BackupStatus.NO_CRYPTO:
-            return <ConfirmLogout onFinished={onFinished} />;
-
-        case BackupStatus.BACKUP_ACTIVE:
-            // Only device, but recovery is set up: make sure the user still has their recovery key
-            return (
-                <BaseDialog
-                    contentId="mx_Dialog_content"
-                    hasCancel={true}
-                    onFinished={onFinished}
-                    className="mx_LogoutDialog"
-                    aria-label={_t("action|sign_out")}
-                >
-                    <EncryptionCard
-                        Icon={InfoIcon}
-                        title={_t("auth|logout_dialog|check_recovery_key_title")}
-                        className="mx_EncryptionCard_noBorder"
-                    >
-                        <EncryptionCardEmphasisedContent>
-                            <Text>{_t("auth|logout_dialog|setup_secure_backup_description")}</Text>
-                        </EncryptionCardEmphasisedContent>
-                        <EncryptionCardButtons>
-                            <Button destructive={true} onClick={onLogoutConfirm} Icon={DeleteIcon}>
-                                {_t("auth|logout_dialog|continue")}
-                            </Button>
-                            <Button kind="secondary" onClick={() => openSettingsWithState("main")}>
-                                {_t("auth|logout_dialog|check_recovery_key")}
-                            </Button>
-                            <Button kind="tertiary" onClick={() => openSettingsWithState("change_recovery_key")}>
-                                {_t("auth|logout_dialog|generate_recovery_key")}
-                            </Button>
-                        </EncryptionCardButtons>
-                    </EncryptionCard>
-                </BaseDialog>
-            );
-
-        case BackupStatus.NO_BACKUP:
-        case BackupStatus.SERVER_BACKUP_BUT_DISABLED:
-        case BackupStatus.ERROR:
-        case BackupStatus.BACKUP_NO_RECOVERY: {
-            return (
-                <BaseDialog
-                    contentId="mx_Dialog_content"
-                    hasCancel={true}
-                    onFinished={onFinished}
-                    className="mx_LogoutDialog"
-                    aria-label={_t("action|sign_out")}
-                >
-                    <EncryptionCard
-                        Icon={ErrorIcon}
-                        destructive={true}
-                        title={_t("auth|logout_dialog|setup_key_backup_title")}
-                        className="mx_EncryptionCard_noBorder"
-                    >
-                        <EncryptionCardEmphasisedContent>
-                            <Text>{_t("auth|logout_dialog|setup_secure_backup_description")}</Text>
-                            <Text as="a" target="_blank" href="https://element.io/en/help#encryption16">
-                                {_t("action|learn_more")} <PopOutIcon />
-                            </Text>
-                        </EncryptionCardEmphasisedContent>
-                        <EncryptionCardButtons>
-                            <Button onClick={() => openSettingsWithState("set_recovery_key")} Icon={KeyIcon}>
-                                {_t("settings|encryption|recovery|set_up_recovery")}
-                            </Button>
-                            <Button kind="tertiary" destructive={true} onClick={onLogoutConfirm} Icon={SignOutIcon}>
-                                {_t("auth|logout_dialog|skip_key_backup")}
-                            </Button>
-                        </EncryptionCardButtons>
-                    </EncryptionCard>
-                </BaseDialog>
-            );
-        }
-    }
-=======
     return (
         <BaseDialog
             contentId="mx_Dialog_content"
@@ -346,7 +195,6 @@ export default function LogoutDialog(props: IProps): JSX.Element {
             <MatrixClientContext.Provider value={client}>{card}</MatrixClientContext.Provider>
         </BaseDialog>
     );
->>>>>>> v1.12.36
 }
 
 interface SubComponentProps {
