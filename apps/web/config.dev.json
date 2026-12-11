@@ -60,7 +60,6 @@
         "https://matrix.ext01.tchap.incubateur.net": false
     },
     "setting_defaults": {
-        "breadcrumbs": true,
         "UIFeature.voip": true,
         "UIFeature.shareSocial": false,
         "UIFeature.registration": true,

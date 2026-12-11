@@ -154,7 +154,6 @@
         "https://matrix.agent.ssi.tchap.gouv.fr": false
     },
     "setting_defaults": {
-        "breadcrumbs": true,
         "UIFeature.voip": true,
         "UIFeature.shareSocial": false,
         "UIFeature.registration": true,
