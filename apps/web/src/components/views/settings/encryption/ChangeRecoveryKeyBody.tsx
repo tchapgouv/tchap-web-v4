@@ -25,6 +25,8 @@ import { logErrorAndShowErrorDialog } from "../../../../utils/ErrorUtils.tsx";
 import { DeviceListener, RECOVERY_ACCOUNT_DATA_KEY } from "../../../../device-listener";
 import { resetKeyBackupAndWait } from "../../../../utils/crypto/resetKeyBackup";
 
+import { enableKeyBackup } from "~tchap-web/src/tchap/util/TchapKeyBackup"; // :TCHAP: logout-recovery-enables-backup
+
 /**
  * The possible states of the component.
  * - `save_key_flow`: A new generated recovery key is displayed to the user and they are asked to save it.
@@ -51,6 +53,15 @@ interface ChangeRecoveryKeyBodyProps {
      * Whether the card is shown in a dialog, which adjusts its styling. Passed to {@link EncryptionCard}.
      */
     dialog?: boolean;
+    // :TCHAP: logout-recovery-enables-backup
+    // TODO: to propose to Element. Their logout dialog shortcut (element-hq/element-web#33426, #35401)
+    // skips the settings rule that recovery needs key storage.
+    /**
+     * Whether to turn key backup on as well, if it is off, when the new key is saved.
+     * Set by the logout dialog: the key alone would not let the user restore their messages.
+     */
+    enableKeyBackupIfOff?: boolean;
+    // end :TCHAP:
 }
 
 /**
@@ -62,6 +73,7 @@ export function ChangeRecoveryKeyBody({
     onFinish,
     onCancelClick,
     dialog,
+    enableKeyBackupIfOff, // :TCHAP: logout-recovery-enables-backup
 }: Readonly<ChangeRecoveryKeyBodyProps>): JSX.Element | null {
     const matrixClient = useMatrixClientContext();
 
@@ -119,7 +131,14 @@ export function ChangeRecoveryKeyBody({
                             // deviceListener.whilePaused() sets its client to undefined, so
                             // keyStorageOutOfSyncNeedsBackupReset won't be able to check
                             // the backup state.
-                            const needsBackupReset = await deviceListener.keyStorageOutOfSyncNeedsBackupReset(true);
+                            // :TCHAP: logout-recovery-enables-backup
+                            const mustEnableBackup =
+                                !!enableKeyBackupIfOff && (await crypto.getActiveSessionBackupVersion()) === null;
+                            // Turning backup on already creates a new backup when needed, so no reset on top of it.
+                            // const needsBackupReset = await deviceListener.keyStorageOutOfSyncNeedsBackupReset(true);
+                            const needsBackupReset =
+                                !mustEnableBackup && (await deviceListener.keyStorageOutOfSyncNeedsBackupReset(true));
+                            // end :TCHAP:
                             logger.debug(
                                 `ChangeRecoveryKey: user confirmed recovery key; now doing change. needsBackupReset: ${needsBackupReset}`,
                             );
@@ -127,6 +146,12 @@ export function ChangeRecoveryKeyBody({
                                 // We need to enable the cache to avoid to prompt the user to enter the new key
                                 // when we will try to access the secret storage during the bootstrap
                                 await withSecretStorageKeyCache(async () => {
+                                    // :TCHAP: logout-recovery-enables-backup - before the bootstrap, so that the
+                                    // backup key is stored in secret storage with the new recovery key
+                                    if (mustEnableBackup) {
+                                        await enableKeyBackup(matrixClient, crypto);
+                                    }
+                                    // end :TCHAP:
                                     await crypto.bootstrapSecretStorage({
                                         setupNewSecretStorage: true,
                                         createSecretStorageKey: async () => recoveryKey,

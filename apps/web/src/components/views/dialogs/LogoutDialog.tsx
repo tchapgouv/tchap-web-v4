@@ -100,6 +100,8 @@ export default function LogoutDialog(props: IProps): JSX.Element {
             <ChangeRecoveryKeyBody
                 userHasRecoveryKey={backupStatus === BackupStatus.BACKUP_ACTIVE}
                 dialog={true}
+                // :TCHAP: logout-recovery-enables-backup - TODO: to propose to Element, see ChangeRecoveryKeyBody
+                enableKeyBackupIfOff={true}
                 onCancelClick={() => setStep(Step.Start)}
                 onFinish={() => setStep(Step.KeyActive)}
             />
