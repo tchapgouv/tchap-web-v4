@@ -12,7 +12,9 @@ import { Text, Button, IconButton, Menu, MenuItem, Tooltip } from "@vector-im/co
 import VideoCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/video-call-solid";
 import VoiceCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/voice-call-solid";
 import PopOutIcon from "@vector-im/compound-design-tokens/assets/web/icons/pop-out";
-import PopInIcon from "@vector-im/compound-design-tokens/assets/web/icons/pop-in";
+// :TCHAP: missing-pop-in-icon - the icon is not in the tchapgouv/compound-design-tokens fork (10.2.3) yet
+// import PopInIcon from "@vector-im/compound-design-tokens/assets/web/icons/pop-in";
+// end :TCHAP:
 import CloseCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/close";
 import ThreadsIcon from "@vector-im/compound-design-tokens/assets/web/icons/threads-solid";
 import RoomInfoIcon from "@vector-im/compound-design-tokens/assets/web/icons/info-solid";
@@ -62,6 +64,10 @@ import { TchapRoomType } from "~tchap-web/src/tchap/@types/tchap.ts";
 import Modal from "~tchap-web/src/Modal.tsx";
 import { useTchapRoom } from "~tchap-web/src/tchap/util/TchapRoomHook.ts";
 import TchapRoomTypeRoomHeader from "~tchap-web/src/tchap/components/views/rooms/TchapRoomTypeRoomHeader.tsx"; // :TCHAP: customize-room-header-bar
+
+// :TCHAP: missing-pop-in-icon
+const PopInIcon = PopOutIcon;
+// end :TCHAP:
 
 function RoomHeaderButtons({ room, extraButtons }: { room: Room; extraButtons?: JSX.Element }): JSX.Element {
     const sdkContext = useContext(SDKContext);
