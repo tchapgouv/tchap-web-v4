@@ -79,10 +79,6 @@
         "en": "If you've forgotten your verification code you can <button>set up new recovery options</button>",
         "fr": "Si vous avez oublié votre code de vérification, vous pouvez <button>définir de nouvelles options de récupération</button>"
     },
-    "restore_key_backup_dialog|phrase_forgotten_text": {
-        "en": "If you've forgotten your Security Phrase you can <button1>use your verification code</button1> or <button2>set up new recovery options</button2>",
-        "fr": "Si vous avez oublié votre phrase secrète vous pouvez <button1>utiliser votre code de vérification</button1> ou <button2>définir de nouvelles options de récupération</button2>"
-    },
     "If you've submitted a bug to the Tchap team (via support or GitHub), debug logs can help us track down the problem.": {
         "en": "If you've submitted a bug to the Tchap team (via support or GitHub), debug logs can help us track down the problem.",
         "fr": "Si vous avez signalé une anomalie à l'équipe Tchap (via le support ou GitHub), les journaux de débogage peuvent nous aider à cibler le problème."
@@ -984,10 +980,6 @@
         "en": "Your bug report was rejected for safety reasons, as it contained a verification code.",
         "fr": "Votre rapport de bogue a été rejeté pour des raisons de sécurité, car il contenait un code de vérification."
     },
-    "settings|encryption|delete_key_storage|description": {
-        "en": "Deleting the automatic backup will delete your actual verification code and message keys from the server and turn off the following security features:",
-        "fr": "Désactiver la sauvegarde supprimera votre code de vérification actuelle et désactivera d’autres mesures de sécurité. Dans ce cas :"
-    },
     "error|update_power_level": {
         "en": "You can not give admin or moderator rank to an invited external user",
         "fr": "Vous n'avez pas la possibilité de nommer un invité externe au rang d'administrateur ou de modérateur"
@@ -1156,5 +1148,57 @@
     "settings|encryption|key_storage|recovery_requires_key_storage": {
         "en": "Automatic backup of messages must be turned on to set up the verification code",
         "fr": "La sauvegarde automatique des messages doit être activée pour configurer le code de vérification"
+    },
+    "auth|logout_dialog|check_recovery_key": {
+        "en": "Check your verification code",
+        "fr": "Vérifier votre code de vérification"
+    },
+    "auth|logout_dialog|key_checked_title": {
+        "en": "Your verification code is valid",
+        "fr": "Votre code de vérification est valide"
+    },
+    "settings|encryption|recovery|check_title": {
+        "en": "Check your verification code",
+        "fr": "Vérifier votre code de vérification"
+    },
+    "settings|encryption|recovery|check_description": {
+        "en": "Enter the verification code you saved to make sure it is correct and active.",
+        "fr": "Saisissez le code de vérification que vous avez enregistré pour vous assurer qu'il est correct et actif."
+    },
+    "settings|encryption|recovery|check_error": {
+        "en": "Incorrect verification code",
+        "fr": "Code de vérification incorrect"
+    },
+    "settings|encryption|recovery|check_failed_title": {
+        "en": "Failed to check the verification code",
+        "fr": "Échec de la vérification du code"
+    },
+    "settings|encryption|recovery|key_active_title": {
+        "en": "Your new verification code is now active",
+        "fr": "Votre nouveau code de vérification est maintenant actif"
+    },
+    "settings|encryption|recovery|key_active_description": {
+        "en": "You can use your verification code to verify new devices or recover your encrypted messages if you lose access to all your devices.",
+        "fr": "Vous pouvez utiliser votre code de vérification pour vérifier de nouveaux appareils ou récupérer vos messages chiffrés si vous perdez l'accès à tous vos appareils."
+    },
+    "settings|encryption|recovery|backup_set_up_hint": {
+        "en": "To change your verification code, go to <b>Settings → Encrypted messages</b>",
+        "fr": "Pour modifier votre code de vérification, accédez à <b>Paramètres → Messages chiffrés</b>"
+    },
+    "settings|encryption|delete_key_storage_title": {
+        "en": "Are you sure you want to turn off the automatic backup of messages?",
+        "fr": "Voulez-vous vraiment désactiver la sauvegarde automatique des messages ?"
+    },
+    "encryption|delete_key_storage|description": {
+        "en": "You will lose your encrypted message history and will need to reset the security of all your devices if you remove all of them.",
+        "fr": "Vous perdrez l'historique de vos messages chiffrés et devrez réinitialiser la sécurité de tous vos appareils si vous les supprimez tous."
+    },
+    "encryption|delete_key_storage|error": {
+        "en": "Failed to turn off the automatic backup. Please try again.",
+        "fr": "Impossible de désactiver la sauvegarde automatique. Veuillez réessayer."
+    },
+    "settings|encryption|advanced|breadcrumb_first_description_no_encrypted_devices": {
+        "en": "It looks like you don't have any encrypted messages yet. If this is correct, you can safely reset the security of all your devices",
+        "fr": "Il semble que vous n'ayez pas encore de messages chiffrés. Si c'est bien le cas, vous pouvez réinitialiser la sécurité de tous vos appareils sans risque"
     }
 }
