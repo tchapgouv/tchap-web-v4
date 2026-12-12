@@ -17,5 +17,6 @@ const DOCKER_IMAGE =
 export class SynapseContainer extends BaseSynapseContainer {
     public constructor() {
         super(DOCKER_IMAGE);
+        //this.withPlatform("linux/amd64");
     }
 }
