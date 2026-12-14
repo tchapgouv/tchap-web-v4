@@ -97,7 +97,8 @@
         "welcome_background_url": "themes/tchap/img/backgrounds/tchap-bg.jpg"
     },
     "embedded_pages": {
-        "welcome_url": "welcome_mas.html"
+        "welcome_url": "welcome_mas.html",
+        "login_for_welcome": true
     },
     "user_notice": {
         "title": "DEV",

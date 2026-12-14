@@ -625,8 +625,8 @@
         "fr": "S'identifier avec <br/><b>ProConnect </b>"
     },
     "auth|proconnect|email_placeholder": {
-        "en": "Your professional email",
-        "fr": "Votre adresse mail professionnelle"
+        "en": "Enter your professional email to start",
+        "fr": "Saissisez votre adresse mail professionnelle pour commencer"
     },
     "welcome|sso|proconnect_explanation": {
         "en": "-> What is ProConnect ?",
@@ -1001,12 +1001,12 @@
         "fr": "Vous n'avez pas la possibilité de nommer un invité externe au rang d'administrateur ou de modérateur"
     },
     "auth|email_verification_title": {
-        "en": "Authentificate to Tchap",
-        "fr": "Authentification à Tchap"
+        "en": "The instant messaging app of the French public sector",
+        "fr": "La messagerie instantanée du secteur public"
     },
     "auth|email_verification_description": {
-        "en": "Tchap use a new authentification service, more robust and standardized to secure your conversations. Fill in your email to begin.",
-        "fr": "Tchap utilise désormais un service d'authentification plus robuste et standardisé pour sécuriser davantage vos échanges. Renseignez votre mail pour commencer."
+        "en": "Designed and managed by the French Administration, for agents of the three public functions, to communicate easily with high security standards.",
+        "fr": "Conçue et gérée par l'Administration française, au bénéfice de la fonction publique, pour communiquer facilement en toute sécurité."
     },
     "room_settings|security|history_visibility_warning": {
         "en": "Changes won't affect past messages, only new ones.",

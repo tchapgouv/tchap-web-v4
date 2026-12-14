@@ -55,6 +55,21 @@
     margin-top: 12px;
 }
 
+.mx_AuthPage_modal {
+    display: flex;
+    margin: 70px auto auto;
+    border-radius: var(--cpd-space-6x);
+    background-color: $authpage-modal-bg-color;
+
+    @media only screen and (max-height: 768px) {
+        margin-top: 50px;
+    }
+
+    @media only screen and (max-width: 480px) {
+        margin-top: 0;
+    }
+}
+
 .mx_AuthPage_modalContent {
 
     .mx_SecondaryButton  {
