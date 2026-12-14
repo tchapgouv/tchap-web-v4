@@ -208,7 +208,7 @@ export default abstract class BasePlatform {
         avatarUrl: string | null,
         room: Room,
         ev?: MatrixEvent,
-    ): Notification {
+    ): Notification | null { // :TCHAP: add null type
         const notifBody: NotificationOptions = {
             body: msg,
             silent: true, // we play our own sounds

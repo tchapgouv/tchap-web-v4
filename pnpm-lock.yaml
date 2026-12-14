@@ -383,7 +383,7 @@ importers:
         version: 7.29.10
       '@element-hq/element-call-component':
         specifier: github:element-hq/element-call#6438c18b73773904557baa0b359f3ebed1be76e2&path:/component
-        version: https://codeload.github.com/element-hq/element-call/tar.gz/6438c18b73773904557baa0b359f3ebed1be76e2#path:/component(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(@vector-im/compound-web@10.3.1)(matrix-js-sdk@45.0.0)(react-dom@19.3.0)(react@19.3.0)
+        version: https://codeload.github.com/element-hq/element-call/tar.gz/6438c18b73773904557baa0b359f3ebed1be76e2#path:/component(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(@vector-im/compound-web@10.3.1)(matrix-js-sdk@45.0.0)(react-dom@19.3.0)(react@19.3.0)
       '@element-hq/element-web-module-api':
         specifier: workspace:*
         version: link:../../packages/module-api
@@ -412,25 +412,25 @@ importers:
         specifier: ^11.0.0
         version: 11.5.0
       '@tauri-apps/api':
-        specifier: ^2.11.0
+        specifier: ^2.12.4
         version: 2.12.4
       '@tauri-apps/plugin-deep-link':
-        specifier: ^2.4.9
+        specifier: ^2.6.3
         version: 2.6.3
       '@tauri-apps/plugin-log':
-        specifier: ^2.10.1
-        version: 2.10.1
+        specifier: ^2.10.2
+        version: 2.10.2
       '@tauri-apps/plugin-notification':
-        specifier: ^2.3.3
-        version: 2.8.0
+        specifier: ^2.8.1
+        version: 2.8.1
       '@tauri-apps/plugin-opener':
-        specifier: ^2.5.4
-        version: 2.7.2
+        specifier: ^2.7.3
+        version: 2.7.3
       '@tauri-apps/plugin-process':
-        specifier: ^2.3.1
+        specifier: ^2.4.0
         version: 2.4.0
       '@tauri-apps/plugin-updater':
-        specifier: ^2.10.1
+        specifier: ^2.14.1
         version: 2.14.1
       '@types/png-chunks-extract':
         specifier: ^1.0.2
@@ -440,7 +440,7 @@ importers:
         version: https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15(@types/react@19.3.0)(react@19.3.0)
       '@vector-im/compound-web':
         specifier: 'catalog:'
-        version: 10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
+        version: 10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
       '@vector-im/matrix-wysiwyg':
         specifier: 2.40.0
         version: 2.40.0(patch_hash=7bdf6150f2905bc2f055a6bcaa7b9d78fa7ffde82e800bcc454ac7b0096bd65e)(react@19.3.0)
@@ -942,7 +942,7 @@ importers:
         version: https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15(@types/react@19.3.0)(react@19.3.0)
       '@vector-im/compound-web':
         specifier: ^9.0.0
-        version: 9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
+        version: 9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
       motion:
         specifier: ^14.0.0
         version: 14.0.0(react-dom@19.3.0)(react@19.3.0)
@@ -1021,7 +1021,7 @@ importers:
         version: https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15(@types/react@19.3.0)(react@19.3.0)
       '@vector-im/compound-web':
         specifier: ^9.0.0
-        version: 9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
+        version: 9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
       styled-components:
         specifier: ^6.1.18
         version: 6.5.3(react-dom@19.3.0)(react@19.3.0)
@@ -1089,7 +1089,7 @@ importers:
         version: https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15(@types/react@19.3.0)(react@19.3.0)
       '@vector-im/compound-web':
         specifier: ^9.0.0
-        version: 9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
+        version: 9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
       matrix-widget-api:
         specifier: ^1.20.0
         version: 1.20.0
@@ -1405,7 +1405,7 @@ importers:
         version: typescript@7.0.2
       '@vector-im/compound-web':
         specifier: 'catalog:'
-        version: 10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
+        version: 10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.1.2(vite@8.3.4)
@@ -5509,14 +5509,14 @@ packages:
   '@tauri-apps/plugin-deep-link@2.6.3':
     resolution: {integrity: sha512-L+fjyGe5RPBtfh3VUSl1HslC0/xW7frDvdsZk37d9UdqOpKwD9P0PmblSk7Q/WCiAEHZ9J9Pn7VyiecBBdiy/A==}
 
-  '@tauri-apps/plugin-notification@2.8.0':
-    resolution: {integrity: sha512-BB9Kk2emiNHyMjIQr3k/ye8RKD2RJeOPCjM5OZLF+4/pO6Kfjl9RtkX4hVCe1vqgbAx5HjHXjf0O8rtdW2F2dw==}
+  '@tauri-apps/plugin-log@2.10.2':
+    resolution: {integrity: sha512-Vx6uLv9GIqzrnze3poz1LThP1dFi7PHkOVesVewlT8zhYiVFhF7lQIIGXgjh5qtUUUNTzC9/Cv1DiRcSyxI/Mw==}
 
-  '@tauri-apps/plugin-log@2.10.1':
-    resolution: {integrity: sha512-QYgxDunUZP+Cd3ev+8ItOc3Q6uUFkEhRHdTolxUtlC/8SGsc5IyVjGgFclprkAx736HUCUYfh2vqUr3qwNfTTw==}
+  '@tauri-apps/plugin-notification@2.8.1':
+    resolution: {integrity: sha512-B+OCJv17XCFQxAhe2+fn2bHqQ1fz/hGnYHeT++yv8+q0daOH5o1ghX7MmxWgoGFp7POaNn4UMONclHeZn65mJA==}
 
-  '@tauri-apps/plugin-opener@2.7.2':
-    resolution: {integrity: sha512-LyybP1VSzTMQiaFYcsbAse47KpivlyXdLZMQzGLEnkgQacGESnpjAfFoQ6h5sqWgAdZDH9szYjPzHMpv0Sz+TQ==}
+  '@tauri-apps/plugin-opener@2.7.3':
+    resolution: {integrity: sha512-Nm+v7vLBCDzYZxrmCJhpMgtPsPsKt5myMs7SMU/aBjPOmAFI1RrHfhMz7t5KlxjMOzRcelyNq1/j0pmC9SmBVA==}
 
   '@tauri-apps/plugin-process@2.4.0':
     resolution: {integrity: sha512-GddrmsSLAYrLa/yTXlXK/YRDzUgYeeOnUXTbiyvJWkmI424RmDPD3FVLeqcon7rv6O6ZfhBilcrHWnSo7o6hIQ==}
@@ -12744,12 +12744,12 @@ snapshots:
 
   '@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.7)':
     dependencies:
-      '@babel/core': 7.29.7(supports-color@10.2.2)
+      '@babel/core': 7.29.7(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.7
 
   '@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.7)':
     dependencies:
-      '@babel/core': 7.29.7(supports-color@10.2.2)
+      '@babel/core': 7.29.7(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.7
 
   '@babel/plugin-syntax-unicode-sets-regex@7.18.6(@babel/core@7.29.7)':
@@ -14064,10 +14064,10 @@ snapshots:
     transitivePeerDependencies:
       - '@algolia/client-search'
 
-  '@element-hq/element-call-component@https://codeload.github.com/element-hq/element-call/tar.gz/6438c18b73773904557baa0b359f3ebed1be76e2#path:/component(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(@vector-im/compound-web@10.3.1)(matrix-js-sdk@45.0.0)(react-dom@19.3.0)(react@19.3.0)':
+  '@element-hq/element-call-component@https://codeload.github.com/element-hq/element-call/tar.gz/6438c18b73773904557baa0b359f3ebed1be76e2#path:/component(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(@vector-im/compound-web@10.3.1)(matrix-js-sdk@45.0.0)(react-dom@19.3.0)(react@19.3.0)':
     dependencies:
       '@vector-im/compound-design-tokens': https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15(@types/react@19.3.0)(react@19.3.0)
-      '@vector-im/compound-web': 10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
+      '@vector-im/compound-web': 10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)
       matrix-js-sdk: 45.0.0
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -16530,15 +16530,15 @@ snapshots:
     dependencies:
       '@tauri-apps/api': 2.12.4
 
-  '@tauri-apps/plugin-notification@2.8.0':
+  '@tauri-apps/plugin-log@2.10.2':
     dependencies:
       '@tauri-apps/api': 2.12.4
 
-  '@tauri-apps/plugin-log@2.10.1':
+  '@tauri-apps/plugin-notification@2.8.1':
     dependencies:
       '@tauri-apps/api': 2.12.4
 
-  '@tauri-apps/plugin-opener@2.7.2':
+  '@tauri-apps/plugin-opener@2.7.3':
     dependencies:
       '@tauri-apps/api': 2.12.4
 
@@ -17125,7 +17125,7 @@ snapshots:
       '@types/react': 19.3.0
       react: 19.3.0
 
-  '@vector-im/compound-web@10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)':
+  '@vector-im/compound-web@10.3.1(patch_hash=95eef1155685213da1d81220fc4e713e65d2220aab58095cfc6a92f228179e06)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.0)(react@19.3.0)
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.0)(react@19.3.0)
@@ -17147,7 +17147,7 @@ snapshots:
       - '@types/react-dom'
       - react-dom
 
-  '@vector-im/compound-web@9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)':
+  '@vector-im/compound-web@9.9.0(patch_hash=66def2c4e04977f8700ca3c29c2bee18d69ecf411490424574b175ec562352fd)(@fontsource/inconsolata@5.3.0)(@fontsource/inter@5.3.0)(@types/react-dom@19.3.0)(@types/react@19.3.0)(@vector-im/compound-design-tokens@@vector-im/compound-design-tokens@https://codeload.github.com/tchapgouv/compound-design-tokens/tar.gz/adb175d69a4fff4040268387da125928c4682c15)(react-dom@19.3.0)(react@19.3.0)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.0)(react@19.3.0)
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.0)(react@19.3.0)
