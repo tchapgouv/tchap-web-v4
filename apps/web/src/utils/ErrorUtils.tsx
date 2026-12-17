@@ -16,6 +16,7 @@ import { type ValidatedServerConfig } from "./ValidatedServerConfig";
 import ExternalLink from "../components/views/elements/ExternalLink";
 import Modal from "../Modal.tsx";
 import ErrorDialog from "../components/views/dialogs/ErrorDialog.tsx";
+import { ErrorText } from "../components/views/elements/ErrorText.tsx";
 
 import Tchapi18nUtils from '~tchap-web/src/tchap/i18n/Tchapi18nUtils'; // :TCHAP: login
 
@@ -232,5 +233,5 @@ export function messageForConnectionError(
  */
 export function logErrorAndShowErrorDialog(title: string, error: any): void {
     logger.error(`${title}:`, error);
-    Modal.createDialog(ErrorDialog, { title, description: `${error}` });
+    Modal.createDialog(ErrorDialog, { title, description: <ErrorText>{String(error)}</ErrorText> });
 }

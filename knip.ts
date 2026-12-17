@@ -40,7 +40,6 @@ export default {
                 // Used in playwright-screenshots.sh
                 "wait-on",
             ],
-            ignoreBinaries: ["awk"],
         },
         "packages/module-api": {},
         "apps/web": {
@@ -55,6 +54,7 @@ export default {
                 "res/themes/*/css/*.pcss!",
                 "I18nWebpackPlugin.ts!",
                 "supportedBrowsers.ts!",
+                "emojiData.ts!",
                 // Keep for now
                 "src/hooks/useLocalStorageState.ts!",
                 "src/hooks/useIsReleaseAnnouncementOpen.ts!",
@@ -88,6 +88,7 @@ export default {
                 "@types/sdp-transform",
             ],
         },
+<<<<<<< HEAD
         // // :TCHAP:
         // "apps/desktop": {
         //     entry: ["src/preload.cts!", "electron-builder.ts!"],
@@ -98,6 +99,25 @@ export default {
         //     ],
         // },
         // end :TCHAP:
+||||||| 9eb31af157
+        "apps/desktop": {
+            entry: ["src/preload.cts!", "electron-builder.ts!"],
+            project: ["**/*.{js,ts,pcss}"],
+            ignoreBinaries: [
+                // Used by the fetch-package script (optional)
+                "gpg",
+            ],
+        },
+=======
+        "apps/desktop": {
+            entry: ["src/preload.cts!"],
+            project: ["**/*.{js,ts,pcss}"],
+            ignoreBinaries: [
+                // Used by the fetch-package script (optional)
+                "gpg",
+            ],
+        },
+>>>>>>> v1.12.38
         "modules": {
             project: ["**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,pcss}!", "!playwright/**!"],
             ignoreDependencies: [

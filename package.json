@@ -20,6 +20,7 @@
         "lint:js:fix": "oxlint --fix",
         "lint:workflows": "find .github/workflows -type f \\( -iname '*.yaml' -o -iname '*.yml' \\) -print -exec action-validator {} ';'",
         "lint:knip": "knip --no-tag-hints && knip --strict --exclude unlisted,dependencies,binaries",
+        "lint:deps": "pnpm peers check",
         "lint:unused-settings": "node scripts/find-unused-settings.ts",
         "install:git-hooks": "husky",
         "docs:dev": "vitepress dev docs",
@@ -44,16 +45,22 @@
         "eslint-plugin-react-web-api": "^5.28.8",
         "eslint-plugin-storybook": "^10.6.5",
         "husky": "^9.1.7",
-        "knip": "6.45.1",
+        "knip": "6.51.1",
         "lint-staged": "^17.6.0",
         "lodash": "^4.18.1",
         "mermaid": "^12.2.0",
         "minimist": "^1.2.8",
         "nx": "catalog:",
-        "oxfmt": "0.75.0",
+        "oxfmt": "catalog:",
         "oxlint": "catalog:",
+<<<<<<< HEAD
         "oxlint-tsgolint": "^7.0.2005",
         "patch-package": "^8.0.1",
+||||||| 9eb31af157
+        "oxlint-tsgolint": "^7.0.2005",
+=======
+        "oxlint-tsgolint": "catalog:",
+>>>>>>> v1.12.38
         "typescript": "catalog:ts6",
         "vitepress": "^1.6.4",
         "vitepress-plugin-mermaid": "^2.0.17",
@@ -71,7 +78,7 @@
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.18.0",
+            "version": "12.25.1",
             "onFail": "download"
         }
     },

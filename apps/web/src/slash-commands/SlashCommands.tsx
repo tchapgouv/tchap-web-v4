@@ -592,6 +592,7 @@ export const Commands = [
     //                 widgetUrl = WidgetUtils.getLocalJitsiWrapperUrl();
     //             }
 
+<<<<<<< HEAD
     //             return success(WidgetUtils.setRoomWidget(cli, roomId, widgetId, type, widgetUrl, name, data));
     //         } else {
     //             return reject(new UserFriendlyError("slash_command|addwidget_no_permissions"));
@@ -601,6 +602,30 @@ export const Commands = [
     //     renderingTypes: [TimelineRenderingType.Room],
     // }),
     // tchap
+||||||| 9eb31af157
+                return success(WidgetUtils.setRoomWidget(cli, roomId, widgetId, type, widgetUrl, name, data));
+            } else {
+                return reject(new UserFriendlyError("slash_command|addwidget_no_permissions"));
+            }
+        },
+        category: CommandCategories.admin,
+        renderingTypes: [TimelineRenderingType.Room],
+    }),
+=======
+                // The user is adding this widget themselves, so need not be asked whether to load it
+                SDKContextClass.instance.widgetPermissionStore.markCreatedLocally(
+                    { id: widgetId, type: type.legacy, url: widgetUrl, data },
+                    roomId,
+                );
+                return success(WidgetUtils.setRoomWidget(cli, roomId, widgetId, type, widgetUrl, name, data));
+            } else {
+                return reject(new UserFriendlyError("slash_command|addwidget_no_permissions"));
+            }
+        },
+        category: CommandCategories.admin,
+        renderingTypes: [TimelineRenderingType.Room],
+    }),
+>>>>>>> v1.12.38
     new Command({
         command: "verify",
         args: "<device-id> <device-fingerprint>",
@@ -689,6 +714,7 @@ export const Commands = [
             dis.dispatch<ViewUserPayload>({
                 action: Action.ViewUser,
                 // XXX: We should be using a real member object and not assuming what the receiver wants.
+                // oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
                 member: member || ({ userId } as User),
             });
             return success();
