@@ -25,6 +25,7 @@ import { JSXElementConstructor } from 'react';
 import { KEY_SEPARATOR } from 'matrix-web-i18n';
 import { KeyboardEvent as KeyboardEvent_2 } from 'react';
 import { KeyboardEventHandler } from 'react';
+import { LanguageTranslations } from '@element-hq/element-web-module-api';
 import { default as linkifyHtml } from 'linkify-html';
 import * as linkifyjs from 'linkifyjs';
 import { default as linkifyString } from 'linkify-string';
@@ -46,13 +47,10 @@ import { RefCallback } from 'react';
 import { RefObject } from 'react';
 import { Group as ResizableGroup } from 'react-resizable-panels';
 import { Separator } from 'react-resizable-panels';
-import { StringVariables as StringVariables_2 } from '@element-hq/element-web-module-api';
 import { SVGAttributes } from 'react';
-import { Tags as Tags_2 } from '@element-hq/element-web-module-api';
 import { Text as Text_2 } from '@vector-im/compound-web';
 import { TransitionEventHandler } from 'react';
 import { Translations } from '@element-hq/element-web-module-api';
-import { Variables } from '@element-hq/element-web-module-api';
 import { VirtuosoHandle } from 'react-virtuoso';
 import { VirtuosoMockContext } from 'react-virtuoso';
 import { VirtuosoProps } from 'react-virtuoso';
@@ -791,7 +789,7 @@ export declare interface DeleteKeyStorageViewSnapshot {
  * <DisambiguatedProfileView vm={disambiguatedProfileViewModel} />
  * ```
  */
-export declare function DisambiguatedProfileView({ vm, className }: Readonly<DisambiguatedProfileViewProps>): JSX.Element;
+export declare function DisambiguatedProfileView({ vm, className, children, }: Readonly<DisambiguatedProfileViewProps>): JSX.Element;
 
 /**
  * Actions that can be performed on the DisambiguatedProfile.
@@ -817,6 +815,10 @@ declare interface DisambiguatedProfileViewProps {
      * Optional CSS class name applied to the profile container.
      */
     className?: string;
+    /**
+     * Optional decoration rendered right after the display name (e.g. a badge).
+     */
+    children?: ReactNode;
 }
 
 /**
@@ -1272,7 +1274,6 @@ export declare enum EncryptionEventState {
  * Renders a timeline bubble describing an encryption-related room event.
  *
  * Text and icon are selected from `snapshot.state` with optional context:
- * - `encryptedStateEvents` switches to state-event specific wording.
  * - `userName` is used for DM-specific subtitle text.
  * - `timestamp` renders in the bubble footer slot.
  *
@@ -1308,8 +1309,6 @@ declare interface EncryptionEventViewProps {
 export declare type EncryptionEventViewSnapshot = {
     /** Which encryption event variant to render. */
     state: EncryptionEventState;
-    /** Whether state-event encryption messaging should be shown. */
-    encryptedStateEvents?: boolean;
     /** Display name for DM partner, used by ENABLED_DM subtitle text. */
     userName?: string;
     /** Optional timestamp element rendered in the EventTileBubble footer slot. */
@@ -2315,6 +2314,14 @@ export declare function humanizeRelativeTime(i18nApi?: I18nApi_2): Intl.Relative
 export declare function humanizeTime(timeMillis: number, i18nApi?: I18nApi_2): string;
 
 export declare class I18nApi implements I18nApi_2 {
+    private readonly namespace;
+    private readonly root?;
+    /**
+     * @param namespace - Path of keys that `register`, `registerLanguage` and `translate` nest every key under,
+     *   empty for no namespace
+     * @param root - The un-namespaced API this one was derived from, if any
+     */
+    constructor(namespace?: string[], root?: I18nApi | undefined);
     /**
      * Read the current language of the user in IETF Language Tag format
      */
@@ -2322,16 +2329,28 @@ export declare class I18nApi implements I18nApi_2 {
     /**
      * Register translations for the module, may override app's existing translations
      */
-    register(this: void, translations: Partial<Translations>): void;
+    register: (translations: Partial<Translations>) => void;
+    /**
+     * Register the translations for a single language, may override app's existing translations
+     * @param language - The language, as an IETF language tag such as `de-DE`, or with an underscore such as `de_DE`
+     * @param translations - The translations for that language, keyed by translation key
+     */
+    registerLanguage: (language: string, translations: LanguageTranslations) => void;
+    private nestUnderNamespace;
     /**
      * Perform a translation, with optional variables
      * @param key - The key to translate
      * @param variables - Optional variables to interpolate into the translation
      * @param tags - Optional tags to interpolate into the translation
      */
-    translate(this: void, key: TranslationKey, variables?: StringVariables_2): string;
-    translate(this: void, key: TranslationKey, variables: Variables | undefined, tags: Tags_2): React.ReactNode;
+    translate: I18nApi_2["translate"];
     humanizeTime: (timeMillis: number) => string;
+    /**
+     * Get a copy of this API whose `register`, `registerLanguage` and `translate` prefix every key with the given
+     * namespace
+     * @param namespace - The prefix for every key
+     */
+    namespaced: (namespace: string) => I18nApi_2;
 }
 
 export declare const I18nContext: Context<I18nApi_2 | null>;
@@ -2622,6 +2641,53 @@ export declare type ImageSize = "full" | "banner" | "tallbanner";
  */
 export declare type ImmediateScroll = (anchor: NavigationAnchor) => void;
 
+/**
+ * Asks the user to confirm an invite which an integration manager wants to send on their behalf, warning them when
+ * the invitee would be able to read the room's history.
+ *
+ * @example
+ * ```tsx
+ * <IntegrationManagerInviteView vm={integrationManagerInviteViewModel} />
+ * ```
+ */
+export declare function IntegrationManagerInviteView({ vm }: Readonly<IntegrationManagerInviteViewProps>): JSX.Element;
+
+/** User actions emitted by the prompt confirming an invite requested by an integration manager. */
+export declare interface IntegrationManagerInviteViewActions {
+    /** Invoked when the user confirms the invite. */
+    invite: () => void;
+    /** Invoked when the user declines the invite. */
+    cancel: () => void;
+}
+
+/** View model contract for the prompt confirming an invite requested by an integration manager. */
+export declare type IntegrationManagerInviteViewModel = ViewModel<IntegrationManagerInviteViewSnapshot, IntegrationManagerInviteViewActions>;
+
+declare interface IntegrationManagerInviteViewProps {
+    /**
+     * The view model for the prompt.
+     */
+    vm: IntegrationManagerInviteViewModel;
+}
+
+/** Snapshot data for the prompt confirming an invite requested by an integration manager. */
+export declare interface IntegrationManagerInviteViewSnapshot {
+    /** The Matrix ID of the user the integration manager wants to invite. */
+    userId: string;
+    /** The display name of the user to invite, if known. */
+    displayName?: string;
+    /** The URL of the avatar of the user to invite, if any. */
+    avatarUrl?: string;
+    /** The name of the room the user would be invited to. */
+    roomName: string;
+    /** Whether the room's history visibility lets the user read messages sent before they were invited. */
+    sharesHistory: boolean;
+    /** Whether the room is encrypted, in which case inviting the user shares the keys to its history. */
+    encrypted: boolean;
+    /** Whether the invitee's profile is still loading. */
+    loading: boolean;
+}
+
 declare interface IProps {
     inputRef?: RefObject<HTMLElement | null>;
     children(this: void, renderProps: {
@@ -2729,6 +2795,71 @@ export declare interface LegacyCryptoUnsupportedViewSnapshot {
     brand: string;
     /** The last application version that still supports migrating this session, for example "v1.12.30". */
     version: string;
+}
+
+/**
+ * Previous/next navigation for the image lightbox. Lays out its children (the image) between a
+ * gutter on either side that holds the "Previous" and "Next" buttons, so the buttons never cover
+ * the image. Both gutters are kept while either button is shown so the image stays centred.
+ *
+ * Keyboard navigation (the arrow keys) is left to the lightbox, which owns the keyboard handling
+ * for the whole dialog. If a focused button disappears because the first or last image was
+ * reached, focus moves to the other button (or this view) so it stays inside the lightbox.
+ *
+ * @example
+ * ```tsx
+ * <LightboxNavigationView vm={lightboxNavigationViewModel}>
+ *     <img src={src} alt={name} />
+ * </LightboxNavigationView>
+ * ```
+ */
+export declare function LightboxNavigationView({ vm, children, className, }: Readonly<LightboxNavigationViewProps>): JSX.Element;
+
+export declare interface LightboxNavigationViewActions {
+    /**
+     * Go to the previous (older) image.
+     */
+    goToPrevious: () => void;
+    /**
+     * Go to the next (newer) image.
+     */
+    goToNext: () => void;
+}
+
+/**
+ * The view model for {@link LightboxNavigationView}.
+ */
+export declare type LightboxNavigationViewModel = ViewModel<LightboxNavigationViewSnapshot, LightboxNavigationViewActions>;
+
+declare interface LightboxNavigationViewProps {
+    /**
+     * The view model providing the navigation state and actions.
+     */
+    vm: LightboxNavigationViewModel;
+    /**
+     * The content shown between the previous and next buttons, usually the image.
+     */
+    children: ReactNode;
+    /**
+     * Optional class name for the root element.
+     */
+    className?: string;
+}
+
+export declare interface LightboxNavigationViewSnapshot {
+    /**
+     * Whether the user can go to a previous (older) image. A "Previous" button is shown when true.
+     */
+    canGoToPrevious: boolean;
+    /**
+     * Whether the user can go to a next (newer) image. A "Next" button is shown when true.
+     */
+    canGoToNext: boolean;
+    /**
+     * Whether a navigation is in progress (e.g. older history is being fetched). The buttons are
+     * disabled meanwhile.
+     */
+    isNavigating: boolean;
 }
 
 /**
@@ -2904,6 +3035,9 @@ export declare interface MarkdownViewerViewProps {
     /** Optional CSS class for host-level styling, applied to the outer element. */
     className?: string;
 }
+
+/** How many cards are shown before the rest are hidden behind a "Show N other previews" button. */
+export declare const MAX_PREVIEWS_WHEN_LIMITED = 3;
 
 /**
  * A component to display the body of a media message.
@@ -3114,17 +3248,27 @@ export declare interface MessageComposerUrlPreviewProps {
      */
     vm: ViewModel<MessageComposerUrlPreviewSnapshot>;
     /**
-     * Whether the preview is collapsed
-     */
-    collapsed: boolean;
-    /**
-     * Function to call to toggle collapsed state
-     */
-    toggleCollapsed: () => void;
-    /**
-     * Function to call to toggle collapsed state
+     * Function to call to remove the preview of a link. The remove buttons are only shown when this is set.
      */
     removePreview?: (url: string) => void;
+    /**
+     * Called when removing a preview left no previews and focus was on the removed button, which is no longer on
+     * the page. Lets the app move focus back to the composer rather than leaving it nowhere.
+     */
+    onAllRemoved?: () => void;
+    /**
+     * Whether the cards are hidden, leaving only the heading. Defaults to false.
+     */
+    collapsed?: boolean;
+    /**
+     * Function to call to show or hide the cards. The collapse button is only shown when this is set.
+     */
+    toggleCollapsed?: () => void;
+    /**
+     * Function to call to show every card, or only the first {@link MAX_PREVIEWS_WHEN_LIMITED} again. The cards
+     * are only limited when this is set, so that the hidden ones can always be shown.
+     */
+    togglePreviewLimit?: () => void;
     /**
      * Extra CSS classes to apply to the component.
      */
@@ -3141,6 +3285,8 @@ export declare interface MessageComposerUrlPreviewSnapshot {
     contentLinks: Set<string>;
     /** Whether the entries have been changed by removing it */
     isModified: boolean;
+    /** Whether every card is shown, rather than only the first {@link MAX_PREVIEWS_WHEN_LIMITED}. Defaults to false. */
+    showAllPreviews?: boolean;
 }
 
 /**
@@ -3175,9 +3321,20 @@ export declare interface MessageComposerUrlPreviewSnapshotEntryLoading {
 export declare type MessageComposerUrlPreviewSnapshotEntryState = MessageComposerUrlPreviewSnapshotEntryFailed | MessageComposerUrlPreviewSnapshotEntryLoaded | MessageComposerUrlPreviewSnapshotEntryLoading;
 
 /**
- * MessageComposerUrlPreviewView renders a preview of all previewable URLs above the messasge composer.
+ * MessageComposerUrlPreviewView renders a preview card for each previewable URL above the message composer,
+ * under a heading counting the links. When `removePreview` is set, each card has a remove button and the
+ * heading has a button to remove them all.
+ *
+ * Removing a preview removes its focused button from the page. Focus then moves to the remove button of the
+ * card that takes its place, or of the last card, so keyboard users stay in the list. When no cards are left
+ * `onAllRemoved` is called instead.
+ *
+ * When `toggleCollapsed` is set, the heading has a button to hide the cards, leaving only the heading.
+ *
+ * When `togglePreviewLimit` is set and there are more than {@link MAX_PREVIEWS_WHEN_LIMITED} links, only the
+ * first few cards are shown, with a button below them to show the rest.
  */
-export declare function MessageComposerUrlPreviewView({ vm, className, collapsed, toggleCollapsed, removePreview, }: MessageComposerUrlPreviewProps): JSX.Element | null;
+export declare function MessageComposerUrlPreviewView({ vm, className, removePreview, onAllRemoved, collapsed, toggleCollapsed, togglePreviewLimit, }: MessageComposerUrlPreviewProps): JSX.Element | null;
 
 /**
  * Displays a message timestamp with optional tooltip details.
@@ -3766,6 +3923,10 @@ export declare interface ReactionsRowButtonViewActions {
      * Called when the user activates the reaction button.
      */
     onClick: () => void;
+    /**
+     * Called when the button gains or loses hover or focus, so custom reaction images can animate only then.
+     */
+    setHoveredOrFocused: (hoveredOrFocused: boolean) => void;
 }
 
 export declare type ReactionsRowButtonViewModel = ViewModel<ReactionsRowButtonViewSnapshot> & ReactionsRowButtonViewActions;
@@ -4387,6 +4548,10 @@ export declare interface RoomListHeaderViewSnapshot {
      */
     displaySpaceMenu: boolean;
     /**
+     * Whether the user can start a chat
+     */
+    canStartChat: boolean;
+    /**
      * Whether the user can create rooms
      */
     canCreateRoom: boolean;
@@ -4431,7 +4596,7 @@ export declare interface RoomListHeaderViewSnapshot {
  * hover menu and notification decoration. Used both inside the full
  * {@link RoomListItemView} and inside the drag overlay.
  */
-export declare const RoomListItemContent: default_2.MemoExoticComponent<({ vm, renderAvatar, isDragging, }: RoomListItemContentProps) => JSX.Element>;
+export declare const RoomListItemContent: default_2.MemoExoticComponent<({ vm, renderAvatar, isDragging, showHoverMenu, onMenuOpenChange, }: RoomListItemContentProps) => JSX.Element>;
 
 /**
  * Props for {@link RoomListItemContent}.
@@ -4443,6 +4608,10 @@ export declare interface RoomListItemContentProps {
     renderAvatar: (room: Room) => ReactNode;
     /** Whether the item is being dragged */
     isDragging?: boolean;
+    /** Whether to mount the hover menu, which the row reveals on hover, keyboard focus or an open menu */
+    showHoverMenu?: boolean;
+    /** Reports each hover menu popover opening and closing to the row */
+    onMenuOpenChange?: (open: boolean) => void;
 }
 
 /**
@@ -4494,13 +4663,15 @@ export declare interface RoomListItemHoverMenuProps {
     showNotificationMenu: boolean;
     /** The room item view model */
     vm: RoomListItemViewModel_3;
+    /** Reports each menu opening and closing to the row, which keeps this mounted meanwhile */
+    onMenuOpenChange?: (open: boolean) => void;
 }
 
 /**
  * The more options menu for room list items.
  * Displays additional room actions like mark as read/unread, favorite, invite, etc.
  */
-export declare function RoomListItemMoreOptionsMenu({ vm }: RoomListItemMoreOptionsMenuProps): JSX.Element;
+export declare function RoomListItemMoreOptionsMenu({ vm, onOpenChange }: RoomListItemMoreOptionsMenuProps): JSX.Element;
 
 /**
  * Props for RoomListItemMoreOptionsMenu component
@@ -4508,13 +4679,15 @@ export declare function RoomListItemMoreOptionsMenu({ vm }: RoomListItemMoreOpti
 export declare interface RoomListItemMoreOptionsMenuProps {
     /** The room item view model */
     vm: RoomListItemViewModel_3;
+    /** Reports the popover opening and closing to the row, which keeps the hover menu mounted meanwhile */
+    onOpenChange?: (open: boolean) => void;
 }
 
 /**
  * The notification settings menu for room list items.
  * Displays options to change notification settings.
  */
-export declare function RoomListItemNotificationMenu({ vm }: RoomListItemNotificationMenuProps): JSX.Element;
+export declare function RoomListItemNotificationMenu({ vm, onOpenChange }: RoomListItemNotificationMenuProps): JSX.Element;
 
 /**
  * Props for RoomListItemNotificationMenu component
@@ -4522,6 +4695,8 @@ export declare function RoomListItemNotificationMenu({ vm }: RoomListItemNotific
 export declare interface RoomListItemNotificationMenuProps {
     /** The room item view model */
     vm: RoomListItemViewModel_2;
+    /** Reports the popover opening and closing to the row, which keeps the hover menu mounted meanwhile */
+    onOpenChange?: (open: boolean) => void;
 }
 
 /**
@@ -4993,6 +5168,8 @@ export declare type RoomListViewSnapshot = {
     emptyStateAction?: ReactNode;
     /** Whether the user can create rooms */
     canCreateRoom?: boolean;
+    /** Whether the user can start a chat */
+    canStartChat: boolean;
     /** Whether the room list is displayed as a flat list */
     isFlatList: boolean;
     /**
@@ -6327,47 +6504,10 @@ declare interface UrlPreview {
      */
     description?: string;
     /**
-     * Preview image to display.
+     * Preview image to display. Only bundled when
+     * this satisfies `UrlPreviewImageBundled`.
      */
-    image?: {
-        /**
-         * The HTTP URI of the the thumbnail.
-         */
-        imageThumb: string;
-        /**
-         * The HTTP URI of the full image.
-         */
-        imageFull: string;
-        /**
-         * The mxc:// URI of the full image.
-         */
-        mxcImageFull: string;
-        /**
-         * The type/subtype of the image format
-         */
-        imageType?: string;
-        /**
-         * File size in bytes.
-         */
-        fileSize?: number;
-        /**
-         * The width of the thumbnail.
-         */
-        width?: number;
-        /**
-         * The height of the thumbnail.
-         */
-        height?: number;
-        /**
-         * Alt text for the image
-         */
-        alt?: string;
-
-        /**
-         * Is the media playable.
-         */
-        playable: boolean;
-    };
+    image?: UrlPreviewImage | UrlPreviewImageBundled;
 
     /**
      * Author of the content, if specified.
@@ -6378,6 +6518,55 @@ declare interface UrlPreview {
      * Additional keys to be included in a bundled preview. May be undefined.
      */
     additionalBundleContent?: Record<string, unknown>;
+}
+
+/**
+ * Minimal image for a URL Preview. Since it lacks MXC URIs, it will not
+ * be bundled inside a message.
+ */
+declare interface UrlPreviewImage {
+    /**
+     * The HTTP URI of the full image.
+     */
+    imageFull: string;
+    /**
+     * The HTTP URI of the the thumbnail.
+     */
+    imageThumb?: string;
+    /**
+     * Alt text for the image
+     */
+    alt?: string;
+    /**
+     * Is the media playable. E.g. a video.
+     */
+    playable: boolean;
+    /**
+     * The width of the thumbnail.
+     */
+    width?: number;
+    /**
+     * The height of the thumbnail.
+     */
+    height?: number;
+    /**
+     * The type/subtype of the image format
+     */
+    imageType?: string;
+    /**
+     * File size in bytes.
+     */
+    fileSize?: number;
+}
+
+/**
+ * Preview will be bundled since it contains the image.
+ */
+declare interface UrlPreviewImageBundled extends UrlPreviewImage {
+    /**
+     * The mxc:// URI of the full image.
+     */
+    mxcImageFull: string;
 }
 
 /**
@@ -6940,6 +7129,62 @@ export declare interface VirtualizedRoomListViewProps {
 export { VirtuosoMockContext }
 
 declare type VmCreator<B extends BaseViewModel<unknown, unknown>> = () => B;
+
+/** A capability requested by a widget, as shown in the prompt. */
+export declare interface WidgetCapabilitiesPromptCapability {
+    /** The raw capability string, used to identify the capability. */
+    id: string;
+    /** What the capability lets the widget do. */
+    label: TranslatedString;
+    /** Extra detail about the capability, if any. */
+    description?: TranslatedString;
+    /** Whether the user is approving this capability. */
+    approved: boolean;
+}
+
+/**
+ * Asks the user which of a widget's requested capabilities to approve, and whether to remember the choice.
+ *
+ * @example
+ * ```tsx
+ * <WidgetCapabilitiesPromptView vm={widgetCapabilitiesPromptViewModel} />
+ * ```
+ */
+export declare function WidgetCapabilitiesPromptView({ vm }: Readonly<WidgetCapabilitiesPromptViewProps>): JSX.Element;
+
+/** User actions emitted by the widget capabilities prompt. */
+export declare interface WidgetCapabilitiesPromptViewActions {
+    /** Invoked when the user ticks or unticks a capability. */
+    toggleCapability: (id: string) => void;
+    /** Invoked when the user changes whether to remember their choice. */
+    setRememberSelection: (remember: boolean) => void;
+    /** Invoked when the user approves the ticked capabilities. */
+    approve: () => void;
+    /** Invoked when the user declines every capability. */
+    declineAll: () => void;
+}
+
+/** View model contract for the widget capabilities prompt. */
+export declare type WidgetCapabilitiesPromptViewModel = ViewModel<WidgetCapabilitiesPromptViewSnapshot, WidgetCapabilitiesPromptViewActions>;
+
+declare interface WidgetCapabilitiesPromptViewProps {
+    /**
+     * The view model for the widget capabilities prompt.
+     */
+    vm: WidgetCapabilitiesPromptViewModel;
+}
+
+/** Snapshot data for the widget capabilities prompt. */
+export declare interface WidgetCapabilitiesPromptViewSnapshot {
+    /** The capabilities the widget is requesting, in display order. */
+    capabilities: WidgetCapabilitiesPromptCapability[];
+    /** Whether to remember the user's choice for this widget. */
+    rememberSelection: boolean;
+    /** Replaces the default text introducing the list of capabilities. */
+    intro?: TranslatedString;
+    /** Replaces the default label of the toggle to remember the user's choice. */
+    rememberLabel?: string;
+}
 
 /**
  * A context menu component used to display the correct items that needs to be displayed for a widget item menu
