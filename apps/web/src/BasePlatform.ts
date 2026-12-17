@@ -34,12 +34,8 @@ import SdkConfig from "./SdkConfig";
 import { buildAndEncodePickleKey, encryptPickleKey } from "./utils/tokens/pickling";
 import Favicon from "./favicon.ts";
 import { getVectorConfig } from "./vector/getconfig.ts";
-<<<<<<< HEAD
-import { encodeParams } from "matrix-js-sdk/src/utils.ts";
-||||||| 9eb31af157
-=======
+import { encodeParams } from "matrix-js-sdk/src/utils.ts"; // :TCHAP:
 import type { WidgetMediaPermission, WidgetMediaPermissionDecisions } from "./widgets/WidgetMediaPermissions.ts";
->>>>>>> v1.12.38
 
 export const SSO_HOMESERVER_URL_KEY = "mx_sso_hs_url";
 export const SSO_ID_SERVER_URL_KEY = "mx_sso_is_url";

@@ -36,16 +36,7 @@ import { type DeepReadonly } from "./common";
 import type MatrixChat from "../components/structures/MatrixChat";
 import { type InitialCryptoSetupStore } from "../stores/InitialCryptoSetupStore";
 import { type ModuleApiType } from "../modules/Api.ts";
-<<<<<<< HEAD
-import type { RoomListStoreV3Class } from "../stores/room-list-v3/RoomListStoreV3.ts";
 import { type TauriSecureStorage } from "../vector/platform/tchap-desktop/TauriSecureStorage.ts"; // :TCHAP:
-
-
-/* eslint-disable @typescript-eslint/naming-convention */
-||||||| 9eb31af157
-import type { RoomListStoreV3Class } from "../stores/room-list-v3/RoomListStoreV3.ts";
-=======
->>>>>>> v1.12.38
 import { type SDKContextClass } from "../contexts/SDKContextClass.ts";
 
 type ElectronChannel =

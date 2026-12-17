@@ -27,17 +27,9 @@ catalog:
     "playwright-core": 1.65.2
     serve: 14.2.8
     # Compound
-<<<<<<< HEAD
     # :TCHAP: "@vector-im/compound-design-tokens": 11.3.0
     "@vector-im/compound-design-tokens": github:tchapgouv/compound-design-tokens#48f0b0d8a8af898395bb6918dd56d2a5ccf8afb0
-    "@vector-im/compound-web": "10.4.0"
-||||||| 9eb31af157
-    "@vector-im/compound-design-tokens": 11.3.0
-    "@vector-im/compound-web": "10.4.0"
-=======
-    "@vector-im/compound-design-tokens": 11.3.0
     "@vector-im/compound-web": "10.8.0"
->>>>>>> v1.12.38
     # i18n
     matrix-web-i18n: 3.6.0
     # emojibase
@@ -68,37 +60,6 @@ catalogs:
     "@types/node": ts6.0
 
 packageExtensions:
-<<<<<<< HEAD
-  fdir:
-    dependencies:
-      # Fix missing type dependency
-      "@types/picomatch": 4.0.2
-  "@joshwooding/vite-plugin-react-docgen-typescript":
-    peerDependencies:
-      # Silence warning
-      vite: "^8.0.0"
-  "@vitest/mocker":
-    peerDependencies:
-      vite: "^8.0.0"
-  vitest:
-    peerDependencies:
-      vite: "^8.0.0"
-||||||| 9eb31af157
-    fdir:
-        dependencies:
-            # Fix missing type dependency
-            "@types/picomatch": 4.0.2
-    "@joshwooding/vite-plugin-react-docgen-typescript":
-        peerDependencies:
-            # Silence warning
-            vite: "^8.0.0"
-    "@vitest/mocker":
-        peerDependencies:
-            vite: "^8.0.0"
-    vitest:
-        peerDependencies:
-            vite: "^8.0.0"
-=======
     testcontainers:
         dependencies:
             # Keep a single testcontainers instance across workspaces. Otherwise debug's optional
@@ -114,7 +75,6 @@ packageExtensions:
         dependencies:
             # Declare the `events` package it requires, rather than relying on node's built-in or a polyfill of it
             events: ^3.3.0
->>>>>>> v1.12.38
 
 allowBuilds:
     matrix-js-sdk: true
@@ -162,15 +122,6 @@ patchedDependencies:
     # at the end when the scroller shrinks (#1298) and reading the scroller's size with each scroll event (#1378)
     "@tanstack/virtual-core@3": patches/@tanstack__virtual-core@3.patch
     # Tweaks to record screenshot diffs as vitest artifacts
-<<<<<<< HEAD
-    vitest-plugin-vis@5: patches/vitest-plugin-vis@5.1.5.patch
-    storybook-addon-vis@4: patches/storybook-addon-vis@4.3.1.patch
-    # :TCHAP: simple squarer button for compound-web, workaround because error with pnpm x patch-package, normal tchap patch system
-    "@vector-im/compound-web": patches/@vector-im__compound-web.patch
-||||||| 9eb31af157
-    vitest-plugin-vis@5: patches/vitest-plugin-vis@5.1.5.patch
-    storybook-addon-vis@4: patches/storybook-addon-vis@4.3.1.patch
-=======
     vitest-plugin-vis@5: patches/vitest-plugin-vis@5.7.0.patch
     storybook-addon-vis@4: patches/storybook-addon-vis@4.8.0.patch
     # Bundled types squash `@ts-expect-error` comments onto the line they cover, so they fail type checks
@@ -178,7 +129,8 @@ patchedDependencies:
     "@storybook/react@10.6.9": patches/@storybook__react@10.6.9.patch
     # Use the built-ins for isArray & isDate rather than needing a polyfill for node's `util` in browser builds
     counterpart@0: patches/counterpart@0.18.6.patch
->>>>>>> v1.12.38
+    # :TCHAP: simple squarer button for compound-web, workaround because error with pnpm x patch-package, normal tchap patch system
+    "@vector-im/compound-web": patches/@vector-im__compound-web.patch
 
 peerDependencyRules:
     allowedVersions:
@@ -198,15 +150,7 @@ peerDependencyRules:
         "@typescript-eslint/typescript-estree>@typescript/native": "7"
 
 allowedDeprecatedVersions:
-<<<<<<< HEAD
-  eslint: "8"
-  react-beautiful-dnd: "13"
-||||||| 9eb31af157
-    eslint: "8"
     react-beautiful-dnd: "13"
-=======
-    react-beautiful-dnd: "13"
->>>>>>> v1.12.38
 
 overrides:
     "@types/react": "catalog:"
@@ -239,13 +183,8 @@ overrides:
 
     # Hold some things back from ts7
     "@arcmantle/vite-plugin-import-css-sheet>typescript": "catalog:ts6"
-<<<<<<< HEAD
-    "react-docgen-typescript>typescript": "catalog:ts6"
     # :TCHAP: to be used in compound-web too
     "@vector-im/compound-design-tokens": github:tchapgouv/compound-design-tokens#48f0b0d8a8af898395bb6918dd56d2a5ccf8afb0
-||||||| 9eb31af157
-    "react-docgen-typescript>typescript": "catalog:ts6"
-=======
 
 auditConfig:
     ignoreGhsas:
@@ -285,7 +224,6 @@ auditConfig:
         - GHSA-2488-w585-72ch
         # elliptic: no fixed version exists. Only reachable through the crypto polyfill, which the modules do not include.
         - GHSA-848j-6mx2-7j84
->>>>>>> v1.12.38
 
 minimumReleaseAgeExclude:
     - "matrix-js-sdk"

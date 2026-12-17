@@ -1,5 +1,5 @@
 diff --git a/node_modules/matrix-js-sdk/src/interactive-auth.ts b/node_modules/matrix-js-sdk/src/interactive-auth.ts
-index 47ff4cd..9172a50 100644
+index 47ff4cd0ac494e637a1e2162cc1a59a01ddd2681..1801d6578729181a1b42b0e7987f85ff6fe05a0b 100644
 --- a/node_modules/matrix-js-sdk/src/interactive-auth.ts
 +++ b/node_modules/matrix-js-sdk/src/interactive-auth.ts
 @@ -634,8 +634,17 @@ export class InteractiveAuth<T> {
@@ -9,7 +9,7 @@ index 47ff4cd..9172a50 100644
 -    private scoreFlow(flow: UIAFlow): number {
 +    private scoreFlow(flow: UIAFlow, preferSSO: boolean): number {
          let score = flow.stages.length;
-+        
++
 +        // :TCHAP: prefrer-sso-when-multiple-choice
 +        // Prefer sso flow over password by giving password a higher score
 +        // If we have password and sso flow at the same time, we will choose sso flow

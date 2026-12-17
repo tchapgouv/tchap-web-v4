@@ -53,14 +53,8 @@
         "nx": "catalog:",
         "oxfmt": "catalog:",
         "oxlint": "catalog:",
-<<<<<<< HEAD
-        "oxlint-tsgolint": "^7.0.2005",
-        "patch-package": "^8.0.1",
-||||||| 9eb31af157
-        "oxlint-tsgolint": "^7.0.2005",
-=======
         "oxlint-tsgolint": "catalog:",
->>>>>>> v1.12.38
+        "patch-package": "^8.0.1",
         "typescript": "catalog:ts6",
         "vitepress": "^1.6.4",
         "vitepress-plugin-mermaid": "^2.0.17",

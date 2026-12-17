@@ -183,9 +183,8 @@ export default function LogoutDialog(props: IProps): JSX.Element {
                     </Text>
                 </EncryptionCardEmphasisedContent>
                 <EncryptionCardButtons>
-<<<<<<< HEAD
                     {/* :TCHAP: logout-backup-keys-enabling
-                    <Button onClick={() => setStep(Step.GenerateKey)} Icon={KeyIcon}> */}
+                    <Button onClick={() => setStep(Step.GenerateKey)} Icon={KeyIcon}> {_t("encryption|create_recovery_key")} */}
                     <Button
                         onClick={() => {
                             dis.dispatch({ action: Action.ViewUserSettings, initialTabId: UserTab.Encryption });
@@ -193,15 +192,8 @@ export default function LogoutDialog(props: IProps): JSX.Element {
                         }}
                         Icon={KeyIcon}
                     >
+                        {_t("settings|encryption|recovery|set_up_recovery")}
                         {/* end :TCHAP: */}
-                        {_t("settings|encryption|recovery|set_up_recovery")}
-||||||| 9eb31af157
-                    <Button onClick={() => setStep(Step.GenerateKey)} Icon={KeyIcon}>
-                        {_t("settings|encryption|recovery|set_up_recovery")}
-=======
-                    <Button onClick={() => setStep(Step.GenerateKey)} Icon={KeyIcon}>
-                        {_t("encryption|create_recovery_key")}
->>>>>>> v1.12.38
                     </Button>
                     <Button kind="tertiary" destructive={true} onClick={onLogoutConfirm} Icon={SignOutIcon}>
                         {_t("auth|logout_dialog|skip_key_backup")}

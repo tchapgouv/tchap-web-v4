@@ -143,32 +143,15 @@ const HomePage: React.FC<IProps> = ({ justRegistered = false }) => {
             <div className="mx_HomePage_default_wrapper">
                 {introSection}
                 <div className="mx_HomePage_default_buttons">
-<<<<<<< HEAD
-                    {/*:TCHAP: <AccessibleButton onClick={onClickSendDm} className="mx_HomePage_button_sendDm"> */}
-                    <AccessibleButton onClick={onClickFAQ} className="mx_HomePage_button_sendDm">
-                        <HelpIcon />
-                        {_tDom("onboarding|send_dm")}
-                    </AccessibleButton>
+                    {/*:TCHAP: {shouldShowComponent(UIComponent.CreateDM) && ( <AccessibleButton onClick={onClickSendDm} className="mx_HomePage_button_sendDm"> */}
+                        <AccessibleButton onClick={onClickFAQ} className="mx_HomePage_button_sendDm">
+                            <HelpIcon />
+                            {_tDom("onboarding|send_dm")}
+                        </AccessibleButton>
+                    {/* :TCHAP: )} */}
                     {/* :TCHAP: <AccessibleButton onClick={onClickExplore} className="mx_HomePage_button_explore"> */}
                     <AccessibleButton onClick={onClickActivateSecureStorage} className="mx_HomePage_button_explore">
                         <DevicePasskeyIcon />
-||||||| 9eb31af157
-                    <AccessibleButton onClick={onClickSendDm} className="mx_HomePage_button_sendDm">
-                        <ChatSolidIcon />
-                        {_tDom("onboarding|send_dm")}
-                    </AccessibleButton>
-                    <AccessibleButton onClick={onClickExplore} className="mx_HomePage_button_explore">
-                        <ExploreIcon />
-=======
-                    {shouldShowComponent(UIComponent.CreateDM) && (
-                        <AccessibleButton onClick={onClickSendDm} className="mx_HomePage_button_sendDm">
-                            <ChatSolidIcon />
-                            {_tDom("onboarding|send_dm")}
-                        </AccessibleButton>
-                    )}
-                    <AccessibleButton onClick={onClickExplore} className="mx_HomePage_button_explore">
-                        <ExploreIcon />
->>>>>>> v1.12.38
                         {_tDom("onboarding|explore_rooms")}
                     </AccessibleButton>
                     {/* :TCHAP: <AccessibleButton onClick={onClickNewRoom} className="mx_HomePage_button_createGroup"> */}

@@ -27,13 +27,9 @@ import { useTypedEventEmitterState } from "../../../../../hooks/useEventEmitter"
 import { KeyStoragePanel } from "../../encryption/KeyStoragePanel";
 import { DeviceListener, CurrentDeviceEvents, type DeviceState } from "../../../../../device-listener";
 import { useKeyStoragePanelViewModel } from "../../../../viewmodels/settings/encryption/KeyStoragePanelViewModel";
-<<<<<<< HEAD
-import { SettingsSubsection } from "../../shared/SettingsSubsection";
-import EventIndexPanel from "../../EventIndexPanel";
-||||||| 9eb31af157
-=======
+import { SettingsSubsection } from "../../shared/SettingsSubsection"; // :TCHAP:
+import EventIndexPanel from "../../EventIndexPanel"; // :TCHAP:
 import { SettingsHeader } from "../../SettingsHeader";
->>>>>>> v1.12.38
 
 /**
  * The state in the encryption settings tab.

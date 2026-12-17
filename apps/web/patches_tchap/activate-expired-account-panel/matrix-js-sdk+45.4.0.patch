@@ -1,8 +1,8 @@
 diff --git a/node_modules/matrix-js-sdk/src/http-api/fetch.ts b/node_modules/matrix-js-sdk/src/http-api/fetch.ts
-index 0e3baa5..6d919d3 100644
+index ef684bc1bc5640f4ad5d09d9478bc08bfa99b715..f05c606362da0834aa538153ac5713f15fc06477 100644
 --- a/node_modules/matrix-js-sdk/src/http-api/fetch.ts
 +++ b/node_modules/matrix-js-sdk/src/http-api/fetch.ts
-@@ -211,6 +211,12 @@ export class FetchHttpApi<O extends IHttpOpts> {
+@@ -289,6 +289,12 @@ export class FetchHttpApi<O extends IHttpOpts> {
              } else if (error.errcode == "M_CONSENT_NOT_GIVEN") {
                  this.eventEmitter.emit(HttpApiEvent.NoConsent, error.message, error.data.consent_uri);
              }
@@ -16,7 +16,7 @@ index 0e3baa5..6d919d3 100644
              throw error;
          }
 diff --git a/node_modules/matrix-js-sdk/src/http-api/interface.ts b/node_modules/matrix-js-sdk/src/http-api/interface.ts
-index bc71d86..0656e1f 100644
+index bc71d861a8364199e7351d65896424afef498515..0656e1f73ff0078ded60c7151d764d1379349bc9 100644
 --- a/node_modules/matrix-js-sdk/src/http-api/interface.ts
 +++ b/node_modules/matrix-js-sdk/src/http-api/interface.ts
 @@ -176,6 +176,10 @@ export interface IRequestOpts extends BaseRequestOpts {
@@ -41,7 +41,7 @@ index bc71d86..0656e1f 100644
  
  export interface UploadProgress {
 diff --git a/node_modules/matrix-js-sdk/src/sync.ts b/node_modules/matrix-js-sdk/src/sync.ts
-index 6ff02fb..83fb4e7 100644
+index 5213a32a873058356b23d334bdd59e40132ae7ec..aa8039a4cf3141c0ec0ae3c5a603abcf04dfb6c9 100644
 --- a/node_modules/matrix-js-sdk/src/sync.ts
 +++ b/node_modules/matrix-js-sdk/src/sync.ts
 @@ -598,6 +598,14 @@ export class SyncApi {

@@ -29,13 +29,9 @@ import SettingsStore from "../../../settings/SettingsStore";
 import { UIFeature } from "../../../settings/UIFeature";
 import LabelledCheckbox from "../elements/LabelledCheckbox";
 import { SDKContextClass } from "../../../contexts/SDKContextClass.ts";
-<<<<<<< HEAD
+import { isKnockJoinRule } from "../../../utils/room/isKnockJoinRule";
 import TchapRoomUtils from "~tchap-web/src/tchap/util/TchapRoomUtils.ts";
 import TchapRoomLinkAccess from "~tchap-web/src/tchap/components/views/rooms/TchapRoomLinkAccess.tsx";
-||||||| 9eb31af157
-=======
-import { isKnockJoinRule } from "../../../utils/room/isKnockJoinRule";
->>>>>>> v1.12.38
 
 export interface JoinRuleSettingsProps {
     room: Room;
@@ -221,7 +217,6 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
             label
         );
 
-<<<<<<< HEAD
     // :TCHAP: join-rules-settings
     // Used to hide join rule option if link is activated
     const [isShareLinkActivated, setIsLinkSharingActivated] = useState(false);
@@ -247,34 +242,6 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
     };
     // end :TCHAP:
 
-    // :TCHAP: join-rules-settings - we do not permit to change the type of room, thus display only one option
-    // const definitions: IDefinition<JoinRule>[] = [
-    //     {
-    //         value: JoinRule.Invite,
-    //         label: withRecommendLabel(_t("room_settings|security|join_rule_invite"), JoinRule.Invite),
-    //         description: _t("room_settings|security|join_rule_invite_description"),
-    //         checked:
-    //             joinRule === JoinRule.Invite || (joinRule === JoinRule.Restricted && !restrictedAllowRoomIds?.length),
-    //     },
-    //     {
-    //         value: JoinRule.Public,
-    //         label: withRecommendLabel(_t("room_settings|security|join_rule_public"), JoinRule.Public),
-    //         description: <>{_t("room_settings|security|join_rule_public_description")}</>,
-    //         disabled: disabled || !allowPublicRooms,
-    //     },
-    // ];
-    const definitions: IDefinition<JoinRule>[] = [];
-
-    if (joinRule === JoinRule.Invite) {
-        const privateRoomDescription = <div>{_t("room_settings|security|join_rule_invite_description")}</div>;
-        definitions.push({
-||||||| 9eb31af157
-    const definitions: IDefinition<JoinRule>[] = [
-        {
-=======
-    /**
-     * Render the list of spaces whose members can join without asking, with a link to edit it.
-     */
     const renderAllowedSpaces = (allowRoomIds: string[], onEditClick: () => void): JSX.Element => {
         // only show the first 4 spaces we know about, so that the UI doesn't grow out of proportion there are lots.
         const shownSpaces = allowRoomIds
@@ -351,9 +318,27 @@ const JoinRuleSettings: React.FC<JoinRuleSettingsProps> = ({
         }
     };
 
-    const definitions: IDefinition<JoinRule>[] = [
-        {
->>>>>>> v1.12.38
+    // :TCHAP: join-rules-settings - we do not permit to change the type of room, thus display only one option
+    // const definitions: IDefinition<JoinRule>[] = [
+    //     {
+    //         value: JoinRule.Invite,
+    //         label: withRecommendLabel(_t("room_settings|security|join_rule_invite"), JoinRule.Invite),
+    //         description: _t("room_settings|security|join_rule_invite_description"),
+    //         checked:
+    //             joinRule === JoinRule.Invite || (joinRule === JoinRule.Restricted && !restrictedAllowRoomIds?.length),
+    //     },
+    //     {
+    //         value: JoinRule.Public,
+    //         label: withRecommendLabel(_t("room_settings|security|join_rule_public"), JoinRule.Public),
+    //         description: <>{_t("room_settings|security|join_rule_public_description")}</>,
+    //         disabled: disabled || !allowPublicRooms,
+    //     },
+    // ];
+    const definitions: IDefinition<JoinRule>[] = [];
+
+    if (joinRule === JoinRule.Invite) {
+        const privateRoomDescription = <div>{_t("room_settings|security|join_rule_invite_description")}</div>;
+        definitions.push({
             value: JoinRule.Invite,
             label: _t("create_room|join_rule_invite"),
             description: privateRoomDescription,

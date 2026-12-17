@@ -31,15 +31,7 @@ import { privateShouldBeEncrypted } from "../../../../../utils/rooms";
 import SettingsTab from "../SettingsTab";
 import { SettingsSection } from "../../shared/SettingsSection";
 import { SettingsSubsection, SettingsSubsectionText } from "../../shared/SettingsSubsection";
-<<<<<<< HEAD
-import { useOwnDevices } from "../../devices/useOwnDevices";
-import { DiscoverySettings } from "../../discovery/DiscoverySettings"; // :TCHAP: metrics-call
-||||||| 9eb31af157
-import { useOwnDevices } from "../../devices/useOwnDevices";
 import { DiscoverySettings } from "../../discovery/DiscoverySettings";
-=======
-import { DiscoverySettings } from "../../discovery/DiscoverySettings";
->>>>>>> v1.12.38
 import SetIntegrationManager from "../../SetIntegrationManager";
 import { WidgetMediaPermissionsSettings } from "../../WidgetMediaPermissionsSettings";
 import PlatformPeg from "../../../../../PlatformPeg";
@@ -282,17 +274,9 @@ export default class SecurityUserSettingsTab extends React.Component<EmptyObject
     }
 
     public render(): React.ReactNode {
-<<<<<<< HEAD
 
         /* :TCHAP:
-        //secureBackup is for dehydrated device which we do not use in Tchap
-        const secureBackup = <SecureBackup />;
         //eventIndex is moved another tab
-||||||| 9eb31af157
-        const secureBackup = <SecureBackup />;
-
-=======
->>>>>>> v1.12.38
         const eventIndex = (
             <SettingsSubsection heading={_t("settings|security|message_search_section")}>
                 <EventIndexPanel />
@@ -382,27 +366,13 @@ export default class SecurityUserSettingsTab extends React.Component<EmptyObject
         return (
             <SettingsTab>
                 {warning}
-<<<<<<< HEAD
                 {/* :TCHAP: hide-widgets-settings - <SetIntegrationManager />*/}
                 { TchapUIFeature.showWidgetsSettings && <SetIntegrationManager />}
                 {/* end :TCHAP: */}
-                {/* :TCHAP:
-                <SettingsSection heading={_t("settings|security|encryption_section")}>
-                    {secureBackup}
-                    {eventIndex}
-                </SettingsSection>
-                end :TCHAP: */}
-||||||| 9eb31af157
-                <SetIntegrationManager />
-                <SettingsSection heading={_t("settings|security|encryption_section")}>
-                    {secureBackup}
-                    {eventIndex}
-                </SettingsSection>
-=======
-                <SetIntegrationManager />
                 {PlatformPeg.get()?.supportsWidgetMediaPermissions() && <WidgetMediaPermissionsSettings />}
+                {/* :TCHAP:
                 <SettingsSection heading={_t("settings|security|encryption_section")}>{eventIndex}</SettingsSection>
->>>>>>> v1.12.38
+                end :TCHAP: */}
                 {privacySection}
                 {advancedSection}
             </SettingsTab>
