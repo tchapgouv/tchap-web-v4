@@ -3160,7 +3160,7 @@ function uf(e) {
 		largestUnit: "hours"
 	}).toString();
 }
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/play-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/play-solid.js
 function df(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -3175,7 +3175,7 @@ function df(e, t) {
 }
 df.displayName = "PlaySolidIcon";
 var ff = d(df);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/pause-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/pause-solid.js
 function pf(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6874,7 +6874,7 @@ var Ox = /* @__PURE__ */ function(e) {
 		})
 	});
 };
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/arrow-down.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/arrow-down.js
 function rS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6889,7 +6889,7 @@ function rS(e, t) {
 }
 rS.displayName = "ArrowDownIcon";
 var iS = d(rS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/arrow-right.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/arrow-right.js
 function aS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6904,7 +6904,7 @@ function aS(e, t) {
 }
 aS.displayName = "ArrowRightIcon";
 var oS = d(aS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/ask-to-join.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/ask-to-join.js
 function sS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6919,7 +6919,7 @@ function sS(e, t) {
 }
 sS.displayName = "AskToJoinIcon";
 var cS = d(sS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/attachment.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/attachment.js
 function lS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6934,7 +6934,7 @@ function lS(e, t) {
 }
 lS.displayName = "AttachmentIcon";
 var uS = d(lS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/block.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/block.js
 function dS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6949,7 +6949,7 @@ function dS(e, t) {
 }
 dS.displayName = "BlockIcon";
 var fS = d(dS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chat-problem.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chat-problem.js
 function pS(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6964,7 +6964,7 @@ function pS(e, t) {
 }
 pS.displayName = "ChatProblemIcon";
 var mS = d(pS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chat.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chat.js
 function hS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6979,7 +6979,7 @@ function hS(e, t) {
 }
 hS.displayName = "ChatIcon";
 var gS = d(hS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/check-circle.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/check-circle.js
 function _S(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -6994,7 +6994,7 @@ function _S(e, t) {
 }
 _S.displayName = "CheckCircleIcon";
 var vS = d(_S);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/check.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/check.js
 function yS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7009,7 +7009,7 @@ function yS(e, t) {
 }
 yS.displayName = "CheckIcon";
 var bS = d(yS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-down.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-down.js
 function xS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7024,7 +7024,7 @@ function xS(e, t) {
 }
 xS.displayName = "ChevronDownIcon";
 var SS = d(xS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-left.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-left.js
 function CS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7039,7 +7039,7 @@ function CS(e, t) {
 }
 CS.displayName = "ChevronLeftIcon";
 var wS = d(CS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-right.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-right.js
 function TS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7054,7 +7054,7 @@ function TS(e, t) {
 }
 TS.displayName = "ChevronRightIcon";
 var ES = d(TS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-up.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/chevron-up.js
 function DS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7069,7 +7069,7 @@ function DS(e, t) {
 }
 DS.displayName = "ChevronUpIcon";
 var OS = d(DS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/close.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/close.js
 function kS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7084,7 +7084,7 @@ function kS(e, t) {
 }
 kS.displayName = "CloseIcon";
 var AS = d(kS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/collapse-all.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/collapse-all.js
 function jS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7099,7 +7099,7 @@ function jS(e, t) {
 }
 jS.displayName = "CollapseAllIcon";
 var MS = d(jS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/collapse.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/collapse.js
 function NS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7114,7 +7114,7 @@ function NS(e, t) {
 }
 NS.displayName = "CollapseIcon";
 var PS = d(NS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/delete.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/delete.js
 function FS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7129,7 +7129,7 @@ function FS(e, t) {
 }
 FS.displayName = "DeleteIcon";
 var IS = d(FS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/devices.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/devices.js
 function LS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7144,7 +7144,7 @@ function LS(e, t) {
 }
 LS.displayName = "DevicesIcon";
 var RS = d(LS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/dial-pad.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/dial-pad.js
 function zS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7159,7 +7159,7 @@ function zS(e, t) {
 }
 zS.displayName = "DialPadIcon";
 var BS = d(zS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/document.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/document.js
 function VS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7174,7 +7174,7 @@ function VS(e, t) {
 }
 VS.displayName = "DocumentIcon";
 var HS = d(VS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/download.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/download.js
 function US(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7189,7 +7189,7 @@ function US(e, t) {
 }
 US.displayName = "DownloadIcon";
 var WS = d(US);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/drag-list.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/drag-list.js
 function GS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7204,7 +7204,7 @@ function GS(e, t) {
 }
 GS.displayName = "DragListIcon";
 var KS = d(GS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/edit.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/edit.js
 function qS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7223,7 +7223,7 @@ function qS(e, t) {
 }
 qS.displayName = "EditIcon";
 var JS = d(qS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/email-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/email-solid.js
 function YS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7238,7 +7238,7 @@ function YS(e, t) {
 }
 YS.displayName = "EmailSolidIcon";
 var XS = d(YS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/error-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/error-solid.js
 function ZS(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7253,7 +7253,7 @@ function ZS(e, t) {
 }
 ZS.displayName = "ErrorSolidIcon";
 var QS = d(ZS);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/error.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/error.js
 function $S(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7268,7 +7268,7 @@ function $S(e, t) {
 }
 $S.displayName = "ErrorIcon";
 var eC = d($S);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/expand-all.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/expand-all.js
 function tC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7283,7 +7283,7 @@ function tC(e, t) {
 }
 tC.displayName = "ExpandAllIcon";
 var nC = d(tC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/expand.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/expand.js
 function rC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7298,7 +7298,7 @@ function rC(e, t) {
 }
 rC.displayName = "ExpandIcon";
 var iC = d(rC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/explore.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/explore.js
 function aC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7313,7 +7313,7 @@ function aC(e, t) {
 }
 aC.displayName = "ExploreIcon";
 var oC = d(aC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/favourite.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/favourite.js
 function sC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7328,7 +7328,7 @@ function sC(e, t) {
 }
 sC.displayName = "FavouriteIcon";
 var cC = d(sC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/file-error.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/file-error.js
 function lC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7343,7 +7343,7 @@ function lC(e, t) {
 }
 lC.displayName = "FileErrorIcon";
 var uC = d(lC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/history.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/history.js
 function dC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7358,7 +7358,7 @@ function dC(e, t) {
 }
 dC.displayName = "HistoryIcon";
 var fC = d(dC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/home.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/home.js
 function pC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7377,7 +7377,7 @@ function pC(e, t) {
 }
 pC.displayName = "HomeIcon";
 var mC = d(pC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/image-error.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/image-error.js
 function hC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7392,7 +7392,7 @@ function hC(e, t) {
 }
 hC.displayName = "ImageErrorIcon";
 var gC = d(hC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/info.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/info.js
 function _C(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7411,7 +7411,7 @@ function _C(e, t) {
 }
 _C.displayName = "InfoIcon";
 var vC = d(_C);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/inline-code.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/inline-code.js
 function yC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7426,7 +7426,7 @@ function yC(e, t) {
 }
 yC.displayName = "InlineCodeIcon";
 var bC = d(yC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/leave.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/leave.js
 function xC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7441,7 +7441,7 @@ function xC(e, t) {
 }
 xC.displayName = "LeaveIcon";
 var SC = d(xC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/link.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/link.js
 function CC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7456,7 +7456,7 @@ function CC(e, t) {
 }
 CC.displayName = "LinkIcon";
 var wC = d(CC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/lock-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/lock-solid.js
 function TC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7471,7 +7471,7 @@ function TC(e, t) {
 }
 TC.displayName = "LockSolidIcon";
 var EC = d(TC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/lock.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/lock.js
 function DC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7486,7 +7486,7 @@ function DC(e, t) {
 }
 DC.displayName = "LockIcon";
 var OC = d(DC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/mark-as-read.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/mark-as-read.js
 function kC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7501,7 +7501,7 @@ function kC(e, t) {
 }
 kC.displayName = "MarkAsReadIcon";
 var AC = d(kC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/mark-as-unread.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/mark-as-unread.js
 function jC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7520,7 +7520,7 @@ function jC(e, t) {
 }
 jC.displayName = "MarkAsUnreadIcon";
 var MC = d(jC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/mention.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/mention.js
 function NC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7535,7 +7535,7 @@ function NC(e, t) {
 }
 NC.displayName = "MentionIcon";
 var PC = d(NC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/minus.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/minus.js
 function FC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7550,7 +7550,7 @@ function FC(e, t) {
 }
 FC.displayName = "MinusIcon";
 var IC = d(FC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/notifications-off-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/notifications-off-solid.js
 function LC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7565,7 +7565,7 @@ function LC(e, t) {
 }
 LC.displayName = "NotificationsOffSolidIcon";
 var RC = d(LC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/notifications-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/notifications-solid.js
 function zC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7580,7 +7580,7 @@ function zC(e, t) {
 }
 zC.displayName = "NotificationsSolidIcon";
 var BC = d(zC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/overflow-horizontal.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/overflow-horizontal.js
 function VC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7595,7 +7595,7 @@ function VC(e, t) {
 }
 VC.displayName = "OverflowHorizontalIcon";
 var HC = d(VC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/pin-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/pin-solid.js
 function UC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7610,7 +7610,7 @@ function UC(e, t) {
 }
 UC.displayName = "PinSolidIcon";
 var WC = d(UC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/pin.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/pin.js
 function GC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7629,7 +7629,7 @@ function GC(e, t) {
 }
 GC.displayName = "PinIcon";
 var KC = d(GC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/plus.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/plus.js
 function qC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7644,7 +7644,7 @@ function qC(e, t) {
 }
 qC.displayName = "PlusIcon";
 var JC = d(qC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/preferences.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/preferences.js
 function YC(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7663,7 +7663,7 @@ function YC(e, t) {
 }
 YC.displayName = "PreferencesIcon";
 var XC = d(YC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/reaction-add.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/reaction-add.js
 function ZC(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7678,7 +7678,7 @@ function ZC(e, t) {
 }
 ZC.displayName = "ReactionAddIcon";
 var QC = d(ZC);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/reaction.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/reaction.js
 function $C(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7693,7 +7693,7 @@ function $C(e, t) {
 }
 $C.displayName = "ReactionIcon";
 var ew = d($C);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/reply.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/reply.js
 function tw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7708,7 +7708,7 @@ function tw(e, t) {
 }
 tw.displayName = "ReplyIcon";
 var nw = d(tw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/restart.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/restart.js
 function rw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7723,7 +7723,7 @@ function rw(e, t) {
 }
 rw.displayName = "RestartIcon";
 var iw = d(rw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/room.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/room.js
 function aw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7738,7 +7738,7 @@ function aw(e, t) {
 }
 aw.displayName = "RoomIcon";
 var ow = d(aw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/search.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/search.js
 function sw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7753,7 +7753,7 @@ function sw(e, t) {
 }
 sw.displayName = "SearchIcon";
 var cw = d(sw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/section.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/section.js
 function lw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7768,7 +7768,7 @@ function lw(e, t) {
 }
 lw.displayName = "SectionIcon";
 var uw = d(lw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/send-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/send-solid.js
 function dw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7783,7 +7783,7 @@ function dw(e, t) {
 }
 dw.displayName = "SendSolidIcon";
 var fw = d(dw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/settings.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/settings.js
 function pw(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7798,7 +7798,7 @@ function pw(e, t) {
 }
 pw.displayName = "SettingsIcon";
 var mw = d(pw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/sign-out.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/sign-out.js
 function hw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7813,7 +7813,7 @@ function hw(e, t) {
 }
 hw.displayName = "SignOutIcon";
 var gw = d(hw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/threads-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/threads-solid.js
 function _w(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7828,7 +7828,7 @@ function _w(e, t) {
 }
 _w.displayName = "ThreadsSolidIcon";
 var vw = d(_w);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/threads.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/threads.js
 function yw(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7843,7 +7843,7 @@ function yw(e, t) {
 }
 yw.displayName = "ThreadsIcon";
 var bw = d(yw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/unpin.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/unpin.js
 function xw(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7862,7 +7862,7 @@ function xw(e, t) {
 }
 xw.displayName = "UnpinIcon";
 var Sw = d(xw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/user-add.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/user-add.js
 function Cw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7877,7 +7877,7 @@ function Cw(e, t) {
 }
 Cw.displayName = "UserAddIcon";
 var ww = d(Cw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/user-profile-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/user-profile-solid.js
 function Tw(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7892,7 +7892,7 @@ function Tw(e, t) {
 }
 Tw.displayName = "UserProfileSolidIcon";
 var Ew = d(Tw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/video-call-declined-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/video-call-declined-solid.js
 function Dw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7907,7 +7907,7 @@ function Dw(e, t) {
 }
 Dw.displayName = "VideoCallDeclinedSolidIcon";
 var Ow = d(Dw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/video-call-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/video-call-solid.js
 function kw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7922,7 +7922,7 @@ function kw(e, t) {
 }
 kw.displayName = "VideoCallSolidIcon";
 var Aw = d(kw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/video-call.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/video-call.js
 function jw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7937,7 +7937,7 @@ function jw(e, t) {
 }
 jw.displayName = "VideoCallIcon";
 var Mw = d(jw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/visibility-off.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/visibility-off.js
 function Nw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7952,7 +7952,7 @@ function Nw(e, t) {
 }
 Nw.displayName = "VisibilityOffIcon";
 var Pw = d(Nw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/visibility-on.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/visibility-on.js
 function Fw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7967,7 +7967,7 @@ function Fw(e, t) {
 }
 Fw.displayName = "VisibilityOnIcon";
 var Iw = d(Fw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/voice-call-declined-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/voice-call-declined-solid.js
 function Lw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7982,7 +7982,7 @@ function Lw(e, t) {
 }
 Lw.displayName = "VoiceCallDeclinedSolidIcon";
 var Rw = d(Lw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/voice-call-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/voice-call-solid.js
 function zw(e, t) {
 	return /*#__PURE__*/ D("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -7997,7 +7997,7 @@ function zw(e, t) {
 }
 zw.displayName = "VoiceCallSolidIcon";
 var Bw = d(zw);
-// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_f12947498da91111f4e21fdb52a8ff5e/node_modules/@vector-im/compound-design-tokens/assets/web/icons/volume-on-solid.js
+// ../../node_modules/.pnpm/@vector-im+compound-design-tokens@https+++codeload.github.com+tchapgouv+compound-design_a443824a0f17a77a702788bb04715420/node_modules/@vector-im/compound-design-tokens/assets/web/icons/volume-on-solid.js
 function Vw(e, t) {
 	return /*#__PURE__*/ O("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
