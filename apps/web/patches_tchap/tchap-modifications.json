@@ -341,5 +341,9 @@
             "packages/shared-components/src/crypto/LegacyCryptoUnsupportedView/LegacyCryptoUnsupportedView.tsx",
             "packages/shared-components/src/crypto/LegacyCryptoUnsupportedView/LegacyCryptoUnsupportedView.module.css"
         ]
+    },
+    "logout-backup-keys-enabling": {
+        "comment": "open the settings until Element fixes it: setting up recovery here does not turn key backup on",
+        "files": ["apps/web/src/components/views/dialogs/LogoutDialog.tsx"]
     }
 }

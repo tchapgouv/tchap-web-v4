@@ -19,6 +19,8 @@ import PopOutIcon from "@vector-im/compound-design-tokens/assets/web/icons/pop-o
 import SignOutIcon from "@vector-im/compound-design-tokens/assets/web/icons/sign-out";
 
 import dis from "../../../dispatcher/dispatcher";
+import { Action } from "../../../dispatcher/actions";
+import { UserTab } from "./UserTab";
 import { _t } from "../../../languageHandler";
 import { MatrixClientPeg } from "../../../MatrixClientPeg";
 import QuestionDialog from "./QuestionDialog";
@@ -172,7 +174,16 @@ export default function LogoutDialog(props: IProps): JSX.Element {
                     </Text>
                 </EncryptionCardEmphasisedContent>
                 <EncryptionCardButtons>
-                    <Button onClick={() => setStep(Step.GenerateKey)} Icon={KeyIcon}>
+                    {/* :TCHAP: logout-backup-keys-enabling
+                    <Button onClick={() => setStep(Step.GenerateKey)} Icon={KeyIcon}> */}
+                    <Button
+                        onClick={() => {
+                            dis.dispatch({ action: Action.ViewUserSettings, initialTabId: UserTab.Encryption });
+                            props.onFinished(false);
+                        }}
+                        Icon={KeyIcon}
+                    >
+                        {/* end :TCHAP: */}
                         {_t("settings|encryption|recovery|set_up_recovery")}
                     </Button>
                     <Button kind="tertiary" destructive={true} onClick={onLogoutConfirm} Icon={SignOutIcon}>
