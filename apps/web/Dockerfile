@@ -27,9 +27,9 @@ WORKDIR /src
 # Install dependencies
 COPY --parents package.json pnpm-lock.yaml pnpm-workspace.yaml patches scripts **/package.json /src/
 #:tchap: copy tchap things
-COPY --parents apps/web/modules /src/
+COPY --parents apps/web/modules apps/web/scripts/tchap apps/web/patches_tchap /src/
 #:tchap:end
-RUN corepack enable
+RUN pnpm install --frozen-lockfile
 RUN --mount=type=bind,source=.git,target=/src/.git /src/scripts/docker-link-repos.sh
 
 # Build
