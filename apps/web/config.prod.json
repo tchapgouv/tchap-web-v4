@@ -154,7 +154,6 @@
         "https://matrix.agent.ssi.tchap.gouv.fr": false
     },
     "setting_defaults": {
-        "breadcrumbs": true,
         "UIFeature.voip": true,
         "UIFeature.shareSocial": false,
         "UIFeature.registration": true,
@@ -259,6 +258,7 @@
         "feature_red_list": ["*"],
         "feature_qrcode_login": []
     },
+    "tchap_ec_websocket_check_url": "https://livekitjwt.tchap.gouv.fr/ws_check",
     "tchap_desktop": {
         "deep_link_scheme": "tchap"
     },

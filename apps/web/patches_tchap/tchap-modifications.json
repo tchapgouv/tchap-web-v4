@@ -334,10 +334,6 @@
             "packages/shared-components/src/room/HistoryVisibilityBadge/__snapshots__/HistoryVisibilityBadge.test.tsx.snap"
         ]
     },
-    "hide-check-recovery-key-button": {
-        "comment": "Hidden until element ships a real recovery key check: https://github.com/element-hq/element-web/pull/35404",
-        "files": ["src/components/views/dialogs/LogoutDialog.tsx"]
-    },
     "legacy-crypto-unsupported-send-logs": {
         "comment": "Element asks to downgrade to an Element version, which Tchap users cannot do: offer to send logs to support instead",
         "files": [
@@ -345,5 +341,9 @@
             "packages/shared-components/src/crypto/LegacyCryptoUnsupportedView/LegacyCryptoUnsupportedView.tsx",
             "packages/shared-components/src/crypto/LegacyCryptoUnsupportedView/LegacyCryptoUnsupportedView.module.css"
         ]
+    },
+    "logout-backup-keys-enabling": {
+        "comment": "open the settings until Element fixes it: setting up recovery here does not turn key backup on",
+        "files": ["apps/web/src/components/views/dialogs/LogoutDialog.tsx"]
     }
 }
