@@ -35,6 +35,12 @@ Tchap is a web app that allows you to chat through the matrix protocol for the F
 - tchap_desktop:
     - "deep_link_scheme": Determine the value of the scheme depending on the environment, used by tchap-desktop
 
+- custom_translations_url: "modules/tchap-translations/tchap_translations.json" To include Tchap custom translations
+- "embedded_pages": {
+      "welcome_url": "welcome_mas.html",
+      "login_for_welcome": true
+  } => variable used for welcome flow pages. If login_for_welcome is true, we will display the email check directly on the welcoome flow 
+
 ## File structures
 - apps/web/modules -> used for translation, old element module system
 - patches_legacy -> legacy patches directory in which code for the patches where put

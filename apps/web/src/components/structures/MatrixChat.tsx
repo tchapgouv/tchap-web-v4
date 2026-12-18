@@ -1138,7 +1138,10 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
     private viewWelcome(otherState?: Partial<IState>): void {
         if (shouldUseLoginForWelcome(SdkConfig.get())) {
-            return this.viewLogin(otherState);
+            // :TCHAP: Directly view email precheck
+            // return this.viewLogin(otherState);
+            return this.viewEmailPrecheckSSO();
+            // end :TCHAP:
         }
         this.setStateForNewView({
             view: Views.WELCOME,
