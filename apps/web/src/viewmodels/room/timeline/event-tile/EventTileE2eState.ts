@@ -202,6 +202,11 @@ export function getEventTileE2ePadlockViewState(input: EventTileE2ePadlockStateI
             };
 
         case "shield":
+            // :TCHAP: remove-authenticity-shield we dont want authenticity shield
+            if (state.shieldReason === EventShieldReason.AUTHENTICITY_NOT_GUARANTEED) {
+                return { kind: "none" };
+            }
+            // end :TCHAP:
             return {
                 kind: "icon",
                 icon: state.shieldColour === EventShieldColour.GREY ? E2ePadlockIcon.Normal : E2ePadlockIcon.Warning,
