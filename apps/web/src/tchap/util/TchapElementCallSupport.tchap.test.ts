@@ -5,10 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as TchapElementCallSupport from "./TchapElementCallSupport";
 import { stubClient } from "test-utils";
 import { MatrixClientPeg } from "~tchap-web/src/MatrixClientPeg";
+import SdkConfig from "~tchap-web/src/SdkConfig";
 import { CallStore } from "~tchap-web/src/stores/CallStore";
 import TchapUIFeature from "~tchap-web/src/tchap/util/TchapUIFeature";
 
 const SERVICE_URL = "https://lk-jwt.example.org";
+const CHECK_URL = `${SERVICE_URL}/ws_check`;
 const OPENID_TOKEN = {
     access_token: "openid-token",
     token_type: "Bearer",
@@ -87,13 +89,29 @@ describe("TchapElementCallSupport", () => {
         });
     });
 
+    describe("getWebsocketCheckUrl", () => {
+        it("is the /ws_check endpoint of the livekit service, keeping its path", () => {
+            vi.mocked(CallStore.instance.getConfiguredRTCTransports).mockReturnValue([
+                { type: "livekit", livekit_service_url: "https://rtc.example.org/livekit/jwt/" },
+            ]);
+            expect(TchapElementCallSupport.getWebsocketCheckUrl()).toEqual(
+                "https://rtc.example.org/livekit/jwt/ws_check",
+            );
+        });
+
+        it("returns undefined without a livekit transport", () => {
+            vi.mocked(CallStore.instance.getConfiguredRTCTransports).mockReturnValue([]);
+            expect(TchapElementCallSupport.getWebsocketCheckUrl()).toBeUndefined();
+        });
+    });
+
     describe("checkWebsocket", () => {
         beforeEach(() => {
             vi.stubGlobal("WebSocket", FakeWebSocket);
         });
 
         it("sends the openid token and is ok once the endpoint has answered ok", async () => {
-            const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
+            const promise = TchapElementCallSupport.checkWebsocket(CHECK_URL);
             await receiveMessage();
 
             await expect(promise).resolves.toBe(true);
@@ -107,16 +125,8 @@ describe("TchapElementCallSupport", () => {
             expect(FakeWebSocket.instances[0].closed).toBe(true);
         });
 
-        it("keeps the path of the service url", async () => {
-            const promise = TchapElementCallSupport.checkWebsocket("https://rtc.example.org/livekit/jwt/");
-            await receiveMessage();
-
-            await expect(promise).resolves.toBe(true);
-            expect(FakeWebSocket.instances[0].url).toMatch(/^wss:\/\/rtc\.example\.org\/livekit\/jwt\/ws_check\?/);
-        });
-
         it.each(["onerror", "onclose"] as const)("fails on %s", async (event) => {
-            const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
+            const promise = TchapElementCallSupport.checkWebsocket(CHECK_URL);
             await vi.waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
             FakeWebSocket.instances[0][event]?.();
 
@@ -124,7 +134,7 @@ describe("TchapElementCallSupport", () => {
         });
 
         it.each(["unauthorized", "<html>blocked</html>", ""])("fails on any other answer: %j", async (answer) => {
-            const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
+            const promise = TchapElementCallSupport.checkWebsocket(CHECK_URL);
             await receiveMessage(answer);
 
             await expect(promise).resolves.toBe(false);
@@ -134,7 +144,7 @@ describe("TchapElementCallSupport", () => {
             vi.useFakeTimers();
 
             try {
-                const promise = TchapElementCallSupport.checkWebsocket(SERVICE_URL);
+                const promise = TchapElementCallSupport.checkWebsocket(CHECK_URL);
                 await vi.advanceTimersByTimeAsync(15_000);
 
                 await expect(promise).resolves.toBe(false);
@@ -252,6 +262,20 @@ describe("TchapElementCallSupport", () => {
             const promise = TchapElementCallSupport.getSupportState();
             await receiveMessage();
             await expect(promise).resolves.toEqual({ ecUnblocked: true });
+        });
+
+        it("checks the url set in tchap_ec_websocket_check_url, as is, instead of the livekit one", async () => {
+            enableCheck();
+            SdkConfig.put({ ...SdkConfig.get(), tchap_ec_websocket_check_url: "https://ws-check.example.org/custom" });
+
+            try {
+                const promise = TchapElementCallSupport.getSupportState();
+                await receiveMessage();
+                await expect(promise).resolves.toEqual({ ecUnblocked: true });
+                expect(FakeWebSocket.instances[0].url).toMatch(/^wss:\/\/ws-check\.example\.org\/custom\?/);
+            } finally {
+                SdkConfig.reset();
+            }
         });
     });
 });
