@@ -222,6 +222,11 @@ export default class ManageEventIndexDialog extends React.Component<IProps, ISta
                         onChange={this.onCrawlerSleepTimeChange}
                     /> */}
                     {/* end :TCHAP: */}
+                    {/* :TCHAP: desktop-search-tokenizer-advanced */}
+                    <br />
+                    <details>
+                        <summary>{_t("common|advanced")}</summary>
+                    {/* end :TCHAP: */}
                     <h3>{_t("settings|security|tokenizer_mode")}</h3>
                     <Root>
                         <InlineField
@@ -253,6 +258,9 @@ export default class ManageEventIndexDialog extends React.Component<IProps, ISta
                             <HelpMessage>{_t("settings|security|tokenizer_mode_language_description")}</HelpMessage>
                         </InlineField>
                     </Root>
+                    {/* :TCHAP: desktop-search-tokenizer-advanced */}
+                    </details>
+                    {/* end :TCHAP: */}
                 </div>
             </div>
         );
