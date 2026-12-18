@@ -1,13 +1,13 @@
 diff --git a/dist/style.css b/dist/style.css
-index fc65834f6577d1afca22e39820a49c3c8d0c32a6..9b3bc7b26f0cdae9bf8c9516ecc03b05a60addac 100644
+index 8ea48b10670a52b080bd254640f0ae3518c8eea4..b619bccf91c431d6306ec4b2607a5bc3ed0a31e1 100644
 --- a/dist/style.css
 +++ b/dist/style.css
-@@ -161,7 +161,7 @@ Please see LICENSE files in the repository root for full details.
+@@ -691,7 +691,7 @@ Please see LICENSE files in the repository root for full details.
  */
  
  ._button_1nw83_8 {
 -  border-radius: var(--cpd-radius-pill-effect);
-+ border-radius: 4px;
++  border-radius: 4px;
    cursor: pointer;
    appearance: none;
    display: flex;

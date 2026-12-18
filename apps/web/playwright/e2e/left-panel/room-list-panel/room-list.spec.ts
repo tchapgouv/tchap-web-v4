@@ -6,7 +6,7 @@
  */
 
 import { type Page } from "@playwright/test";
-import { closeReleaseAnnouncementIfExists, rejectToast } from "@element-hq/element-web-playwright-common";
+import { rejectToast } from "@element-hq/element-web-playwright-common";
 
 import type { AccountDataEvents, Visibility } from "matrix-js-sdk/src/matrix";
 import { expect, test } from "../../../element-web-test";
@@ -26,9 +26,6 @@ test.describe("Room list", () => {
         // The toasts are displayed above the search section
         await rejectToast(page, "Verify this device");
         await rejectToast(page, "Notifications");
-
-        // Close the release announcement about the new room list sections
-        await closeReleaseAnnouncementIfExists(page, "Introducing Sections");
 
         // focus the user menu to avoid to have hover decoration
         await page.getByRole("button", { name: "User menu" }).focus();
@@ -198,9 +195,12 @@ test.describe("Room list", () => {
                 await bot.sendMessage(roomId, "I am a robot. Beep.");
 
                 await roomListView.getByRole("option", { name: "Open room room20" }).click();
+                await expect(page.getByRole("heading", { name: "room20", level: 1 })).toBeVisible();
 
                 // Make sure the room with the unread is visible before we press the keyboard action to select it
-                await expect(roomListView.getByRole("option", { name: "1 notification" })).toBeVisible();
+                await expect(
+                    roomListView.getByRole("option", { name: "Open room 1 notification with 1 unread message." }),
+                ).toBeVisible();
 
                 await page.keyboard.press("Alt+Shift+ArrowDown");
 

@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Com
 Please see LICENSE files in the repository root for full details.
 */
 
-import { type ListIteratee, type Many, sortBy } from "lodash";
+import { sortBy } from "lodash";
 import {
     EventType,
     RoomType,
@@ -24,7 +24,6 @@ import { logger } from "matrix-js-sdk/src/logger";
 
 import { AsyncStoreWithClient } from "../AsyncStoreWithClient";
 import { type MatrixDispatcher } from "../../dispatcher/dispatcher.ts";
-import RoomListStoreV3 from "../room-list-v3/RoomListStoreV3";
 import SettingsStore from "../../settings/SettingsStore";
 import DMRoomMap from "../../utils/DMRoomMap";
 import { SpaceNotificationState } from "../notifications/SpaceNotificationState";
@@ -96,11 +95,7 @@ const validOrder = (order?: string): string | undefined => {
 };
 
 // For sorting space children using a validated `order`, `origin_server_ts`, `room_id`
-export const getChildOrder = (
-    order: string | undefined,
-    ts: number,
-    roomId: string,
-): Array<Many<ListIteratee<unknown>>> => {
+export const getChildOrder = (order: string | undefined, ts: number, roomId: string): Array<string | number> => {
     return [validOrder(order) ?? NaN, ts, roomId]; // NaN has lodash sort it at the end in asc
 };
 
@@ -139,8 +134,6 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
     // The following properties are set by onReady as they live in account_data
     private _allRoomsInHome = false;
     private _enabledMetaSpaces: MetaSpace[] = [];
-    /** Whether the feature flag is set for MSC3946 */
-    private _msc3946ProcessDynamicPredecessor: boolean = SettingsStore.getValue("feature_dynamic_room_predecessors");
     private _storeReadyDeferred = Promise.withResolvers<void>();
 
     public constructor(
@@ -152,7 +145,6 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
         SettingsStore.monitorSetting("Spaces.allRoomsInHome", null);
         SettingsStore.monitorSetting("Spaces.enabledMetaSpaces", null);
         SettingsStore.monitorSetting("Spaces.showPeopleInSpace", null);
-        SettingsStore.monitorSetting("feature_dynamic_room_predecessors", null);
     }
 
     /**
@@ -198,7 +190,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
 
         let roomId: string | undefined;
         if (space === MetaSpace.Home && this.allRoomsInHome) {
-            const rooms = RoomListStoreV3.instance.getSortedRoomsInActiveSpace().sections.flatMap((s) => s.rooms);
+            const rooms = this.sdkContext.roomListStore.getSortedRoomsInActiveSpace().sections.flatMap((s) => s.rooms);
             const findRoom = (predicate: (state: RoomNotificationState) => boolean): Room | undefined =>
                 rooms.find((room) => predicate(RoomNotificationStateStore.instance.getRoomState(room)));
             // Prefer a room with a mention and fall back to any unread one. The summarised state
@@ -368,11 +360,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
                 return getChildOrder(ev.getContent().order, ev.getTs(), ev.getStateKey()!);
             })
                 .map((ev) => {
-                    const history = this.matrixClient!.getRoomUpgradeHistory(
-                        ev.getStateKey()!,
-                        true,
-                        this._msc3946ProcessDynamicPredecessor,
-                    );
+                    const history = this.matrixClient!.getRoomUpgradeHistory(ev.getStateKey()!, true);
                     return history[history.length - 1];
                 })
                 .filter((room) => {
@@ -476,9 +464,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
         useCache = true,
     ): Set<string> => {
         if (space === MetaSpace.Home && this.allRoomsInHome) {
-            return new Set(
-                this.matrixClient!.getVisibleRooms(this._msc3946ProcessDynamicPredecessor).map((r) => r.roomId),
-            );
+            return new Set(this.matrixClient!.getVisibleRooms().map((r) => r.roomId));
         }
 
         // meta spaces never have descendants
@@ -568,9 +554,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
 
     private rebuildSpaceHierarchy = (): void => {
         if (!this.matrixClient) return;
-        const visibleSpaces = this.matrixClient
-            .getVisibleRooms(this._msc3946ProcessDynamicPredecessor)
-            .filter((r) => r.isSpaceRoom());
+        const visibleSpaces = this.matrixClient.getVisibleRooms().filter((r) => r.isSpaceRoom());
         const [joinedSpaces, invitedSpaces] = visibleSpaces.reduce(
             ([joined, invited], s) => {
                 switch (getEffectiveMembership(s.getMyMembership())) {
@@ -605,7 +589,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
 
     private rebuildParentMap = (): void => {
         if (!this.matrixClient) return;
-        const joinedSpaces = this.matrixClient.getVisibleRooms(this._msc3946ProcessDynamicPredecessor).filter((r) => {
+        const joinedSpaces = this.matrixClient.getVisibleRooms().filter((r) => {
             return r.isSpaceRoom() && r.getMyMembership() === KnownMembership.Join;
         });
 
@@ -626,7 +610,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
             this.roomIdsBySpace.delete(MetaSpace.Home);
         } else {
             const rooms = new Set(
-                this.matrixClient!.getVisibleRooms(this._msc3946ProcessDynamicPredecessor)
+                this.matrixClient!.getVisibleRooms()
                     .filter(this.showInHomeSpace)
                     .map((r) => r.roomId),
             );
@@ -641,7 +625,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
     private rebuildMetaSpaces = (): void => {
         if (!this.matrixClient) return;
         const enabledMetaSpaces = new Set(this.enabledMetaSpaces);
-        const visibleRooms = this.matrixClient.getVisibleRooms(this._msc3946ProcessDynamicPredecessor);
+        const visibleRooms = this.matrixClient.getVisibleRooms();
 
         if (enabledMetaSpaces.has(MetaSpace.Home)) {
             this.rebuildHomeSpace();
@@ -669,7 +653,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
     private updateNotificationStates = (spaces?: SpaceKey[]): void => {
         if (!this.matrixClient) return;
         const enabledMetaSpaces = new Set(this.enabledMetaSpaces);
-        const visibleRooms = this.matrixClient.getVisibleRooms(this._msc3946ProcessDynamicPredecessor);
+        const visibleRooms = this.matrixClient.getVisibleRooms();
 
         let dmBadgeSpace: MetaSpace | undefined;
         // only show badges on home
@@ -743,7 +727,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
 
     private onRoomsUpdate = (): void => {
         if (!this.matrixClient) return;
-        const visibleRooms = this.matrixClient.getVisibleRooms(this._msc3946ProcessDynamicPredecessor);
+        const visibleRooms = this.matrixClient.getVisibleRooms();
 
         const prevRoomsBySpace = this.roomIdsBySpace;
         const prevUsersBySpace = this.userIdsBySpace;
@@ -807,11 +791,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
                 // Expand room IDs to all known versions of the given rooms
                 const expandedRoomIds = new Set(
                     Array.from(roomIds).flatMap((roomId) => {
-                        return this.matrixClient!.getRoomUpgradeHistory(
-                            roomId,
-                            true,
-                            this._msc3946ProcessDynamicPredecessor,
-                        ).map((r) => r.roomId);
+                        return this.matrixClient!.getRoomUpgradeHistory(roomId, true).map((r) => r.roomId);
                     }),
                 );
 
@@ -1092,7 +1072,7 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
     protected async reset(): Promise<void> {
         this.rootSpaces = [];
         this.parentMap = new EnhancedMap();
-        this.notificationStateMap = new Map();
+        this.destroyNotificationStates();
         this.roomIdsBySpace = new Map();
         this.userIdsBySpace = new Map();
         this._aggregatedSpaceCache.roomIdsBySpace.clear();
@@ -1275,16 +1255,20 @@ export default class SpaceStore extends AsyncStoreWithClient<EmptyObject> {
                             }
                         }
                         break;
-
-                    case "feature_dynamic_room_predecessors":
-                        this._msc3946ProcessDynamicPredecessor = SettingsStore.getValue(
-                            "feature_dynamic_room_predecessors",
-                        );
-                        this.rebuildSpaceHierarchy();
-                        break;
                 }
             }
         }
+    }
+
+    public destroy(): void {
+        super.destroy();
+        this.destroyNotificationStates();
+    }
+
+    /** Destroys the notification states, which each watch a setting, and forgets them. */
+    private destroyNotificationStates(): void {
+        for (const state of this.notificationStateMap.values()) state.destroy();
+        this.notificationStateMap = new Map();
     }
 
     public getNotificationState(key: SpaceKey): SpaceNotificationState {

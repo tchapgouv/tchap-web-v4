@@ -6,7 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Com
 Please see LICENSE files in the repository root for full details.
 */
 
-import { type Room } from "matrix-js-sdk/src/matrix";
+import { EventType, type Room } from "matrix-js-sdk/src/matrix";
+import { isUnstableLivekitTransport } from "matrix-js-sdk/src/matrixrtc";
 import { CallType } from "matrix-js-sdk/src/webrtc/call";
 import { type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { logger as rootLogger } from "matrix-js-sdk/src/logger";
@@ -38,8 +39,10 @@ import { ElementCallMemberEventType } from "../../call-types";
 import { LocalRoom, LocalRoomState } from "../../models/LocalRoom";
 import { useScopedRoomContext } from "../../contexts/ScopedRoomContext";
 import TchapUIFeature from "~tchap-web/src/tchap/util/TchapUIFeature";
+import { useElementCallSupport } from "../useElementCallSupport";
 import SdkConfig from "~tchap-web/src/SdkConfig";
 import { SDKContext } from "../../contexts/SDKContext.ts";
+import { ensureSlotOpen } from "../../utils/room/rtcSlot";
 
 const logger = rootLogger.getChild("useRoomCall");
 
@@ -123,16 +126,20 @@ export const useRoomCall = (
     const widgetsFeatureEnabled = useSettingValue(UIFeature.Widgets);
     const voipFeatureEnabled = useSettingValue(UIFeature.Voip);
     const enableLegacyCallsVoip = useSettingValue("enableLegacyCallsVoip");
+    const matrixRtcSlotsEnabled = useSettingValue("feature_matrixrtc_slots");
     const sdkConfigEcOnly = useMemo(() => {
         return SdkConfig.get("element_call").use_exclusively;
     }, []);
     const useElementCallExclusively = !enableLegacyCallsVoip || sdkConfigEcOnly;
 
+    // :TCHAP: where the websocket check is enabled, Element Call is only usable if the SFU websocket is reachable
+    const { ecUnblocked } = useElementCallSupport();
+    // end :TCHAP:
+
     const serverIsConfiguredForElementCall = useEventEmitterState(
         CallStore.instance,
         CallStoreEvent.TransportsUpdated,
-        () =>
-            CallStore.instance.getConfiguredRTCTransports().some((s) => s.type === "livekit" && s.livekit_service_url),
+        () => CallStore.instance.getConfiguredRTCTransports().some(isUnstableLivekitTransport),
     );
 
     useEffect(() => {
@@ -176,12 +183,17 @@ export const useRoomCall = (
     // room
     const memberCount = useRoomMemberCount(room);
 
-    const [mayEditWidgets, mayCreateElementCallState] = useRoomState(room, () => [
+    const [mayEditWidgets, mayCreateElementCallState, maySendSlotState, isSlotClosed] = useRoomState(room, () => [
         room.currentState.mayClientSendStateEvent("im.vector.modular.widgets", room.client),
         room.currentState.mayClientSendStateEvent(ElementCallMemberEventType.name, room.client),
+        matrixRtcSlotsEnabled ? room.currentState.mayClientSendStateEvent(EventType.RTCSlot, room.client) : false,
+        matrixRtcSlotsEnabled ? room.client.matrixRTC.isSlotClosed(room) : undefined,
     ]);
 
-    const mayCreateElementCalls = mayCreateElementCallState && serverIsConfiguredForElementCall;
+    const mayOpenClosedSlotOrNoSlotExists = maySendSlotState || isSlotClosed !== true;
+    const mayCreateElementCalls =
+        mayCreateElementCallState && serverIsConfiguredForElementCall && mayOpenClosedSlotOrNoSlotExists;
+    const shouldEnsureSlotOpen = !hasGroupCall && maySendSlotState && isSlotClosed !== false;
 
     
     // The options provided to the RoomHeader.
@@ -190,7 +202,7 @@ export const useRoomCall = (
         const options: PlatformCallType[] = [];
         if (memberCount <= 2) {
             // :TCHAP:
-            if (TchapUIFeature.isFeatureActiveForHomeserver("feature_use_ec_in_dm")) {
+            if (TchapUIFeature.isFeatureActiveForHomeserver("feature_use_ec_in_dm") && ecUnblocked) {
                 options.push(PlatformCallType.ElementCall);
             } else {
                 options.push(PlatformCallType.LegacyCall);
@@ -228,6 +240,9 @@ export const useRoomCall = (
         mayCreateElementCalls,
         useElementCallExclusively,
         groupCall?.widget.type,
+        // :TCHAP:
+        ecUnblocked,
+        // end :TCHAP:
     ]);
 
     let widget: IApp | undefined;
@@ -289,42 +304,70 @@ export const useRoomCall = (
     ]);
 
     const voiceCallClick = useCallback(
-        (evt: React.MouseEvent | undefined, callPlatformType: PlatformCallType): void => {
+        async (evt: React.MouseEvent | undefined, callPlatformType: PlatformCallType): Promise<void> => {
             evt?.stopPropagation();
             if (widget && promptPinWidget) {
                 sdkContext.widgetLayoutStore.moveToContainer(room, widget, "top");
-            } else {
-                void placeCall(
-                    sdkContext.legacyCallHandler,
-                    room,
-                    CallType.Voice,
-                    callPlatformType,
-                    evt?.shiftKey || undefined,
-                    true,
-                );
+                return;
             }
+            if (callPlatformType === PlatformCallType.ElementCall && shouldEnsureSlotOpen) {
+                const slotOpen = await ensureSlotOpen(room);
+                if (!slotOpen) {
+                    logger.warn("Not placing voice call because the MatrixRTC slot could not be opened");
+                    return;
+                }
+            }
+            void placeCall(
+                sdkContext.legacyCallHandler,
+                room,
+                CallType.Voice,
+                callPlatformType,
+                evt?.shiftKey || undefined,
+                true,
+            );
         },
-        [promptPinWidget, room, widget, sdkContext.widgetLayoutStore, sdkContext.legacyCallHandler],
+        [
+            promptPinWidget,
+            room,
+            widget,
+            sdkContext.widgetLayoutStore,
+            sdkContext.legacyCallHandler,
+            shouldEnsureSlotOpen,
+        ],
     );
     const videoCallClick = useCallback(
-        (evt: React.MouseEvent | undefined, callPlatformType: PlatformCallType): void => {
+        async (evt: React.MouseEvent | undefined, callPlatformType: PlatformCallType): Promise<void> => {
             evt?.stopPropagation();
             if (widget && promptPinWidget) {
                 sdkContext.widgetLayoutStore.moveToContainer(room, widget, "top");
-            } else {
-                // If we have pressed shift then always skip the lobby, otherwise `undefined` will defer
-                // to the defaults of the call implementation.
-                void placeCall(
-                    sdkContext.legacyCallHandler,
-                    room,
-                    CallType.Video,
-                    callPlatformType,
-                    evt?.shiftKey || undefined,
-                    false,
-                );
+                return;
             }
+            if (callPlatformType === PlatformCallType.ElementCall && shouldEnsureSlotOpen) {
+                const slotOpen = await ensureSlotOpen(room);
+                if (!slotOpen) {
+                    logger.warn("Not placing video call because the MatrixRTC slot could not be opened");
+                    return;
+                }
+            }
+            // If we have pressed shift then always skip the lobby, otherwise `undefined` will defer
+            // to the defaults of the call implementation.
+            void placeCall(
+                sdkContext.legacyCallHandler,
+                room,
+                CallType.Video,
+                callPlatformType,
+                evt?.shiftKey || undefined,
+                false,
+            );
         },
-        [widget, promptPinWidget, room, sdkContext.widgetLayoutStore, sdkContext.legacyCallHandler],
+        [
+            widget,
+            promptPinWidget,
+            room,
+            sdkContext.widgetLayoutStore,
+            sdkContext.legacyCallHandler,
+            shouldEnsureSlotOpen,
+        ],
     );
 
     let voiceCallDisabledReason: string | null;

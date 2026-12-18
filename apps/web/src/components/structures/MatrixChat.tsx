@@ -29,8 +29,14 @@ import { CryptoEvent, type KeyBackupInfo } from "matrix-js-sdk/src/crypto-api";
 import { TooltipProvider } from "@vector-im/compound-web";
 // what-input helps improve keyboard accessibility
 import "what-input";
-import { sanitizeHtml } from "@element-hq/element-web-shared-utils";
-import { I18nContext, LinkedTextContext, LinkedText, GenericToast } from "@element-hq/web-shared-components";
+import { copyPlainTextToClipboard, sanitizeHtml } from "@element-hq/element-web-shared-utils";
+import {
+    I18nContext,
+    LinkedTextContext,
+    LinkedText,
+    GenericToast,
+    LegacyCryptoUnsupportedView,
+} from "@element-hq/web-shared-components";
 import { LockSolidIcon } from "@vector-im/compound-design-tokens/assets/web/icons";
 
 import PosthogTrackers from "../../PosthogTrackers";
@@ -74,7 +80,8 @@ import ThreepidInviteStore, {
     type IThreepidInvite,
     type IThreepidInviteWireFormat,
 } from "../../stores/ThreepidInviteStore";
-import { UIFeature } from "../../settings/UIFeature";
+import { UIComponent, UIFeature } from "../../settings/UIFeature";
+import { shouldShowComponent } from "../../customisations/helpers/UIComponents";
 import DialPadModal from "../views/voip/DialPadModal";
 import { showToast as showMobileGuideToast } from "../../toasts/MobileGuideToast";
 import { shouldUseLoginForWelcome } from "../../utils/pages";
@@ -96,7 +103,6 @@ import VerificationRequestToast from "../views/toasts/VerificationRequestToast";
 import PerformanceMonitor, { PerformanceEntryNames } from "../../performance";
 import UIStore, { UI_EVENTS } from "../../stores/UIStore";
 import SoftLogout from "./auth/SoftLogout";
-import { copyPlaintext } from "../../utils/strings";
 import { initSentry } from "../../sentry";
 import { showSpaceInvite } from "../../utils/space";
 import { type ButtonEvent } from "../views/elements/AccessibleButton";
@@ -131,6 +137,7 @@ import { Filter } from "../views/dialogs/spotlight/Filter";
 import { SessionLockStolenView } from "./auth/SessionLockStolenView";
 import { ConfirmSessionLockTheftView } from "./auth/ConfirmSessionLockTheftView";
 import { LoginSplashView } from "./auth/LoginSplashView";
+import { LegacyCryptoStoreError } from "../../utils/LegacyCryptoStoreError.ts";
 import { cleanUpDraftsIfRequired } from "../../DraftCleaner";
 import { InitialCryptoSetupStore } from "../../stores/InitialCryptoSetupStore";
 import { setTheme } from "../../theme";
@@ -150,6 +157,7 @@ import EmailVerificationPage from "~tchap-web/src/tchap/components/views/sso/Ema
 export { default as Views } from "../../Views";
 import { type QrLoginCredentials } from "../views/auth/LoginWithQR.tsx";
 import { configureFromCompletedOAuthLogin } from "../../Lifecycle";
+import { LegacyCryptoUnsupportedViewModel } from "../../viewmodels/crypto/legacyCryptoUnsupportedViewModel.ts";
 
 // :TCHAP: const AUTH_SCREENS = ["register", "mobile_register", "login", "forgot_password", "start_sso", "start_cas", "welcome", ""];
 const AUTH_SCREENS = ["register", "mobile_register", "login", "forgot_password", "start_sso", "start_cas", "welcome", "email-precheck-sso"];
@@ -244,6 +252,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
     private readonly loggedInView = createRef<LoggedInViewType>();
     private dispatcherRef?: string;
+    private blacklistUnverifiedDevicesWatcherRef?: string;
+    private analyticsOptInWatcherRef?: string;
     private themeWatcher?: ThemeWatcher;
     private fontWatcher?: FontWatcher;
     private readonly stores: SDKContextClass;
@@ -308,8 +318,11 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
         const initProm = this.initSession();
 
         initProm.catch((err) => {
-            // TODO: show an error screen, rather than a spinner of doom
             logger.error("Error initialising Matrix session", err);
+
+            if (err instanceof LegacyCryptoStoreError) {
+                this.setState({ view: Views.LEGACY_CRYPTO_UNSUPPORTED });
+            }
         });
     };
 
@@ -479,6 +492,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
     }
 
     public componentDidMount(): void {
+        // UIStore.destroy() removes all its listeners on unmount
+        // oxlint-disable-next-line element-web/no-leaked-emitter-listener
         UIStore.instance.on(UI_EVENTS.Resize, this.handleResize);
 
         // For PersistentElement
@@ -535,8 +550,13 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
         this.fontWatcher?.stop();
         UIStore.destroy();
         this.stores.resizeNotifier.removeListener("middlePanelResized", this.dispatchTimelineResize);
+        RoomNotificationStateStore.instance.off(UPDATE_STATUS_INDICATOR, this.onUpdateStatusIndicator);
         window.removeEventListener("resize", this.onWindowResized);
-
+        this.warnInConsole.cancel();
+        if (this.blacklistUnverifiedDevicesWatcherRef) {
+            SettingsStore.unwatchSetting(this.blacklistUnverifiedDevicesWatcherRef);
+        }
+        SettingsStore.unwatchSetting(this.analyticsOptInWatcherRef);
         DecryptionFailureTracker.instance.stop();
     }
 
@@ -853,6 +873,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                 this.chatCreateOrReuse(payload.user_id);
                 break;
             case Action.CreateChat:
+                if (!shouldShowComponent(UIComponent.CreateDM)) break;
                 showStartChatInviteDialog(payload.initialText || "");
 
                 // View the welcome or home page if we need something to look at
@@ -1291,7 +1312,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
             const content = joinRules.getContent<RoomJoinRulesEventContent>();
             if (content.join_rule !== JoinRule.Public) {
                 const hasAuthorisedSpaces =
-                    content.join_rule === JoinRule.Restricted &&
+                    (content.join_rule === JoinRule.Restricted || content.join_rule === JoinRule.KnockRestricted) &&
                     !!content.allow?.some(({ type }) => type === RestrictedAllowType.RoomMembership);
                 let warning: string;
                 if (isSpace) {
@@ -1397,7 +1418,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
     private async copyRoom(roomId: string): Promise<void> {
         const roomLink = makeRoomPermalink(MatrixClientPeg.safeGet(), roomId);
-        const success = await copyPlaintext(roomLink);
+        const success = await copyPlainTextToClipboard(roomLink);
         if (!success) {
             Modal.createDialog(ErrorDialog, {
                 title: _t("error_dialog|copy_room_link_failed|title"),
@@ -1413,7 +1434,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
      */
     private async shouldForceVerification(): Promise<boolean> {
         if (!SdkConfig.get("force_verification")) return false;
-        const mustVerifyFlag = localStorage.getItem("must_verify_device");
+        const mustVerifyFlag = localStorage.getItem("force_verification_on_at_login");
         if (!mustVerifyFlag) return false;
 
         const client = MatrixClientPeg.safeGet();
@@ -1512,7 +1533,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
         // subsequent syncs being received from the server)
         // :TCHAP: remove-toast-analytics-browser-support - We don't need to listen to this vale,
         // the user can still change manually the setting in the user parameters
-        // SettingsStore.watchSetting(
+        // SettingsStore.unwatchSetting(this.analyticsOptInWatcherRef);
+        // this.analyticsOptInWatcherRef = SettingsStore.watchSetting(
         //     "pseudonymousAnalyticsOptIn",
         //     null,
         //     (originalSettingName, changedInRoomId, atLevel, newValueAtLevel, newValue) => {
@@ -1667,6 +1689,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
             return this.loggedInView.current.canResetTimelineInRoom(roomId);
         });
 
+        // These listeners live as long as the client: Lifecycle.stopMatrixClient() removes all of them
+        /* oxlint-disable element-web/no-leaked-emitter-listener */
         cli.on(ClientEvent.Sync, (state: SyncState, prevState: SyncState | null, data?: SyncStateData) => {
             if (state === SyncState.Error || state === SyncState.Reconnecting) {
                 this.setState({ syncError: data?.error ?? null });
@@ -1819,6 +1843,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                 });
             }
         });
+        /* oxlint-enable element-web/no-leaked-emitter-listener */
     }
 
     /**
@@ -1829,15 +1854,18 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
     private async onClientStarted(): Promise<void> {
         const cli = MatrixClientPeg.safeGet();
 
-        const shouldForceVerification = await this.shouldForceVerification();
-
         const crypto = cli.getCrypto();
+        // Replace any watcher from a previous client, which would otherwise pile up with each client start
+        if (this.blacklistUnverifiedDevicesWatcherRef) {
+            SettingsStore.unwatchSetting(this.blacklistUnverifiedDevicesWatcherRef);
+            this.blacklistUnverifiedDevicesWatcherRef = undefined;
+        }
         if (crypto) {
             crypto.globalBlacklistUnverifiedDevices = SettingsStore.getValueAt(
                 SettingLevel.DEVICE,
                 "blacklistUnverifiedDevices",
             );
-            SettingsStore.watchSetting(
+            this.blacklistUnverifiedDevicesWatcherRef = SettingsStore.watchSetting(
                 "blacklistUnverifiedDevices",
                 null,
                 (_settingName, _roomId, atLevel, blacklistEnabled) => {
@@ -1848,6 +1876,8 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                 },
             );
         }
+
+        const shouldForceVerification = await this.shouldForceVerification();
 
         // Cannot be done in OnLoggedIn as at that point the AccountSettingsHandler doesn't yet have a client
         // Will be moved to a pre-login flow as well
@@ -2295,18 +2325,17 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                     />
                 );
             case Views.COMPLETE_SECURITY:
-                return <CompleteSecurity onFinished={this.onCompleteSecurityE2eSetupFinished} />;
+                return (
+                    <CompleteSecurity
+                        onFinished={this.onCompleteSecurityE2eSetupFinished}
+                        anyEncryptedRooms={CompleteSecurity.anyEncryptedRooms(MatrixClientPeg.get())}
+                    />
+                );
             case Views.E2E_SETUP:
                 return <E2eSetup onCancelled={this.onCompleteSecurityE2eSetupFinished} />;
             case Views.PENDING_CLIENT_START:
                 // we think we are logged in, but are still waiting for the /sync to complete
-                return (
-                    <LoginSplashView
-                        matrixClient={MatrixClientPeg.safeGet()}
-                        onLogoutClick={this.onLogoutClick}
-                        syncError={this.state.syncError}
-                    />
-                );
+                return <LoginSplashView onLogoutClick={this.onLogoutClick} syncError={this.state.syncError} />;
             case Views.LOGGED_IN:
                 // `ready` and `view==LOGGED_IN` may be set before `page_type` (because the
                 // latter is set via the dispatcher). If we don't yet have a `page_type`,
@@ -2328,13 +2357,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                     );
                 } else {
                     // we think we are logged in, but are still waiting for the /sync to complete
-                    return (
-                        <LoginSplashView
-                            matrixClient={MatrixClientPeg.safeGet()}
-                            onLogoutClick={this.onLogoutClick}
-                            syncError={this.state.syncError}
-                        />
-                    );
+                    return <LoginSplashView onLogoutClick={this.onLogoutClick} syncError={this.state.syncError} />;
                 }
             case Views.WELCOME:
                 return <Welcome {...this.getServerProperties()} />;
@@ -2396,6 +2419,17 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
                 return(
                     <EmailVerificationPage
                         onServerConfigChange={this.onServerConfigChange}
+                    />
+                );
+            case Views.LEGACY_CRYPTO_UNSUPPORTED:
+                return (
+                    <LegacyCryptoUnsupportedView
+                        vm={
+                            new LegacyCryptoUnsupportedViewModel({
+                                dispatcher: dis,
+                                brand: SdkConfig.get().brand,
+                            })
+                        }
                     />
                 );
         }

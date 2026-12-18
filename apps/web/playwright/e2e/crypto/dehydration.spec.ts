@@ -62,7 +62,7 @@ test.describe("Dehydration", () => {
         await expect(sessionsTab.getByText("Dehydrated device")).not.toBeVisible();
     });
 
-    test("'Get recovery key' creates dehydrated device", async ({ app, credentials, page }) => {
+    test("'Create recovery key' creates dehydrated device", async ({ app, credentials, page }) => {
         await logIntoElement(page, credentials);
         await enableKeyBackup(app);
         await expectDehydratedDeviceEnabled(app);
@@ -116,6 +116,11 @@ test.describe("Dehydration", () => {
         const settingsDialogLocator = await app.settings.openUserSettings("Encryption");
         await settingsDialogLocator.getByRole("button", { name: "Reset digital identity" }).click();
         await settingsDialogLocator.getByRole("button", { name: "Continue" }).click();
+
+        // Enter the password. The dehydrated device may only be dropped once
+        // the reset has been authorised.
+        await page.getByPlaceholder("Password").fill(credentials.password!);
+        await page.getByRole("button", { name: "Continue" }).click();
 
         await expectDehydratedDeviceDisabled(app);
     });
