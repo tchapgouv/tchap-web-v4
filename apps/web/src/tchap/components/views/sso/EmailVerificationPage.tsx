@@ -148,7 +148,7 @@ export default function EmailVerificationPage(props: IProps) {
         return (
             <Button
                 data-testid="mas-submit"
-                title={_t("action|continue")}
+                title={_t("action|start")}
                 className="mx_Login_fullWidthButton"
                 size="lg"
                 kind="primary"
@@ -164,32 +164,45 @@ export default function EmailVerificationPage(props: IProps) {
 
     return (
         <AuthPage addBlur={false}>
-            <AuthBody>
-                <section className="tc-verification-page_header">
-                    <div className="tc-verification-page_header_img">
-                        <img src="themes/tchap/img/logos/tchap-logo.svg" alt="" width="64" height="64"></img>
+            <AuthBody className="tc-verification-page">
+                <div className="tc-verification-page_row">
+                    <div className="tc-verification-page_columnLeft">
+                        <img
+                            src="themes/tchap/img/logos/tchap-logo.svg"
+                            alt="Logo Tchap"
+                            className="tc-verification-page_logo"
+                        />
+                        <h1 className="tc-verification-page_title">{_t("auth|email_verification_title")}</h1>
+                        <p className="tc-verification-page_description">
+                            {_t("auth|email_verification_description")}
+                        </p>
+                        <form onSubmit={onSubmit} className="tc_pronnect">
+                            <fieldset disabled={loading} className="tc_login">
+                                <div className="mx_AuthBody_fieldRow">
+                                    <EmailField
+                                        name="check_email" // define a name so browser's password autofill gets less confused
+                                        label={_td("auth|proconnect|email_placeholder")}
+                                        labelRequired={_td("auth|forgot_password_email_required")}
+                                        labelInvalid={_td("auth|forgot_password_email_invalid")}
+                                        value={email}
+                                        autoFocus={true}
+                                        onChange={(event: React.FormEvent<HTMLInputElement>) => onInputChanged(event)}
+                                        fieldRef={emailFieldRef}
+                                    />
+                                </div>
+                                {errorText && <ErrorMessage message={errorText} />}
+                                {getButtonGroup()}
+                            </fieldset>
+                        </form>
                     </div>
-                    <h1>{_t("auth|email_verification_title")}</h1>
-                    <p> {_t("auth|email_verification_description")} </p>
-                </section>
-                <form onSubmit={onSubmit} className="tc_pronnect">
-                    <fieldset disabled={loading} className="tc_login">
-                        <div className="mx_AuthBody_fieldRow">
-                            <EmailField
-                                name="check_email" // define a name so browser's password autofill gets less confused
-                                label={_td("auth|proconnect|email_placeholder")}
-                                labelRequired={_td("auth|forgot_password_email_required")}
-                                labelInvalid={_td("auth|forgot_password_email_invalid")}
-                                value={email}
-                                autoFocus={true}
-                                onChange={(event: React.FormEvent<HTMLInputElement>) => onInputChanged(event)}
-                                fieldRef={emailFieldRef}
-                            />
-                        </div>
-                        {errorText && <ErrorMessage message={errorText} />}
-                        {getButtonGroup()}
-                    </fieldset>
-                </form>
+                    <div className="tc-verification-page_columnRight">
+                        <img
+                            src="themes/tchap/img/backgrounds/product_tchap.svg"
+                            alt=""
+                            className="tc-verification-page_illustration"
+                        />
+                    </div>
+                </div>
             </AuthBody>
         </AuthPage>
     );

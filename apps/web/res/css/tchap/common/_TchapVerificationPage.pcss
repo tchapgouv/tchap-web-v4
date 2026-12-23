@@ -1,26 +1,96 @@
-.tc-verification-page_header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Aligned with the welcome page design (LaSuite UI Kit): two-column layout
+   with the product illustration on the right, hidden on mobile. */
+.mx_AuthBody.tc-verification-page {
+    width: auto;
+    max-width: 1000px;
+    padding: 0 1rem 90px;
+}
 
-    .tc-verification-page_header_img {
-        &::before {
-            content: "";
-            position: absolute;
-            right: 42%;
-            top: 17%;
-            width:32px;
-            height:32px;
-            mask-image: url("@vector-im/compound-design-tokens/icons/verified.svg");
-            mask-repeat: no-repeat;
-            mask-position: center;
-            mask-size: contain;
-            background-color: var(--confirmation-color);
-        }
+.tc-verification-page {
+    .tc-verification-page_row {
+        display: flex;
     }
 
-    p {
-        font-size: medium;
-        text-align: center;
+    .tc-verification-page_columnLeft {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+        width: auto;
+        margin-right: 50px;
+    }
+
+    .tc-verification-page_columnRight {
+        width: 350px;
+    }
+
+    .tc-verification-page_logo {
+        height: 95px;
+        margin-top: 20px;
+    }
+
+    h1.tc-verification-page_title {
+        font-size: 2.8rem;
+        line-height: 2.9rem;
+        font-weight: 700;
+        margin: 20px 0 0;
+        font-family: Marianne, sans-serif;
+    }
+
+    p.tc-verification-page_description {
+        font-size: 1.28rem;
+        line-height: 1.52rem;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        color: rgb(98 106 128);
+        font-family: Marianne, sans-serif;
+        text-align: left;
+    }
+
+    .tc-verification-page_illustration {
+        width: 330px;
+        margin-top: 60px;
+    }
+
+    form {
+        width: 100%;
+    }
+    .mx_Field input {
+        padding: 12px 9px;
+    }
+    .mx_Field label {
+        padding: 6px ;
+    }
+    .mx_Login_fullWidthButton {
+        width: 50%;
+        margin-bottom: 16px;
+        margin-top: 20px;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .mx_AuthBody.tc-verification-page,
+    .tc-verification-page .tc-verification-page_row,
+    .tc-verification-page .tc-verification-page_columnLeft {
+        padding: 10px;
+        margin: 0;
+    }
+
+    .tc-verification-page .tc-verification-page_columnRight {
+        display: none;
+    }
+
+    .tc-verification-page h1.tc-verification-page_title {
+        font-size: 2.8rem;
+        line-height: 2.9rem;
+    }
+    .tc-verification-page_logo {
+        display: none
+    }
+    .tc-verification-page .mx_Login_fullWidthButton {
+        width: 100%;
+        margin-bottom: 16px;
+        margin-top: 20px;
     }
 }
