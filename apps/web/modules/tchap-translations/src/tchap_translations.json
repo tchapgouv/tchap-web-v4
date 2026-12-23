@@ -641,7 +641,7 @@
     },
     "auth|proconnect|error_email": {
         "en": "You need to enter your professional email",
-        "fr": "Vous devez entrer votre adresse professionelle"
+        "fr": "Vous devez entrer votre adresse professionnelle"
     },
     "auth|proconnect|or": {
         "en": "or",
