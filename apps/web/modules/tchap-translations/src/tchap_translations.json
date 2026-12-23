@@ -621,7 +621,7 @@
     },
     "auth|proconnect|email_placeholder": {
         "en": "Enter your professional email to start",
-        "fr": "Saissisez votre adresse mail professionnelle pour commencer"
+        "fr": "Saisissez votre adresse mail professionnelle pour commencer"
     },
     "welcome|sso|proconnect_explanation": {
         "en": "-> What is ProConnect ?",
