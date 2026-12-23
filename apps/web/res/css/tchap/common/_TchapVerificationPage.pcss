@@ -62,10 +62,21 @@
     .mx_Field label {
         padding: 6px ;
     }
+    .tc-verification-page_buttons {
+        display: flex;
+        gap: 16px;
+        padding: 20px 0 16px;
+    }
     .mx_Login_fullWidthButton {
-        width: 50%;
-        margin-bottom: 16px;
-        margin-top: 20px;
+        flex: 1;
+        margin: 0;
+        min-block-size: 42px;
+        font-weight: normal;
+
+        &[data-kind="secondary"] {
+            color: var(--cpd-color-bg-action-primary-rest);
+            border-color: var(--cpd-color-bg-action-primary-rest);
+        }
     }
 }
 
@@ -81,16 +92,10 @@
         display: none;
     }
 
-    .tc-verification-page h1.tc-verification-page_title {
-        font-size: 2.8rem;
-        line-height: 2.9rem;
-    }
     .tc-verification-page_logo {
         display: none
     }
-    .tc-verification-page .mx_Login_fullWidthButton {
-        width: 100%;
-        margin-bottom: 16px;
-        margin-top: 20px;
+    .tc-verification-page .tc-verification-page_buttons {
+        flex-direction: column;
     }
 }
