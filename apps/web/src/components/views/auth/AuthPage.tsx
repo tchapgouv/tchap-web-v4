@@ -24,6 +24,9 @@ interface IProps {
      * disabled.  Defaults to `true`.
      */
     addBlur?: boolean;
+    // :TCHAP: welcome-language-selector - optional content shown at the top right of the header
+    headerTools?: React.ReactNode;
+    // end :TCHAP:
 }
 
 export default class AuthPage extends React.PureComponent<React.PropsWithChildren<IProps>> {
@@ -90,7 +93,7 @@ export default class AuthPage extends React.PureComponent<React.PropsWithChildre
         return (
             <div className="mx_AuthPage" style={pageStyle}>
                 {/* :TCHAP: lasuite-header*/}
-                <TchapHeader />
+                <TchapHeader>{this.props.headerTools}</TchapHeader>
                 {/* end :TCHAP: */}
                 <div className={modalClasses} style={modalStyle}>
                     {modalBlur}

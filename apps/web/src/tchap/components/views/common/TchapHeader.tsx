@@ -1,6 +1,6 @@
 import React from "react";
 
-export const TchapHeader: React.FC = () => {
+export const TchapHeader: React.FC<React.PropsWithChildren> = ({ children }) => {
     return (
         <header role="banner" className="fr-header lasuite">
             <div className="fr-header__body">
@@ -57,6 +57,7 @@ export const TchapHeader: React.FC = () => {
                     </div>
                 </div>
             </div>
+            {children}
         </header>
     );
 };

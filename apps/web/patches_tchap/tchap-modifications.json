@@ -345,5 +345,15 @@
     "logout-backup-keys-enabling": {
         "comment": "open the settings until Element fixes it: setting up recovery here does not turn key backup on",
         "files": ["apps/web/src/components/views/dialogs/LogoutDialog.tsx"]
+    },
+    "welcome-language-selector": {
+        "issue": "https://github.com/tchapgouv/tchap-web-v4/issues/1693",
+        "comment": "language selector in the header of the welcome page",
+        "files": [
+            "src/components/views/auth/AuthPage.tsx",
+            "src/tchap/components/views/common/TchapHeader.tsx",
+            "src/tchap/components/views/sso/EmailVerificationPage.tsx",
+            "res/css/tchap/common/_TchapHeader.pcss"
+        ]
     }
 }
