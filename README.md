@@ -39,7 +39,7 @@ Tchap is a web app that allows you to chat through the matrix protocol for the F
 - "embedded_pages": {
       "welcome_url": "welcome_mas.html",
       "login_for_welcome": true
-  } => variable used for welcome flow pages. If login_for_welcome is true, we will display the email check directly on the welcoome flow 
+  } => variable used for welcome flow pages. If login_for_welcome is true, we will display the email check directly on the welcome flow
 
 ## File structures
 - apps/web/modules -> used for translation, old element module system
