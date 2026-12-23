@@ -30,7 +30,6 @@ import Login, { OAuthNativeFlow } from "~tchap-web/src/Login";
 import TchapUtils from "../../../util/TchapUtils";
 import { ValidatedServerConfig } from "~tchap-web/src/utils/ValidatedServerConfig";
 import { startOAuthLogin } from "../../../../utils/oauth/authorize";
-import { getScreenFromLocation } from "~tchap-web/src/vector/routing";
 import Modal from "~tchap-web/src/Modal";
 import QuestionDialog from "~tchap-web/src/components/views/dialogs/QuestionDialog";
 
@@ -46,11 +45,7 @@ export default function EmailVerificationPage(props: IProps) {
     const [email, setEmail] = useState<string>("");
     const [buttonDisabled, setButtonDisabled] = useState<boolean>(true);
     const [errorText, setErrorText] = useState<string>("");
-
-    const submitButtonLabel = _t("action|continue");
-    const submitButtonChild = loading ? <Spinner size={16} /> : submitButtonLabel;
-    const params = getScreenFromLocation(window.location).params;
-    const isCreateAccount: boolean = params.createAccount ? true : false;
+    const [isCreateAccount, setIsCreateAccount] = useState<boolean>(false);
 
     const emailFieldRef = useRef<Field>(null);
 
@@ -73,8 +68,9 @@ export default function EmailVerificationPage(props: IProps) {
         }
     };
 
-    const onSubmit = async (event: React.FormEvent): Promise<void> => {
+    const onSubmit = async (event: React.FormEvent, createAccount = false): Promise<void> => {
         event.preventDefault();
+        setIsCreateAccount(createAccount);
         setLoading(true);
         const isFieldCorrect = await checkEmailField();
 
@@ -126,7 +122,7 @@ export default function EmailVerificationPage(props: IProps) {
                 flowOauth.clientId,
                 validatedServerConfig.hsUrl,
                 validatedServerConfig.isUrl,
-                isCreateAccount,
+                createAccount,
                 email,
             );
 
@@ -146,19 +142,30 @@ export default function EmailVerificationPage(props: IProps) {
 
     const getButtonGroup = () => {
         return (
-            <Button
-                data-testid="mas-submit"
-                title={_t("action|start")}
-                className="mx_Login_fullWidthButton"
-                size="lg"
-                kind="primary"
-                disabled={buttonDisabled}
-                onClick={(e: ButtonEvent) => {
-                    onSubmit(e);
-                }}
-            >
-                {submitButtonChild}
-            </Button>
+            <div className="tc-verification-page_buttons">
+                <Button
+                    data-testid="mas-connect"
+                    title={_t("action|sign_in")}
+                    className="mx_Login_fullWidthButton"
+                    kind="primary"
+                    disabled={buttonDisabled || loading}
+                    onClick={(e: ButtonEvent) => {
+                        onSubmit(e);
+                    }}
+                >
+                    {loading && !isCreateAccount ? <Spinner size={16} /> : _t("action|sign_in")}
+                </Button>
+                <Button
+                    data-testid="mas-create-account"
+                    title={_t("action|create_account")}
+                    className="mx_Login_fullWidthButton"
+                    kind="secondary"
+                    disabled={buttonDisabled || loading}
+                    onClick={(e: ButtonEvent) => onSubmit(e, true)}
+                >
+                    {loading && isCreateAccount ? <Spinner size={16} /> : _t("action|create_account")}
+                </Button>
+            </div>
         );
     };
 

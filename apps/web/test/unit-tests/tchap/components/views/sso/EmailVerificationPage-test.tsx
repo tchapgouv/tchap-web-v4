@@ -13,7 +13,6 @@ import { type ValidatedServerConfig } from "~tchap-web/src/utils/ValidatedServer
 import { flushPromises } from "test-utils";
 import Login from "~tchap-web/src/Login";
 import * as authorize from "~tchap-web/src/utils/oauth/authorize";
-import * as routing from "~tchap-web/src/vector/routing";
 import Modal from "~tchap-web/src/Modal";
 import QuestionDialog from "~tchap-web/src/components/views/dialogs/QuestionDialog";
 
@@ -103,20 +102,20 @@ describe("Tests sso and oidc native flow", () => {
         it("should display correct title and button label when mas flow is activated", () => {
             const { container } = renderEmailVerificationPage();
 
-            expect(screen.getByTestId("mas-submit")).toBeInTheDocument();
+            expect(screen.getByTestId("mas-connect")).toBeInTheDocument();
             expect(
                 container.getElementsByClassName("mx_AuthHeader").length,
             ).toBe(0);
         });
 
-        it("should call start oidc native flow with login_hint", async () => {
-            vi.spyOn(routing, "getScreenFromLocation").mockReturnValue({
-                screen: "email-precheck-sso",
-                params: {
-                    createAccount: false,
-                },
-            });
+        it("should show an error without email", async () => {
+            const { container } = renderEmailVerificationPage();
 
+            fireEvent.click(screen.getByTestId("mas-create-account"));
+            await waitFor(() => expect(container.querySelector(".mx_ErrorMessage")).toBeInTheDocument());
+        });
+
+        it("should call start oidc native flow with login_hint", async () => {
             renderEmailVerificationPage();
 
             // Mock the implementation without error, what we want is to be sure they are called with the correct parameters
@@ -132,7 +131,7 @@ describe("Tests sso and oidc native flow", () => {
             await flushPromises();
 
             // click on proconnect button
-            const proconnectButton = screen.getByTestId("mas-submit");
+            const proconnectButton = screen.getByTestId("mas-connect");
             await act(async () => {
                 await fireEvent.click(proconnectButton);
             });
@@ -142,20 +141,12 @@ describe("Tests sso and oidc native flow", () => {
                 expect.anything(), // clientId
                 expect.anything(), // hsUrl
                 expect.anything(), // isUrl
-                expect.anything(), // isRegistration
+                false, // isRegistration
                 userEmail, // loginHint - c'est ce paramètre que nous voulons vérifier
             );
         });
 
         it("should call start oidc native flow with createAccount", async () => {
-            // We clicked on create account button from welcome page
-            vi.spyOn(routing, "getScreenFromLocation").mockReturnValue({
-                screen: "email-precheck-sso",
-                params: {
-                    createAccount: true,
-                },
-            });
-
             renderEmailVerificationPage();
 
             // Mock the implementation without error, what we want is to be sure they are called with the correct parameters
@@ -171,7 +162,7 @@ describe("Tests sso and oidc native flow", () => {
             await flushPromises();
 
             // click on proconnect button
-            const proconnectButton = screen.getByTestId("mas-submit");
+            const proconnectButton = screen.getByTestId("mas-create-account");
             await act(async () => {
                 await fireEvent.click(proconnectButton);
             });
@@ -187,14 +178,6 @@ describe("Tests sso and oidc native flow", () => {
         });
 
         it("should open modal when detect external email", async () => {
-            // We clicked on create account button from welcome page
-            vi.spyOn(routing, "getScreenFromLocation").mockReturnValue({
-                screen: "email-precheck-sso",
-                params: {
-                    createAccount: true,
-                },
-            });
-
             vi.spyOn(TchapUtils, "isExternalHomeserver").mockReturnValue(
                 true,
             );
@@ -214,7 +197,7 @@ describe("Tests sso and oidc native flow", () => {
             await flushPromises();
 
             // click on proconnect button
-            const proconnectButton = screen.getByTestId("mas-submit");
+            const proconnectButton = screen.getByTestId("mas-create-account");
             await act(async () => {
                 await fireEvent.click(proconnectButton);
             });
