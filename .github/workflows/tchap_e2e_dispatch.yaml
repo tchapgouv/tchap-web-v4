@@ -30,7 +30,7 @@ jobs:
                   REPO: tchapgouv/tchap-e2e-runner
                   WORKFLOW: minimal.yml
                   RUNNER_BRANCH: main
-                  E2E_BRANCH: main
+                  E2E_BRANCH: ${{ github.ref_name }}
               run: |
                   # Start the run, get its URL
                   url=$(gh workflow run "$WORKFLOW" -R "$REPO" --ref "$RUNNER_BRANCH" -f web-ref="$GITHUB_SHA" -f e2e-ref="$E2E_BRANCH" | grep -E '/actions/runs/[0-9]+$')

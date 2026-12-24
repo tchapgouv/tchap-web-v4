@@ -294,7 +294,8 @@ describe("<JoinRuleSettings />", () => {
     });
 
     describe("knock rooms directory visibility", () => {
-        const getCheckbox = () => screen.getByRole("checkbox");
+        const getCheckbox = () =>
+            screen.getByRole("checkbox", { name: "Make this room visible in the public room directory." });
         let room: Room;
 
         beforeEach(() => (room = new Room(roomId, client, userId)));

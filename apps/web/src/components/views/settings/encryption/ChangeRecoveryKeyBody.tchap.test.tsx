@@ -12,6 +12,7 @@ import { ChangeRecoveryKeyBody } from "./ChangeRecoveryKeyBody";
 import Modal from "../../../../Modal";
 import ErrorDialog from "../../dialogs/ErrorDialog";
 import { DeviceListener } from "../../../../device-listener";
+import { ErrorText } from "../../elements/ErrorText";
 
 vi.mock("@element-hq/element-web-shared-utils", async () => ({
     ...(await vi.importActual("@element-hq/element-web-shared-utils")),
@@ -181,7 +182,7 @@ describe("<ChangeRecoveryKeyBody /> (Tchap)", () => {
             await waitFor(() =>
                 expect(Modal.createDialog).toHaveBeenCalledWith(ErrorDialog, {
                     title: "Failed to set up secret storage",
-                    description: "Error: can't bootstrap",
+                    description: <ErrorText>Error: can't bootstrap</ErrorText>,
                 }),
             );
             // end :TCHAP:
