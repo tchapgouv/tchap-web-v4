@@ -234,7 +234,8 @@
             "agent.collectivites.tchap.gouv.fr",
             "agent.interieur.tchap.gouv.fr",
             "agent.interieur2.tchap.gouv.fr",
-            "agent.intradef.tchap.gouv.fr"
+            "agent.intradef.tchap.gouv.fr",
+            "agent.pm.tchap.gouv.fr"
         ],
         "feature_screenshare_call": ["*"],
         "feature_create_room_non_encrypted": ["*"],

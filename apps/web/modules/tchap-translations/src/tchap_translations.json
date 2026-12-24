@@ -290,7 +290,6 @@
         "fr": "Vérifiez vos mails avant de continuer"
     },
     "common|public_room": { "en": "Public room", "fr": "Salon public" },
-    "common|secure_backup": { "en": "Automatic Backup of Messages", "fr": "Sauvegarde automatique des messages" },
     "common|unverified": { "en": "Unverified", "fr": "Non vérifié" },
     "common|verified": { "en": "Verified ", "fr": "Vérifié" },
     "create_room|generic_error": {
@@ -1196,9 +1195,5 @@
     "encryption|delete_key_storage|error": {
         "en": "Failed to turn off the automatic backup. Please try again.",
         "fr": "Impossible de désactiver la sauvegarde automatique. Veuillez réessayer."
-    },
-    "settings|encryption|advanced|breadcrumb_first_description_no_encrypted_devices": {
-        "en": "It looks like you don't have any encrypted messages yet. If this is correct, you can safely reset the security of all your devices",
-        "fr": "Il semble que vous n'ayez pas encore de messages chiffrés. Si c'est bien le cas, vous pouvez réinitialiser la sécurité de tous vos appareils sans risque"
     }
 }

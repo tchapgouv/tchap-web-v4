@@ -689,14 +689,24 @@ exports[`<SpacePanel /> > tchap custo > should render as expected 1`] = `
               class="mx_SpaceButton_avatarWrapper"
             >
               <span
-                class="_avatar mx_BaseAvatar _avatar-imageless"
+                aria-label="Avatar"
+                class="_avatar mx_BaseAvatar"
                 data-color="1"
                 data-testid="avatar-img"
                 data-type="square"
-                role="presentation"
+                role="img"
                 style="--cpd-avatar-size: 32px;"
               >
-                R
+                <img
+                  alt=""
+                  class="_image"
+                  data-type="square"
+                  height="32px"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  src="https://server/_matrix/media/v3/thumbnail/avatar.url/room?width=32&height=32&method=crop&allow_redirect=true"
+                  width="32px"
+                />
               </span>
             </div>
             <div
@@ -746,14 +756,24 @@ exports[`<SpacePanel /> > tchap custo > should render as expected 1`] = `
               class="mx_SpaceButton_avatarWrapper"
             >
               <span
-                class="_avatar mx_BaseAvatar _avatar-imageless"
+                aria-label="Avatar"
+                class="_avatar mx_BaseAvatar"
                 data-color="2"
                 data-testid="avatar-img"
                 data-type="square"
-                role="presentation"
+                role="img"
                 style="--cpd-avatar-size: 32px;"
               >
-                R
+                <img
+                  alt=""
+                  class="_image"
+                  data-type="square"
+                  height="32px"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  src="https://server/_matrix/media/v3/thumbnail/avatar.url/room?width=32&height=32&method=crop&allow_redirect=true"
+                  width="32px"
+                />
               </span>
             </div>
             <div
@@ -803,14 +823,24 @@ exports[`<SpacePanel /> > tchap custo > should render as expected 1`] = `
               class="mx_SpaceButton_avatarWrapper"
             >
               <span
-                class="_avatar mx_BaseAvatar _avatar-imageless"
+                aria-label="Avatar"
+                class="_avatar mx_BaseAvatar"
                 data-color="3"
                 data-testid="avatar-img"
                 data-type="square"
-                role="presentation"
+                role="img"
                 style="--cpd-avatar-size: 32px;"
               >
-                R
+                <img
+                  alt=""
+                  class="_image"
+                  data-type="square"
+                  height="32px"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  src="https://server/_matrix/media/v3/thumbnail/avatar.url/room?width=32&height=32&method=crop&allow_redirect=true"
+                  width="32px"
+                />
               </span>
             </div>
             <div
