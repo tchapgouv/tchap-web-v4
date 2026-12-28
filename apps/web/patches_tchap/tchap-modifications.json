@@ -345,5 +345,9 @@
     "logout-backup-keys-enabling": {
         "comment": "open the settings until Element fixes it: setting up recovery here does not turn key backup on",
         "files": ["apps/web/src/components/views/dialogs/LogoutDialog.tsx"]
+    },
+    "desktop-search-tokenizer-advanced": {
+        "comment": "move the search tokenizer mode (N-gram / language-based) into a collapsed advanced section of the message search dialog",
+        "files": ["apps/web/src/async-components/views/dialogs/eventindex/ManageEventIndexDialog.tsx"]
     }
 }
