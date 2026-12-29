@@ -108,7 +108,6 @@
         "new_issue_url": "https://github.com/tchapgouv/tchap-web-v4/issues/new/choose"
     },
     "default_federate": true,
-    "default_theme": "light",
     "room_directory": {
         "servers": [
             "agent.tchap.gouv.fr",

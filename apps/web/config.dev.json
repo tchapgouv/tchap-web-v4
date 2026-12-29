@@ -57,7 +57,6 @@
         "new_issue_url": "https://github.com/tchapgouv/tchap-web-v4/issues/new/choose"
     },
     "default_federate": true,
-    "default_theme": "light",
     "room_directory": {
         "servers": ["dev01.tchap.incubateur.net", "dev02.tchap.incubateur.net", "dev03.tchap.incubateur.net", "ext01.tchap.incubateur.net", "gandalf.tchap.incubateur.net", "gandalf2.tchap.incubateur.net"]
     },
