@@ -14,10 +14,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import React, { useState } from "react";
+import React from "react";
 import TextWithTooltip from "~tchap-web/src/components/views/elements/TextWithTooltip";
 import { _t } from "~tchap-web/src/languageHandler";
-import SettingsStore from "~tchap-web/src/settings/SettingsStore";
+import { useTheme } from "~tchap-web/src/hooks/useTheme";
 
 interface ContentScanningStatusProps {
     fileName?: string;
@@ -28,17 +28,13 @@ interface ContentScanningStatusProps {
  * Display the content scanning status and a tooltip with the filename.
  */
 export const ContentScanningStatus: React.FC<ContentScanningStatusProps> = (props: ContentScanningStatusProps) => {
-    const [theme, setTheme] = useState(SettingsStore.getValue("theme"));
-
-    SettingsStore.watchSetting("theme", null, (...[, , , value]) => {
-        setTheme(value);
-    });
+    const { effectiveTheme } = useTheme();
 
     if (props.status === "scanning") {
         return (
             <div>
                 <TextWithTooltip
-                    class={`mx_ContentScanningStatus mx_ContentScanningStatus_scanning mx_ContentScanningStatus_scanning--${theme}`}
+                    class={`mx_ContentScanningStatus mx_ContentScanningStatus_scanning mx_ContentScanningStatus_scanning--${effectiveTheme}`}
                     tooltip={props.fileName}
                 >
                     {_t("Scanning")}
@@ -75,7 +71,7 @@ export const ContentScanningStatus: React.FC<ContentScanningStatusProps> = (prop
 
     return (
         <div
-            className={`mx_ContentScanningStatus mx_ContentScanningStatus_done mx_ContentScanningStatus_done--${theme}`}
+            className={`mx_ContentScanningStatus mx_ContentScanningStatus_done mx_ContentScanningStatus_done--${effectiveTheme}`}
         >
             {_t("Trusted")}
         </div>
