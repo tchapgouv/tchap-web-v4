@@ -1,0 +1,61 @@
+diff --git a/node_modules/matrix-js-sdk/src/http-api/fetch.ts b/node_modules/matrix-js-sdk/src/http-api/fetch.ts
+index ef684bc1bc5640f4ad5d09d9478bc08bfa99b715..f05c606362da0834aa538153ac5713f15fc06477 100644
+--- a/node_modules/matrix-js-sdk/src/http-api/fetch.ts
++++ b/node_modules/matrix-js-sdk/src/http-api/fetch.ts
+@@ -289,6 +289,12 @@ export class FetchHttpApi<O extends IHttpOpts> {
+             } else if (error.errcode == "M_CONSENT_NOT_GIVEN") {
+                 this.eventEmitter.emit(HttpApiEvent.NoConsent, error.message, error.data.consent_uri);
+             }
++            //:tchap: this error is sent by the synapse module (synapse-email-account-validity)[https://github.com/matrix-org/synapse-email-account-validity]
++            // when user account has expired
++            else if (error.errcode == 'ORG_MATRIX_EXPIRED_ACCOUNT') {
++                this.eventEmitter.emit(HttpApiEvent.ORG_MATRIX_EXPIRED_ACCOUNT, error);
++            }
++            //:tchap end
+ 
+             throw error;
+         }
+diff --git a/node_modules/matrix-js-sdk/src/http-api/interface.ts b/node_modules/matrix-js-sdk/src/http-api/interface.ts
+index bc71d861a8364199e7351d65896424afef498515..0656e1f73ff0078ded60c7151d764d1379349bc9 100644
+--- a/node_modules/matrix-js-sdk/src/http-api/interface.ts
++++ b/node_modules/matrix-js-sdk/src/http-api/interface.ts
+@@ -176,6 +176,10 @@ export interface IRequestOpts extends BaseRequestOpts {
+ export enum HttpApiEvent {
+     SessionLoggedOut = "Session.logged_out",
+     NoConsent = "no_consent",
++    //:tchap: this error is sent by the synapse module (synapse-email-account-validity)[https://github.com/matrix-org/synapse-email-account-validity] 
++    //when user account has expired
++    ORG_MATRIX_EXPIRED_ACCOUNT = "ORG_MATRIX_EXPIRED_ACCOUNT",
++    //:tchap end
+ }
+ 
+ export type HttpApiEventHandlerMap = {
+@@ -203,6 +207,9 @@ export type HttpApiEventHandlerMap = {
+      * ```
+      */
+     [HttpApiEvent.NoConsent]: (message: string, consentUri: string) => void;
++    //:tchap: this error is sent by the synapse module (synapse-email-account-validity)[https://github.com/matrix-org/synapse-email-account-validity] 
++    //when user account has expired
++    [HttpApiEvent.ORG_MATRIX_EXPIRED_ACCOUNT]: (err: MatrixError) => void;
+ };
+ 
+ export interface UploadProgress {
+diff --git a/node_modules/matrix-js-sdk/src/sync.ts b/node_modules/matrix-js-sdk/src/sync.ts
+index 5213a32a873058356b23d334bdd59e40132ae7ec..aa8039a4cf3141c0ec0ae3c5a603abcf04dfb6c9 100644
+--- a/node_modules/matrix-js-sdk/src/sync.ts
++++ b/node_modules/matrix-js-sdk/src/sync.ts
+@@ -598,6 +598,14 @@ export class SyncApi {
+             this.updateSyncState(SyncState.Error, { error });
+             return true;
+         }
++        //:tchap: this error is sent by (synapse-email-account-validity)[https://github.com/matrix-org/synapse-email-account-validity] 
++        // when user account has expired. client must be stopped and sync aborted when the user account is not valid anymore
++        if (error.errcode === "ORG_MATRIX_EXPIRED_ACCOUNT") {
++            // The account is expired
++            this.stop();
++            this.updateSyncState(SyncState.Error, { error });
++            return true;
++        }
+         return false;
+     }
+ 

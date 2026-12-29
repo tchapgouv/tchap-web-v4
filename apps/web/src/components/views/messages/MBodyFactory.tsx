@@ -29,7 +29,7 @@ import { ImageBodyViewModel } from "../../../viewmodels/message-body/ImageBodyVi
 import { RedactedBodyViewModel } from "../../../viewmodels/message-body/RedactedBodyViewModel";
 import { getRedactedBodyViewModelProps } from "../../../viewmodels/room/timeline/event-tile/EventTileRedactedBodyState";
 import { VideoBodyViewModel } from "../../../viewmodels/message-body/VideoBodyViewModel";
-import { isMimeTypeAllowed } from "../../../utils/blobs";
+import { shouldImageFallbackToFileBody } from "../../../utils/media/imageEvents";
 import { type MediaEventHelper } from "../../../utils/MediaEventHelper";
 import { MBodyTileViewModel } from "../../../viewmodels/message-body/MBodyTileViewModel";
 
@@ -84,7 +84,6 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
     });
     //  end :TCHAP:
 
-    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
     const vm = useCreateAutoDisposedViewModel(
         () =>
             new FileBodyViewModel({
@@ -96,7 +95,6 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
                 timelineRenderingType,
                 refIFrame,
                 refLink,
-                documentPreviewsEnabled,
             }),
     );
 
@@ -108,9 +106,8 @@ function LegacyFileBody({ mxEvent, mediaEventHelper, forExport, showFileInfo }: 
             forExport,
             showFileInfo,
             timelineRenderingType,
-            documentPreviewsEnabled,
         });
-    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, documentPreviewsEnabled, vm, scanningMediaHelper]);
+    }, [mxEvent, mediaEventHelper, forExport, showFileInfo, timelineRenderingType, vm, scanningMediaHelper]);
 
 
     // :TCHAP: return <FileBodyView vm={vm} refIFrame={refIFrame} refLink={refLink} className="mx_MFileBody" />;
@@ -127,7 +124,6 @@ interface PreviewFileBodyProps {
 // function PreviewFileBody({ mxEvent, mediaEventHelper }: PreviewFileBodyProps): JSX.Element {
 function PreviewFileBody({ mxEvent }: PreviewFileBodyProps): JSX.Element {
 // end :TCHAP:
-    const documentPreviewsEnabled = useSettingValue("feature_pdf_viewer");
     // :TCHAP: content-scanner
     // The helper has the same lifetime as the tile view model.
     const [scanningMediaHelper] = useState(() => new ContentScannerMediaHelper(mxEvent));
@@ -145,15 +141,11 @@ function PreviewFileBody({ mxEvent }: PreviewFileBodyProps): JSX.Element {
     // end :TCHAP:
     const vm = useCreateAutoDisposedViewModel(
         // :TCHAP: content-scanner
-        // () => new MBodyTileViewModel(mxEvent, mediaEventHelper, documentPreviewsEnabled),
-        () => new MBodyTileViewModel(mxEvent, scanningMediaHelper, documentPreviewsEnabled),
+        // () => new MBodyTileViewModel(mxEvent, mediaEventHelper),
+        () => new MBodyTileViewModel(mxEvent, scanningMediaHelper),
         // end :TCHAP:
     );
 
-    // The view model is built once, so turning the lab on has to reach an already-rendered tile.
-    useEffect(() => {
-        vm.setDocumentPreviewsEnabled(documentPreviewsEnabled);
-    }, [documentPreviewsEnabled, vm]);
 
     return (
         <div className="mx_EventTile_content">
@@ -273,10 +265,10 @@ export function ImageBodyFactory({
     const [mediaVisible, setMediaVisible] = useMediaVisible(mxEvent);
     const imageRef = useRef<HTMLImageElement>(null);
     const content = mxEvent.getContent<ImageContent>();
-    const shouldFallbackToFileBody =
-        mediaEventHelper?.media.isEncrypted === true &&
-        !isMimeTypeAllowed(content.info?.mimetype ?? "") &&
-        !content.info?.thumbnail_info;
+    const shouldFallbackToFileBody = shouldImageFallbackToFileBody(
+        content,
+        mediaEventHelper?.media.isEncrypted === true,
+    );
 
     // :TCHAP: content-scanner
     const [scanState, setScanState] = useState<ScanState>("scanning");

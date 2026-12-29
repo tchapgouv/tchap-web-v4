@@ -1,0 +1,43 @@
+diff --git a/node_modules/matrix-js-sdk/src/crypto-api/index.ts b/node_modules/matrix-js-sdk/src/crypto-api/index.ts
+index 797af70fdbab1c15da82b1c17e816fb2e5a0f4ad..6ad3dc347caad0411ca3e84c1da5a1c3fb672a27 100644
+--- a/node_modules/matrix-js-sdk/src/crypto-api/index.ts
++++ b/node_modules/matrix-js-sdk/src/crypto-api/index.ts
+@@ -753,6 +753,14 @@ export interface CryptoApi {
+      * @param secrets - The secrets bundle received from the other device
+      */
+     importSecretsBundle?(secrets: SecretsBundleJson): Promise<void>;
++
++    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
++    //
++    // PkEncryption method, used for content scanner in tchap
++    //
++    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
++
++    pkEncryptString(publicKey: string, message: string): Record<string, any>;
+ }
+ 
+ /** A reason code for a failure to decrypt an event. */
+diff --git a/node_modules/matrix-js-sdk/src/rust-crypto/rust-crypto.ts b/node_modules/matrix-js-sdk/src/rust-crypto/rust-crypto.ts
+index 4371ce72b5d6eadad17806e8e145b22fbda1233f..ad8919306ac119db67dd24dd373309c1d628774e 100644
+--- a/node_modules/matrix-js-sdk/src/rust-crypto/rust-crypto.ts
++++ b/node_modules/matrix-js-sdk/src/rust-crypto/rust-crypto.ts
+@@ -2282,6 +2282,19 @@ export class RustCrypto extends TypedEventEmitter<RustCryptoEvents, CryptoEventH
+             logger.warn("pushSecretToVerifiedDevices: Error processing outgoing requests", e);
+         });
+     }
++
++    // Expose PkEncryption methods to use in tchap-web
++    public pkEncryptString(publicKey: string, message: string): Record<string, any> {
++        const key = new RustSdkCryptoJs.Curve25519PublicKey(publicKey);
++        // Taken from the crypto-wasm package, based on vodozemac. Before we directly loaded libolm wasm in tchap
++        // Now it is taken from this package
++        const result = RustSdkCryptoJs.PkEncryption.fromKey(key).encryptString(message);
++        return {
++            ciphertext: encodeBase64(result.ciphertext()),
++            mac: encodeBase64(result.mac()),
++            ephemeral: result.ephemeralKey().toBase64(),
++        };
++    }
+ }
+ 
+ class EventDecryptor {

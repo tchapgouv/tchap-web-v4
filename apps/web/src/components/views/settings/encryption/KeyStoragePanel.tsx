@@ -14,9 +14,10 @@ import { _t } from "../../../../languageHandler";
 import { SettingsHeader } from "../SettingsHeader";
 import { useKeyStoragePanelViewModel } from "../../../viewmodels/settings/encryption/KeyStoragePanelViewModel";
 import SdkConfig from "../../../../SdkConfig";
+import { useMatrixClientContext } from "../../../../contexts/MatrixClientContext";
+import { openDeleteKeyStorageDialog } from "../../dialogs/DeleteKeyStorageDialog";
 
 import TchapUrls from "~tchap-web/src/tchap/util/TchapUrls";
-import { useMatrixClientContext } from "~tchap-web/src/contexts/MatrixClientContext";
 import { useAsyncMemo } from "~tchap-web/src/hooks/useAsyncMemo";
 
 // :TCHAP: taken from recovery panel
@@ -28,24 +29,17 @@ import { useAsyncMemo } from "~tchap-web/src/hooks/useAsyncMemo";
  */
 type State = "loading" | "missing_recovery_key" | "good";
 // end :TCHAP:
-interface Props {
-    /**
-     * Called when the user turns off the "allow key storage" toggle
-     */
-    onKeyStorageDisableClick: () => void;
-}
 
 /**
  * This component allows the user to set up or change their recovery key.
  *
  * It is used within the "Encryption" settings tab.
  */
-export const KeyStoragePanel: React.FC<Props> = ({ onKeyStorageDisableClick }) => {
-    const { isEnabled, setEnabled, loading, busy } = useKeyStoragePanelViewModel();
+export const KeyStoragePanel: React.FC = () => {
+    const matrixClient = useMatrixClientContext();
+    const { isEnabled, enable, loading, busy } = useKeyStoragePanelViewModel();
 
     // :TCHAP: move this check from recoverypanel to here, since the section have been fused
-    const matrixClient = useMatrixClientContext();
-    
     const state = useAsyncMemo<State>(
         async () => {
             // Check if the user has a recovery key
@@ -62,12 +56,12 @@ export const KeyStoragePanel: React.FC<Props> = ({ onKeyStorageDisableClick }) =
     const onKeyBackupChange = useCallback(
         (e: FormEvent<HTMLInputElement>) => {
             if (e.currentTarget.checked) {
-                void setEnabled(true);
+                void enable();
             } else {
-                onKeyStorageDisableClick();
+                openDeleteKeyStorageDialog(matrixClient);
             }
         },
-        [setEnabled, onKeyStorageDisableClick],
+        [enable, matrixClient],
     );
 
     if (loading) {
@@ -103,6 +97,7 @@ export const KeyStoragePanel: React.FC<Props> = ({ onKeyStorageDisableClick }) =
                 <SettingsToggleInput
                     name="keyStorage"
                     checked={isEnabled}
+                    disabled={busy}
                     onChange={onKeyBackupChange}
                     label={_t("settings|encryption|key_storage|allow_key_storage")}
                     helpMessage={

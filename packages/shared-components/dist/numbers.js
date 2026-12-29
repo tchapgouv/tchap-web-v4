@@ -1,4 +1,4 @@
-//#region src/core/utils/numbers.ts
+// src/core/utils/numbers.ts
 function e(e, t) {
 	return Number.isFinite(e) ? Number(e) : t;
 }
@@ -15,5 +15,4 @@ function i(e, t, n) {
 	let r = (e - t) / (n - t);
 	return Number.isNaN(r) ? 0 : r;
 }
-//#endregion
 export { t as clamp, e as defaultNumber, i as percentageOf, r as percentageWithin, n as sum };

@@ -23,10 +23,8 @@ import {
 } from "matrix-js-sdk/src/matrix";
 import { KnownMembership } from "matrix-js-sdk/src/types";
 import {
-    getAllByLabelText,
     getByLabelText,
     getByText,
-    queryByLabelText,
     render,
     type RenderOptions,
     screen,
@@ -58,6 +56,7 @@ import { ElementCallMemberEventType } from "../../../../call-types";
 import { SDKContext } from "../../../../contexts/SDKContext";
 import { SDKContextClass } from "../../../../contexts/SDKContextClass.ts";
 import TchapUIFeature from "../../../..//tchap/util/TchapUIFeature.ts";
+import * as TchapElementCallSupport from "~tchap-web/src/tchap/util/TchapElementCallSupport.ts";
 import TchapRoomUtils from "../../../../tchap/util/TchapRoomUtils.ts";
 import { TchapRoomType } from "../../../../tchap/@types/tchap.ts";
 import Modal from "../../../../Modal.tsx";
@@ -130,10 +129,10 @@ describe("RoomHeader", () => {
             roomViewStore: mockRoomViewStore,
         } as unknown as RoomContextType;
 
-        vi.spyOn(
-            TchapUIFeature,
-            "isFeatureActiveForHomeserver",
-        ).mockReturnValue(true);
+        // all tchap features are active, except the websocket check which has its own tests below
+        vi.spyOn(TchapUIFeature, "isFeatureActiveForHomeserver").mockImplementation(
+            (feature) => feature !== "feature_ec_websocket_check",
+        );
 
         // make calls work
         vi.spyOn(room.currentState, "mayClientSendStateEvent").mockImplementation((key) => {
@@ -344,8 +343,8 @@ describe("RoomHeader", () => {
                 // The JS-SDK does not export the class `MatrixCall` only the type
                 {} as MatrixCall,
             );
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
-            for (const button of getAllByLabelText(container, "Ongoing call")) {
+            render(<RoomHeader room={room} />, getWrapper());
+            for (const button of screen.getAllByRole("button", { name: "Ongoing call" })) {
                 expect(button).toHaveAttribute("aria-disabled", "true");
             }
         });
@@ -422,9 +421,9 @@ describe("RoomHeader", () => {
             vi.spyOn(CallStore.prototype, "connectedCalls", "get").mockReturnValue(
                 new Set([{ roomId: "some_other_room" } as Call]),
             );
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
+            render(<RoomHeader room={room} />, getWrapper());
 
-            const [videoButton] = getAllByLabelText(container, "Ongoing call");
+            const [videoButton] = screen.getAllByRole("button", { name: "Ongoing call" });
 
             expect(videoButton).toHaveAttribute("aria-disabled", "true");
         });
@@ -649,10 +648,10 @@ describe("RoomHeader", () => {
                 "isFeatureActiveForHomeserver",
             ).mockReturnValue(false);
             mockRoomMembers(room, 3);
-             const { container }  = render(<RoomHeader room={room} />, getWrapper());
+            render(<RoomHeader room={room} />, getWrapper());
 
             expect(screen.queryByRole("button", { name: "Threads" })).not.toBeInTheDocument();
-            expect(queryByLabelText(container, "Video call")).toBeNull();
+            expect(screen.queryByRole("button", { name: "Video call" })).not.toBeInTheDocument();
         });
 
         it("hides the video group when feature is activated but it is a forum", () => {
@@ -665,9 +664,9 @@ describe("RoomHeader", () => {
 
             mockRoomMembers(room, 4);
 
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
+            render(<RoomHeader room={room} />, getWrapper());
 
-            expect(queryByLabelText(container, "Video call")).toBeNull();
+            expect(screen.queryByRole("button", { name: "Video call" })).not.toBeInTheDocument();
         });
 
         it("disables the video group when feature is activated user as not the right permissions", () => {
@@ -675,9 +674,50 @@ describe("RoomHeader", () => {
             // give  lower permissions to the user
             vi.spyOn(room.currentState, "mayClientSendStateEvent").mockReturnValue(false);
 
-            const { container } = render(<RoomHeader room={room} />, getWrapper());
+            render(<RoomHeader room={room} />, getWrapper());
 
-            expect(queryByLabelText(container, "Video call")).toBeNull();
+            expect(screen.queryByRole("button", { name: "Video call" })).not.toBeInTheDocument();
+        });
+
+        describe("element call websocket support", () => {
+            /**
+             * Stubs the element call support detection: true if the sfu websocket is reachable
+             * where the websocket check is enabled, and always true elsewhere.
+             */
+            const mockElementCallSupport = (ecUnblocked: boolean): void => {
+                vi.spyOn(TchapElementCallSupport, "getSupportState").mockResolvedValue({ ecUnblocked });
+            };
+
+            it("hides the group video call button when the sfu websocket is blocked", async () => {
+                mockElementCallSupport(false);
+                mockRoomMembers(room, 4);
+                render(<RoomHeader room={room} />, getWrapper());
+
+                await waitFor(() => expect(screen.queryByRole("button", { name: "Video call" })).not.toBeInTheDocument());
+            });
+
+            it("shows the group video call button when the sfu websocket is reachable", async () => {
+                mockElementCallSupport(true);
+                mockRoomMembers(room, 4);
+                render(<RoomHeader room={room} />, getWrapper());
+
+                await waitFor(() => expect(screen.getByRole("button", { name: "Video call" })).toBeInTheDocument());
+            });
+
+            it("keeps the legacy dm call buttons when the sfu websocket is blocked", async () => {
+                vi.mocked(DMRoomMap.shared().getUserIdForRoomId).mockImplementation((roomId) =>
+                    roomId === room.roomId ? "@bob:example.org" : undefined,
+                );
+                room.getMember = vi.fn((userId) => new RoomMember(room.roomId, userId));
+                mockRoomMembers(room, 2);
+                mockElementCallSupport(false);
+                render(<RoomHeader room={room} />, getWrapper());
+
+                await waitFor(() => {
+                    expect(screen.getByRole("button", { name: "Video call" })).toBeInTheDocument();
+                    expect(screen.getByRole("button", { name: "Voice call" })).toBeInTheDocument();
+                });
+            });
         });
     });
 });

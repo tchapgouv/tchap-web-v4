@@ -31,9 +31,10 @@ import { privateShouldBeEncrypted } from "../../../../../utils/rooms";
 import SettingsTab from "../SettingsTab";
 import { SettingsSection } from "../../shared/SettingsSection";
 import { SettingsSubsection, SettingsSubsectionText } from "../../shared/SettingsSubsection";
-import { useOwnDevices } from "../../devices/useOwnDevices";
-import { DiscoverySettings } from "../../discovery/DiscoverySettings"; // :TCHAP: metrics-call
+import { DiscoverySettings } from "../../discovery/DiscoverySettings";
 import SetIntegrationManager from "../../SetIntegrationManager";
+import { WidgetMediaPermissionsSettings } from "../../WidgetMediaPermissionsSettings";
+import PlatformPeg from "../../../../../PlatformPeg";
 
 import TchapUIFeature from "~tchap-web/src/tchap/util/TchapUIFeature";
 
@@ -42,22 +43,6 @@ interface IIgnoredUserProps {
     onUnignored: (userId: string) => void;
     inProgress: boolean;
 }
-
-const SecureBackup: React.FC = () => {
-    const { dehydratedDeviceId } = useOwnDevices();
-    if (!dehydratedDeviceId) return null;
-
-    return (
-        <SettingsSubsection heading={_t("common|secure_backup")}>
-            <div className="mx_SettingsSubsection_content">
-                <div className="mx_SettingsFlag_label">{_t("settings|security|dehydrated_device_enabled")}</div>
-                <div className="mx_SettingsSubsection_text">
-                    {_t("settings|security|dehydrated_device_description")}
-                </div>
-            </div>
-        </SettingsSubsection>
-    );
-};
 
 export class IgnoredUser extends React.Component<IIgnoredUserProps> {
     private onUnignoreClicked = (): void => {
@@ -291,8 +276,6 @@ export default class SecurityUserSettingsTab extends React.Component<EmptyObject
     public render(): React.ReactNode {
 
         /* :TCHAP:
-        //secureBackup is for dehydrated device which we do not use in Tchap
-        const secureBackup = <SecureBackup />;
         //eventIndex is moved another tab
         const eventIndex = (
             <SettingsSubsection heading={_t("settings|security|message_search_section")}>
@@ -361,8 +344,10 @@ export default class SecurityUserSettingsTab extends React.Component<EmptyObject
 
         // :TCHAP: UIFeature.ThirdPartyID is true in conf so that invite by email work (render send email invite suggestion in dialog)
         const discoverySection = null;
-        // let discoverySection = null;
-        // if (SettingsStore.getValue(UIFeature.ThirdPartyID)) {
+        // // Discovery binds 3PIDs to the identity server. UIFeature.IdentityServer is forced off when
+        // // UIFeature.ThirdPartyID is off, so checking it covers both flags.
+        // let discoverySection;
+        // if (SettingsStore.getValue(UIFeature.IdentityServer)) {
         //     discoverySection = <DiscoverySettings />;
         // }
         // end :TCHAP:
@@ -384,11 +369,9 @@ export default class SecurityUserSettingsTab extends React.Component<EmptyObject
                 {/* :TCHAP: hide-widgets-settings - <SetIntegrationManager />*/}
                 { TchapUIFeature.showWidgetsSettings && <SetIntegrationManager />}
                 {/* end :TCHAP: */}
+                {PlatformPeg.get()?.supportsWidgetMediaPermissions() && <WidgetMediaPermissionsSettings />}
                 {/* :TCHAP:
-                <SettingsSection heading={_t("settings|security|encryption_section")}>
-                    {secureBackup}
-                    {eventIndex}
-                </SettingsSection>
+                <SettingsSection heading={_t("settings|security|encryption_section")}>{eventIndex}</SettingsSection>
                 end :TCHAP: */}
                 {privacySection}
                 {advancedSection}

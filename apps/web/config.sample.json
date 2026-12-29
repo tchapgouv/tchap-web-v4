@@ -51,7 +51,6 @@
         "https://matrix.e.tchap.gouv.fr": false
     },
     "setting_defaults": {
-        "breadcrumbs": true,
         "UIFeature.voip": false,
         "UIFeature.shareSocial": false,
         "UIFeature.registration": true,
