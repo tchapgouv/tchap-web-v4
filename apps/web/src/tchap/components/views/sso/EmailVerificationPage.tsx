@@ -19,6 +19,7 @@ import { _t, _td } from "~tchap-web/src/languageHandler";
 
 import AuthPage from "~tchap-web/src/components/views/auth/AuthPage";
 import AuthBody from "~tchap-web/src/components/views/auth/AuthBody";
+import LanguageSelector from "~tchap-web/src/components/views/auth/LanguageSelector";
 import EmailField from "~tchap-web/src/components/views/auth/EmailField";
 import Field from "~tchap-web/src/components/views/elements/Field";
 import Spinner from "~tchap-web/src/components/views/elements/Spinner";
@@ -163,7 +164,7 @@ export default function EmailVerificationPage(props: IProps) {
     };
 
     return (
-        <AuthPage addBlur={false}>
+        <AuthPage addBlur={false} headerTools={<LanguageSelector />}>
             <AuthBody className="tc-verification-page">
                 <div className="tc-verification-page_row">
                     <div className="tc-verification-page_columnLeft">
