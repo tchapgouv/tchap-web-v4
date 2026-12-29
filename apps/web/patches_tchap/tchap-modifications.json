@@ -356,6 +356,11 @@
             "res/css/tchap/common/_TchapHeader.pcss"
         ]
     },
+    "logout-reset-theme": {
+        "issue": "https://github.com/tchapgouv/tchap-web-v4/issues/1693",
+        "comment": "go back to the default theme on logout, instead of keeping the previous one until the page is reloaded",
+        "files": ["src/Lifecycle.ts"]
+    },
     "remove-authenticity-shield": {
         "comment": "Remove authenticity badge on messages. Can appear after device verification",
         "files": ["apps/web/src/viewmodels/room/timeline/event-tile/EventTileE2eState.ts"]
