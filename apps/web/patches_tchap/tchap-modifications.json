@@ -355,5 +355,13 @@
             "src/tchap/components/views/sso/EmailVerificationPage.tsx",
             "res/css/tchap/common/_TchapHeader.pcss"
         ]
+    },
+    "remove-authenticity-shield": {
+        "comment": "Remove authenticity badge on messages. Can appear after device verification",
+        "files": ["apps/web/src/viewmodels/room/timeline/event-tile/EventTileE2eState.ts"]
+    },
+    "desktop-search-tokenizer-advanced": {
+        "comment": "move the search tokenizer mode (N-gram / language-based) into a collapsed advanced section of the message search dialog",
+        "files": ["apps/web/src/async-components/views/dialogs/eventindex/ManageEventIndexDialog.tsx"]
     }
 }
