@@ -122,7 +122,7 @@ exports[`<MatrixChat /> > Multi-tab lockout > waits for other tab to stop during
 <div>
   <div
     class="mx_AuthPage"
-    style="background-color: white;"
+    style="background-color: var(--cpd-color-bg-canvas-default);"
   >
     <header
       class="fr-header lasuite"
@@ -548,7 +548,7 @@ exports[`<MatrixChat /> > with a soft-logged-out session > should show the soft-
 <div>
   <div
     class="mx_AuthPage"
-    style="background-color: white;"
+    style="background-color: var(--cpd-color-bg-canvas-default);"
   >
     <header
       class="fr-header lasuite"
