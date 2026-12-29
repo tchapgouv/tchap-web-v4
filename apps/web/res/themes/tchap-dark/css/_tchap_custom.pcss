@@ -97,6 +97,11 @@ div[data-floating-ui-portal] {
     }
 }
 
+/* Email signature preview in the settings */
+.mx_TchapMailSignature :is(td, a) {
+    color: var(--cpd-color-text-primary) !important;
+}
+
 /* Welcome page: no light card on the dark page */
 .mx_Welcome {
     background: transparent;
@@ -105,4 +110,12 @@ div[data-floating-ui-portal] {
     .tc_paragraph a {
         color: var(--cpd-color-text-primary) !important;
     }
+}
+
+/* Icons on blue buttons
+FIXME: fix this variable in tchapgouv/compound-design-tokens instead */
+[data-kind="primary"],
+.mx_MessageComposer_sendMessage,
+.mx_SpaceRoomView_landing_inviteButton {
+    --cpd-color-icon-on-solid-primary: var(--cpd-color-text-on-solid-primary);
 }
