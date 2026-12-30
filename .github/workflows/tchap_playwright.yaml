@@ -137,7 +137,9 @@ jobs:
               if: always()
               uses: actions/upload-artifact@v4
               with:
-                  name: blob-report-${{ matrix.runner }}-${{ inputs.project || 'Chrome' }}
+                  # Include run id + attempt so the merge job can download exactly the
+                  # blobs produced by this CI trigger (and no stale ones from re-runs).
+                  name: blob-report-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.runner }}-${{ inputs.project || 'Chrome' }}
                   path: apps/web/blob-report
                   retention-days: 1
                   # The blob reporter only writes blob-report/ once the run starts; a missing
@@ -165,7 +167,9 @@ jobs:
             - name: Download blob reports from GitHub Actions Artifacts
               uses: actions/download-artifact@v4
               with:
-                  pattern: apps/web/blob-report-*
+                  # Only the blob reports uploaded by this run/attempt (see the upload name).
+                  pattern: blob-report-${{ github.run_id }}-${{ github.run_attempt }}-*
+                  run-id: ${{ github.run_id }}
                   path: apps/web/all-blob-reports
                   merge-multiple: true
 

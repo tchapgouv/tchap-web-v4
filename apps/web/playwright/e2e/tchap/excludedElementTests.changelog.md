@@ -1,5 +1,11 @@
 # Changelog — excludedElementTests.ts
 
+## 2026-12-30 — uncommitted: fix public-room directory crash — branch `adapt-e2e-tests-element`
+
+Removed 3 spotlight PublicRooms patterns (`should find known/unknown public rooms`, `should find unknown public world readable rooms`): the spotlight's PublicRooms filter crashed in `NetworkDropdown` because `TchapUtils.findHomeServerNameFromUrl` threw when the server was not in `homeserver_list` (always the case in e2e). Fixed by falling back to the url (`src/tchap/util/TchapUtils.ts`, unit-tested in `TchapUtils.test.ts`).
+
+Removed 13 media patterns verified passing locally with the content-scanner route mock (`playwright/element-web-test.ts`): audio-player ×3 (`should play an audio file`, `should support downloading an audio file`, thread reply), composer CIDER/RTE `can paste a file` (+ in a thread, + Control+Enter-only-send), `modules/composer` custom uploader, `modules/custom-component` allow/disallow downloading media ×2, `threads` send files ×3 + voice messages, `timeline` hide a video + reply with a voice message.
+
 ## 2026-12-30 — `5734841d7b` TCHAP: fix tchap playwright CI path, update exclusion script to read blob report — branch `adapt-e2e-tests-element`
 
 Rebuilt from blob reports (all-blob-reports): all @screenshot tests are now covered by the single tag pattern `(?:^| )@screenshot(?: @[^ ]+)*$` (245 failed screenshot tests); Content-scanner tests removed because added fixture to fix failing tests and mock scanner

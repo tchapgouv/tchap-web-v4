@@ -57,9 +57,8 @@ export default class TchapUtils {
     }
 
     static findHomeServerNameFromUrl = (url: string): string => {
-        const homeServerList = SdkConfig.get()["homeserver_list"];
-        const homeserver = homeServerList.find((homeServer) => homeServer.base_url === url);
-        return homeserver.server_name;
+        const homeServerList = SdkConfig.get()["homeserver_list"] ?? [];
+        return homeServerList.find((homeServer) => homeServer.base_url === url)?.server_name ?? url;
     };
 
     /**
