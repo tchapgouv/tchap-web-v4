@@ -353,5 +353,9 @@
     "desktop-search-tokenizer-advanced": {
         "comment": "move the search tokenizer mode (N-gram / language-based) into a collapsed advanced section of the message search dialog",
         "files": ["apps/web/src/async-components/views/dialogs/eventindex/ManageEventIndexDialog.tsx"]
+    },
+    "dark-auth-pages": {
+        "comment": "make the background of the logged-out pages follow the theme",
+        "files": ["src/components/views/auth/AuthPage.tsx"]
     }
 }

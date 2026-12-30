@@ -66,3 +66,56 @@ div[data-floating-ui-portal] {
 [data-testid="notification-decoration"] > span {
   background-color: var(--cpd-color-bg-action-primary-rest);
 }
+
+/* Header and footer of the logged-out pages */
+.lasuite {
+    --text-black-white-grey: #fff;
+    --border-default-grey: #353535;
+
+    /* It is an image that holds a black and a white version. 
+    Move it left by half its width to show the white one */
+    .fr-logo::after {
+        background-position: -2.625rem 100%;
+    }
+}
+
+.fr-header {
+    border-bottom: 1px solid #353535;
+
+    /* It is an image that holds a black and a white version. 
+    Move it left by half its width to show the white one */
+    .fr-header__logo .fr-logo::after {
+        background-position: -1.96875rem 100%;
+    }
+}
+
+.tc_footer_wrapper {
+    border-color: #353535;
+
+    a {
+        color: #fff !important;
+    }
+}
+
+/* Email signature preview in the settings */
+.mx_TchapMailSignature :is(td, a) {
+    color: var(--cpd-color-text-primary) !important;
+}
+
+/* Welcome page: no light card on the dark page */
+.mx_Welcome {
+    background: transparent;
+
+    .mx_Parent,
+    .tc_paragraph a {
+        color: var(--cpd-color-text-primary) !important;
+    }
+}
+
+/* Icons on blue buttons
+FIXME: fix this variable in tchapgouv/compound-design-tokens instead */
+[data-kind="primary"],
+.mx_MessageComposer_sendMessage,
+.mx_SpaceRoomView_landing_inviteButton {
+    --cpd-color-icon-on-solid-primary: var(--cpd-color-text-on-solid-primary);
+}

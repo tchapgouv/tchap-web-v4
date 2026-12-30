@@ -48,11 +48,16 @@ export default class AuthPage extends React.PureComponent<React.PropsWithChildre
 
     public render(): React.ReactElement {
 
+        // :TCHAP: dark-auth-pages
+        // const pageStyle = {
+        //     background: `center/cover fixed url(${AuthPage.getWelcomeBackgroundUrl()})`,
+        // };
         const backgroundImage = `center/cover fixed url(${AuthPage.getWelcomeBackgroundUrl()})`;
 
         const pageStyle = {
-            backgroundColor: "white",
-        }
+            backgroundColor: "var(--cpd-color-bg-canvas-default)",
+        };
+        // end :TCHAP:
 
         const modalStyle: React.CSSProperties = {
             position: "relative",
@@ -66,7 +71,10 @@ export default class AuthPage extends React.PureComponent<React.PropsWithChildre
             bottom: 0,
             left: 0,
             filter: "blur(40px)",
+            // :TCHAP: dark-auth-pages
+            // background: pageStyle.background,
             background: backgroundImage,
+            // end :TCHAP:
         };
 
         const modalContentStyle: React.CSSProperties = {
