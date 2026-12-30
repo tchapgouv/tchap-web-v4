@@ -1399,7 +1399,7 @@ describe("<MatrixChat />", () => {
                     });
                     await dispatchLogoutAndWait();
 
-                    expect(defaultProps.onNewScreen).toHaveBeenLastCalledWith("login", false);
+                    expect(defaultProps.onNewScreen).toHaveBeenLastCalledWith("email-precheck-sso", false);
                 });
 
                 describe("without delegated auth", () => {

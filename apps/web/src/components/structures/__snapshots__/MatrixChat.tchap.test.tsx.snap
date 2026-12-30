@@ -687,14 +687,14 @@ exports[`<MatrixChat /> > with a soft-logged-out session > should show the soft-
                 class="mx_Field mx_Field_input"
               >
                 <input
-                  id="mx_Field_1"
+                  id="mx_Field_2"
                   label="Password"
                   placeholder="Password"
                   type="password"
                   value=""
                 />
                 <label
-                  for="mx_Field_1"
+                  for="mx_Field_2"
                 >
                   Password
                 </label>

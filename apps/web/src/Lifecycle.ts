@@ -1038,6 +1038,10 @@ export async function logout(): Promise<void> {
     } catch (err) {
         logger.warn("Failed to call logout API: token will not be invalidated", err);
     }
+    // :TCHAP: logout-reset-theme
+    await SettingsStore.setValue("use_system_theme", null, SettingLevel.DEVICE, null);
+    await SettingsStore.setValue("theme", null, SettingLevel.DEVICE, null);
+    // end :TCHAP:
     await onLoggedOut();
 }
 
