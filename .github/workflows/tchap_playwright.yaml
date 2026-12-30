@@ -131,7 +131,7 @@ jobs:
                   fi
                   # Shard across the matrix runners, like element-web's vitest job
                   args+=("--shard=${SHARD}")
-                  pnpm test:playwright -- "${args[@]}" --retries=2 --trace=off --reporter=blob
+                  pnpm test:playwright -- "${args[@]}" --retries=1 --trace=off --reporter=blob
 
             - name: Upload blob report
               if: always()

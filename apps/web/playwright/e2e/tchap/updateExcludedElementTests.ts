@@ -144,9 +144,10 @@ function listZipFiles(dir: string, depth = 0): string[] {
     return files;
 }
 
-// Blob reports (report-*.zip written by --reporter=blob) contain a report.jsonl of
-// reporter events. With retries, a test emits one onTestEnd per attempt; the last
-// event per test id carries the final status, so only that one decides exclusion.
+// Blob reports (report-*.zip written by --reporter=blob) contain a report.jsonl of reporter
+// events; only the test ids are needed here (titles are mapped via --list). With retries, a
+// test emits one onTestEnd per attempt; the last event per test id carries the final status,
+// so only that one decides exclusion.
 async function failedTestIdsFromBlobs(dir: string): Promise<string[]> {
     const require = createRequire(import.meta.url);
     const coreBundle = require(
@@ -289,7 +290,8 @@ async function main(): Promise<void> {
     }
     if (failedIds.length > failed.length) {
         console.log(
-            `::warning::${failedIds.length - failed.length} failed test id(s) did not match --list output (check --project=)`,
+            `::warning::${failedIds.length - failed.length} failed test id(s) did not match --list output ` +
+                `(run the script on the same commit as the test run)`,
         );
     }
 

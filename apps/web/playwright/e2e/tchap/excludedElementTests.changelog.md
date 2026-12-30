@@ -1,5 +1,9 @@
 # Changelog — excludedElementTests.ts
 
+## 2026-12-30 — `5734841d7b` TCHAP: fix tchap playwright CI path, update exclusion script to read blob report — branch `adapt-e2e-tests-element`
+
+Rebuilt from blob reports (all-blob-reports): all @screenshot tests are now covered by the single tag pattern `(?:^| )@screenshot(?: @[^ ]+)*$` (245 failed screenshot tests); Content-scanner tests removed because added fixture to fix failing tests and mock scanner
+
 ## 2026-12-30 — `00291ca7de` Merge branch 'develop_tchap' into adapt-e2e-tests-element — branch `adapt-e2e-tests-element`
 
 Added 371 exclusion pattern(s) from the last run:
