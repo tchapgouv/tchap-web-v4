@@ -133,15 +133,6 @@ jobs:
                   args+=("--shard=${SHARD}")
                   pnpm test:playwright -- "${args[@]}" --retries=2 --trace=off --reporter=blob
 
-            - name: Upload test results
-              if: failure()
-              uses: actions/upload-artifact@v4
-              with:
-                  name: test-results-${{ matrix.runner }}-${{ inputs.project || 'Chrome' }}
-                  path: apps/web/playwright/test-results
-                  retention-days: 1
-                  if-no-files-found: ignore
-
             - name: Upload blob report
               if: always()
               uses: actions/upload-artifact@v4
@@ -149,7 +140,9 @@ jobs:
                   name: blob-report-${{ matrix.runner }}-${{ inputs.project || 'Chrome' }}
                   path: apps/web/blob-report
                   retention-days: 1
-                  if-no-files-found: warn
+                  # The blob reporter only writes blob-report/ once the run starts; a missing
+                  # directory means the run aborted early and must fail the shard loudly.
+                  if-no-files-found: error
 
     merge-reports:
         name: Merge blob reports
@@ -172,37 +165,45 @@ jobs:
             - name: Download blob reports from GitHub Actions Artifacts
               uses: actions/download-artifact@v4
               with:
-                  pattern: blob-report-*
-                  path: all-blob-reports
+                  pattern: apps/web/blob-report-*
+                  path: apps/web/all-blob-reports
                   merge-multiple: true
 
-            - name: Download test results from shards
-              if: failure()
-              uses: actions/download-artifact@v4
-              with:
-                  pattern: test-results-*
-                  path: apps/web/playwright/test-results
-                  merge-multiple: true
-
-            - name: Merge into HTML Report
-              if: success()
-              run: pnpm playwright merge-reports --reporter=html ./all-blob-reports
+            # download-artifact only warns when the pattern matches nothing, so make what
+            # was actually downloaded visible in the log.
+            - name: List downloaded blob reports
+              working-directory: apps/web
+              run: find all-blob-reports -maxdepth 2 2>/dev/null || echo "::warning::all-blob-reports missing or empty"
 
             # On failure, print the new exclusions (patterns + changelog section) in the
             # log as a copy-paste block instead of opening a PR. Nothing is written to disk.
+            # Runs BEFORE merge-reports: the script reads the blob zips, and merge-reports
+            # extracts loose .jsonl files into the same directory.
             - name: Show new exclusions to copy-paste
-              if: failure()
+              if: needs.playwright.result == 'failure'
               working-directory: apps/web
-              run: node playwright/e2e/tchap/updateExcludedElementTests.ts --print
+              run: node playwright/e2e/tchap/updateExcludedElementTests.ts --print --blob-dir=all-blob-reports
+
+            # Merge whenever at least one shard produced a blob report, success or failure.
+            - name: Merge into HTML Report
+              working-directory: apps/web
+              if: always()
+              run: |
+                  if ! find all-blob-reports -type f -name '*.zip' 2>/dev/null | grep -q .; then
+                      echo "::warning::No blob reports downloaded; skipping HTML merge"
+                      exit 0
+                  fi
+                  pnpm playwright merge-reports --reporter=html ./all-blob-reports
 
             - name: Upload HTML report
+              if: always()
               uses: actions/upload-artifact@v4
               with:
                   name: html-report
                   path: playwright-report
                   retention-days: 14
-                  if-no-files-found: error
+                  if-no-files-found: warn
 
             - name: Check status of tests
-              if: failure() || cancelled()
+              if: needs.playwright.result != 'success'
               run: exit 1

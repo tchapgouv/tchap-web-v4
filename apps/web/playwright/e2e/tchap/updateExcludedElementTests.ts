@@ -1,11 +1,18 @@
 /*
 
 Command : pnpm dlx tsx ./playwright/e2e/tchap/updateExcludedElementTests.ts
-Run after a test was run : npm test:playwright --project=Chrome --workers=3 --retries=0 --trace=off --reporter=line --shard=3/5
+Run after a test run that used the blob reporter, e.g.:
+pnpm test:playwright --project=Chrome --workers=3 --retries=2 --trace=off --reporter=blob
+Reads the failed tests from the blob reports in apps/web/blob-report
+(override with --blob-dir=..., e.g. in CI: --blob-dir=../../all-blob-reports).
+
+In CI use the option --print to only print the result that can be copy/pasted
+
 */
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,8 +32,8 @@ const changelogHeader = [
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const printOnly = args.includes("--print");
-const resultsDirArg = args.find((arg) => arg.startsWith("--results-dir="));
-const resultsDir = path.resolve(webRoot, resultsDirArg?.slice("--results-dir=".length) ?? "playwright/test-results");
+const blobDirArg = args.find((arg) => arg.startsWith("--blob-dir="));
+const blobDir = path.resolve(webRoot, blobDirArg?.slice("--blob-dir=".length) ?? "blob-report");
 const projectArgs = args.filter((arg) => arg.startsWith("--project="));
 
 interface ListedSpec {
@@ -107,34 +114,87 @@ function listTests(): Map<string, FailedTest> {
     return byId;
 }
 
-function failedFromLastRun(): string[] {
-    const file = path.join(resultsDir, ".last-run.json");
-    if (!fs.existsSync(file)) {
-        return [];
-    }
-    const data = JSON.parse(fs.readFileSync(file, "utf8")) as { failedTests?: unknown };
-    return Array.isArray(data.failedTests) ? data.failedTests.filter((id): id is string => typeof id === "string") : [];
+interface BlobZipFile {
+    entries(): Promise<string[]>;
+    read(entryName: string): Promise<Buffer>;
+    close(): void;
 }
 
-function failedFromErrorContexts(): FailedTest[] {
-    const failed: FailedTest[] = [];
-    if (!fs.existsSync(resultsDir)) {
-        return failed;
+interface BlobEvent {
+    method?: string;
+    params?: {
+        test?: { testId?: string; expectedStatus?: string };
+        result?: { status?: string };
+    };
+}
+
+function listZipFiles(dir: string, depth = 0): string[] {
+    if (depth > 3 || !fs.existsSync(dir)) {
+        return [];
     }
-    for (const entry of fs.readdirSync(resultsDir, { withFileTypes: true })) {
-        if (!entry.isDirectory()) {
-            continue;
-        }
-        const contextFile = path.join(resultsDir, entry.name, "error-context.md");
-        if (!fs.existsSync(contextFile)) {
-            continue;
-        }
-        const name = /^\s*-?\s*Name:\s*(.+)$/m.exec(fs.readFileSync(contextFile, "utf8"))?.[1]?.trim();
-        if (name) {
-            const parts = name.split(" >> ");
-            failed.push({ parts, grepTitle: parts.join(" ") });
+    const files: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            files.push(...listZipFiles(full, depth + 1));
+        } else if (entry.name.endsWith(".zip")) {
+            files.push(full);
         }
     }
+    return files;
+}
+
+// Blob reports (report-*.zip written by --reporter=blob) contain a report.jsonl of
+// reporter events. With retries, a test emits one onTestEnd per attempt; the last
+// event per test id carries the final status, so only that one decides exclusion.
+async function failedTestIdsFromBlobs(dir: string): Promise<string[]> {
+    const require = createRequire(import.meta.url);
+    const coreBundle = require(
+        path.join(path.dirname(require.resolve("playwright-core/package.json")), "lib", "coreBundle.js"),
+    ) as { utils: { ZipFile: new (file: string) => BlobZipFile } };
+    const lastStatus = new Map<string, { status?: string; expectedStatus?: string }>();
+    const zipPaths = listZipFiles(dir);
+    let testEndEvents = 0;
+    if (zipPaths.length === 0) {
+        console.log(`::warning::No blob reports (*.zip) found in ${dir} — run the tests with --reporter=blob first`);
+    }
+    for (const zipPath of zipPaths) {
+        const zip = new coreBundle.utils.ZipFile(zipPath);
+        try {
+            for (const entryName of await zip.entries()) {
+                if (!entryName.endsWith(".jsonl")) {
+                    continue;
+                }
+                const events = (await zip.read(entryName))
+                    .toString("utf8")
+                    .split("\n")
+                    .filter((line) => line.length > 0)
+                    .map((line) => JSON.parse(line) as BlobEvent);
+                for (const event of events) {
+                    const testId = event.params?.test?.testId;
+                    if (event.method === "onTestEnd" && typeof testId === "string") {
+                        testEndEvents++;
+                        lastStatus.set(testId, {
+                            status: event.params?.result?.status,
+                            expectedStatus: event.params?.test?.expectedStatus,
+                        });
+                    }
+                }
+            }
+        } finally {
+            zip.close();
+        }
+    }
+    const failed: string[] = [];
+    for (const [testId, { status, expectedStatus }] of lastStatus) {
+        if ((status === "failed" || status === "timedOut") && status !== expectedStatus) {
+            failed.push(testId);
+        }
+    }
+    console.log(
+        `Blob dir ${dir}: ${zipPaths.length} zip(s), ${testEndEvents} onTestEnd event(s), ` +
+            `${lastStatus.size} unique test id(s), ${failed.length} unexpectedly failed`,
+    );
     return failed;
 }
 
@@ -205,31 +265,32 @@ function readExistingPatterns(source: string): { patterns: string[]; start: numb
     if (start === -1) {
         throw new Error(`Cannot find "${arrayStart}" in ${exclusionsFile}`);
     }
-    const end = source.indexOf("\n];", start);
-    if (end === -1) {
+    const endMatch = /\n[ \t]*\];/.exec(source.slice(start));
+    if (!endMatch) {
         throw new Error(`Cannot find end of the exclusion array in ${exclusionsFile}`);
     }
+    const end = start + endMatch.index;
     const block = source.slice(start + arrayStart.length, end);
     const patterns = [...block.matchAll(/"((?:\\.|[^"\\])*)"/g)].map((match) => JSON.parse(`"${match[1]}"`) as string);
     return { patterns, start, end };
 }
 
-function main(): void {
+async function main(): Promise<void> {
     const listed = listTests();
     const failed: FailedTest[] = [];
     const seen = new Set<string>();
-    for (const id of failedFromLastRun()) {
+    const failedIds = await failedTestIdsFromBlobs(blobDir);
+    for (const id of failedIds) {
         const test = listed.get(id);
         if (test && !seen.has(test.grepTitle)) {
             seen.add(test.grepTitle);
             failed.push(test);
         }
     }
-    for (const test of failedFromErrorContexts()) {
-        if (!seen.has(test.grepTitle)) {
-            seen.add(test.grepTitle);
-            failed.push(test);
-        }
+    if (failedIds.length > failed.length) {
+        console.log(
+            `::warning::${failedIds.length - failed.length} failed test id(s) did not match --list output (check --project=)`,
+        );
     }
 
     const source = fs.readFileSync(exclusionsFile, "utf8");
@@ -274,4 +335,4 @@ function main(): void {
     appendChangelog(added, readGitInfo());
 }
 
-main();
+await main();
