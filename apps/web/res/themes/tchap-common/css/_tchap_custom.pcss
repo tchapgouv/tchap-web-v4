@@ -293,6 +293,12 @@
 
 // Room list: keep idle room names in primary colour
 // (Element uses text-secondary since element-hq/element-web#32421)
+.mx_RoomListItemView,
 .mx_RoomListItemView [data-testid="room-name"] {
     color: var(--cpd-color-text-primary);
+}
+
+/* compound-web Badge minimum height, via data-kind to avoid the css-module hash class */
+span[data-kind] {
+    min-block-size: 16px;
 }

@@ -1,9 +1,12 @@
 /* variables that are used by the components style
 should be loaded before res/themes/light-custom/css/_custom.pcss */
-:root {
-    --external-color: #f07a12;
-    --badge-external-color: #ffe0c5;
+/* vars are set on body (not :root) because body carries the cpd-theme-* class:
+   var(--cpd-*) references must resolve against the app theme, not the OS prefers-color-scheme */
+body {
+    --external-color: var(--cpd-color-orange-700);
+    --badge-external-color: var(--cpd-color-bg-badge-warning);
+    --badge-external-text-color: var(--cpd-color-text-badge-warning);
     --eventbubble-self-bg: var(--cpd-color-bg-subtle-primary);
-    --timeline-background-color: #ffffff; /* Modale background glass color */
-    --sidebar-color-50pct: #030c1b4d; /* for modal backdrop */
+    --timeline-background-color: var(--cpd-color-bg-canvas-default); /* Modale background glass color */
+    --sidebar-color-50pct: var(--cpd-color-alpha-gray-700); /* for modal backdrop */
 }
