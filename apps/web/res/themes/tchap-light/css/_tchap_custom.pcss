@@ -8,23 +8,18 @@
     color: red; //<- new attribute
 } */
 
-$color_1: #2e2f32;
-$color_2: white;
-$color_3: #68707d;
-$hover: #f4f6fa;
+$color_1: var(--cpd-color-text-primary);
+$color_3: var(--cpd-color-text-secondary);
+$hover: var(--cpd-color-bg-subtle-secondary);
 $background-color_1: var(--cpd-color-bg-action-primary-rest);
-$background-color_2: transparent;
-$background-color_4: #c7d5e4;
-
-/* sometimes its red due to tchap red badge icon, so we force the green on the e2e verified color */
-$e2e-verified-color: var(--confirmation-color);
+$background-color_4: var(--cpd-color-gray-400);
 
 .mx_EventTile_highlight {
     color: $color_1;
 }
 .mx_EventTile[data-layout="bubble"].mx_EventTile_highlight {
     &::before {
-        background-color: $background-color_2;
+        background-color: transparent;
     }
 }
 
@@ -71,7 +66,7 @@ $e2e-verified-color: var(--confirmation-color);
 }
 
 .mx_BaseAvatar.mx_RoomAvatar_isSpaceRoom .mx_BaseAvatar_image, .mx_BaseAvatar.mx_RoomAvatar_isSpaceRoom.mx_BaseAvatar_image, .mx_SpaceButton_avatarWrapper .mx_BaseAvatar span.mx_BaseAvatar_initial, .mx_SpaceButton_icon {
-    border: 1px solid #c1c9d6;
+    border: 1px solid var(--cpd-color-gray-400);
 }
 /* .mx_AccessibleButton.mx_NotificationBadge.mx_NotificationBadge_visible.mx_NotificationBadge_dot {
     background: $color_2;
@@ -120,12 +115,4 @@ $e2e-verified-color: var(--confirmation-color);
 
 .mx_ThreadSummary_chevron {
     background: linear-gradient(270deg,  var(--cpd-color-gray-400) 50%, $system-transparent 100%) !important;
-}
-
-._badge_10dml_8 {
-    min-block-size: 16px;
-}
-
-._roomListItem_rtaba_8 {
-    color: var(--cpd-color-text-primary);
 }

@@ -1,48 +1,39 @@
 /* variables that are used by the components style
 should be loaded before res/themes/light-custom/css/_custom.pcss */
 
+/* vars are set on body (not :root) because body carries the cpd-theme-* class:
+   var(--cpd-*) references must resolve against the app theme, not the OS prefers-color-scheme */
 body {
-    --accent: #000091;
-    --primary-color: #334ccc;
-    --warning-color: #e1000f;
-    --confirmation-color: #0dbd8b;
-    --private-color: #27ae60;
-    --external-color: #f07a12;
-    --badge-external-color: #ffe0c5;
-    --badge-external-text-color: #5b3620;
-    --forum-color: #27ae60;
-    --sidebar-color-50pct: #030c1b4d; /* for modal backdrop */
+    --accent: var(--cpd-color-text-action-accent);
+    --primary-color: var(--cpd-color-text-action-accent);
+    --confirmation-color: var(--cpd-color-icon-success-primary);
+    --private-color: var(--cpd-color-text-success-primary);
+    --external-color: var(--cpd-color-orange-700);
+    --badge-external-color: var(--cpd-color-bg-badge-warning);
+    --badge-external-text-color: var(--cpd-color-text-badge-warning);
+    --sidebar-color-50pct: var(--cpd-color-alpha-gray-700); /* for modal backdrop */
     --roomlist-highlights-color: var(--cpd-color-bg-action-secondary-pressed);
     --roomlist-separator-color: var(--cpd-color-gray-300);
-    --roomlist-text-secondary-color: #61708B;
-    --timeline-background-color: #ffffff;
-    --timeline-text-color: #2e2f32;
-    --timeline-text-color-50pct: #2e2f3280;
-    --timeline-text-secondary-color: #61708b;
-    --timeline-highlights-color: #f3f8fd;
-    --togglesw-off-color: #c1c9d6;
-    --eventbubble-self-bg: #DDE5FF;
-    --eventbubble-others-bg: #f4f4f4;
-    --username-colors_0: #000091;
-    --username-colors_1: #5656de;
-    --username-colors_2: #19a84a;
-    --username-colors_3: #ee751d;
-    --username-colors_4: #bf2b72;
-    --username-colors_5: #975f53;
-    --username-colors_6: #3f81e3;
-    --username-colors_7: #000091;
+    --timeline-background-color: var(--cpd-color-bg-canvas-default);
+    --timeline-text-color: var(--cpd-color-text-primary);
+    --timeline-text-color-50pct: color-mix(in srgb, var(--cpd-color-text-primary) 50%, transparent);
+    --timeline-text-secondary-color: var(--cpd-color-text-secondary);
+    --timeline-highlights-color: var(--cpd-color-bg-subtle-secondary);
+    --togglesw-off-color: var(--cpd-color-gray-400);
+    --eventbubble-self-bg: var(--cpd-color-bg-subtle-primary);
+    --eventbubble-others-bg: var(--cpd-color-bg-subtle-secondary);
 
     /* if using  getComputedStyle(document.body).getPropertyValue it's better to leave no space */
     /* stylelint-disable-next-line declaration-colon-space-after */
-    --avatar-background-colors_0: #7989a8;
+    --avatar-background-colors_0: var(--cpd-color-gray-800);
     /* stylelint-disable-next-line declaration-colon-space-after */
-    --avatar-background-colors_1: #7989a8;
+    --avatar-background-colors_1: var(--cpd-color-gray-800);
     /* stylelint-disable-next-line declaration-colon-space-after */
-    --avatar-background-colors_2: #7989a8;
-    --main-title-color: #2845C1;
-    --cpd-color-icon-tertiary: #3E5DE7;
+    --avatar-background-colors_2: var(--cpd-color-gray-800);
+    --main-title-color: var(--cpd-color-text-action-accent);
+    --cpd-color-icon-tertiary: var(--cpd-color-blue-900);
 
     /* encrypted badge color */
-    --cpd-color-bg-badge-accent: #c2f0d4;
-    --cpd-color-text-badge-accent: #2a4440;
+    --cpd-color-bg-badge-accent: var(--cpd-color-green-400);
+    --cpd-color-text-badge-accent: var(--cpd-color-green-1200);
 }

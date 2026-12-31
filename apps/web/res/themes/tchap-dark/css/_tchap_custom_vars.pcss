@@ -1,15 +1,16 @@
 /* variables that are used by the components style
 should be loaded before res/themes/light-custom/css/_custom.pcss */
-:root {
-    --private-color: #27ae60;
-    --external-color: #f07a12;
-    --badge-external-color: #7c3f12;
-    --badge-external-text-color: #fff;
-    --forum-color: #27ae60;
-    --sidebar-button-color: #9999fc;
-    --main-title-color: white;
+/* vars are set on body (not :root) because body carries the cpd-theme-* class:
+   var(--cpd-*) references must resolve against the app theme, not the OS prefers-color-scheme */
+body {
+    --private-color: var(--cpd-color-text-success-primary);
+    --external-color: var(--cpd-color-orange-700);
+    --badge-external-color: var(--cpd-color-bg-badge-warning);
+    --badge-external-text-color: var(--cpd-color-text-on-solid-primary);
+    --sidebar-button-color: var(--cpd-color-text-action-accent);
+    --main-title-color: var(--cpd-color-text-primary);
     --confirmation-color: var(--cpd-color-icon-success-primary);
     /* encrypted badge color */
-    --cpd-color-bg-badge-accent: #2b584e;
-    --cpd-color-text-badge-accent: #e0f8e8;
+    --cpd-color-bg-badge-accent: var(--cpd-color-green-300);
+    --cpd-color-text-badge-accent: var(--cpd-color-green-1200);
 }
