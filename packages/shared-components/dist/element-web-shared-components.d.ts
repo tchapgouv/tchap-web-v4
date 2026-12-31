@@ -4734,6 +4734,7 @@ export declare interface RoomListItemViewActions {
     onToggleSection: (tag: string) => void;
     /** Called when removing the room from a section */
     onRemoveFromSection: () => void;
+    onSettingSelection: () => void;
 }
 
 /**

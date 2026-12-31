@@ -47,6 +47,8 @@ import { getCustomSectionData, isDefaultSectionTag } from "../../stores/room-lis
 import { _t } from "../../languageHandler";
 import { fetchUserStatus } from "../../utils/userStatus";
 
+import dis from "../../dispatcher/dispatcher";
+
 /**
  * View section type without `isSelected` field
  */
@@ -528,6 +530,15 @@ export class RoomListItemViewModel
             tagRoom(this.props.room, sectionTag, true);
         }
     };
+
+    // :TCHAP: move-and-add-settings-button
+    public onSettingSelection = (): void => {
+        dis.dispatch({
+            action: "open_room_settings",
+            room_id: this.props.room.roomId,
+        });
+    }
+    // end :TCHAP:
 
     private onCustomSectionsChange = (): void => {
         // Rebuild the available sections and the sections list to reflect the new settings

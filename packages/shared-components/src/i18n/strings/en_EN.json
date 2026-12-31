@@ -46,7 +46,8 @@
         "encryption_enabled": "Encryption enabled",
         "loading": "Loading…",
         "options": "Options",
-        "preferences": "Preferences"
+        "preferences": "Preferences",
+        "settings": "Settings"
     },
     "composer": {
         "url_preview": {
