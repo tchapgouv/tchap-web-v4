@@ -22,4 +22,7 @@ export const mockedActions: RoomListItemViewActions = {
     onCreateSection: fn(),
     onToggleSection: fn(),
     onRemoveFromSection: fn(),
+    // :tchap:
+    onSettingSelection: fn(),
+    // end :tchap:
 };

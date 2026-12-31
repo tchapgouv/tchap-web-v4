@@ -19,6 +19,7 @@ import {
     ArrowRightIcon,
     CheckIcon,
     MinusIcon,
+    SettingsIcon,
 } from "@vector-im/compound-design-tokens/assets/web/icons";
 
 import { _t } from "../../../../core/i18n/i18n";
@@ -124,6 +125,15 @@ export function MoreOptionContent({ vm }: MoreOptionContentProps): JSX.Element {
                     />
                 </>
             )}
+            {/* :TCHAP: move-and-add-settings-button */}
+            <MenuItem
+                Icon={SettingsIcon}
+                label={_t("common|settings")}
+                onSelect={() => vm.onSettingSelection()}
+                onClick={(evt) => evt.stopPropagation()}
+                hideChevron={true}
+            />
+            {/* end :TCHAP: */}
             <Separator />
             {snapshot.canInvite && (
                 <MenuItem

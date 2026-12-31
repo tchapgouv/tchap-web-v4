@@ -137,6 +137,9 @@ export interface RoomListItemViewActions {
     onToggleSection: (tag: string) => void;
     /** Called when removing the room from a section */
     onRemoveFromSection: () => void;
+    // :TCHAP: move-and-add-settings-button
+    onSettingSelection: () => void;
+    // end :TCHAP:
 }
 
 /**

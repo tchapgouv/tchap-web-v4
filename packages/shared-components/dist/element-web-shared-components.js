@@ -19095,6 +19095,13 @@ function PP({ vm: e }) {
 				onSelect: e.onToggleLowPriority,
 				onClick: (e) => e.stopPropagation()
 			})] }),
+			/* @__PURE__ */ w(M, {
+				Icon: X2,
+				label: H("common|settings"),
+				onSelect: () => e.onSettingSelection(),
+				onClick: (e) => e.stopPropagation(),
+				hideChevron: !0
+			}),
 			/* @__PURE__ */ w(Ce, {}),
 			t.canInvite && /* @__PURE__ */ w(M, {
 				Icon: o4,

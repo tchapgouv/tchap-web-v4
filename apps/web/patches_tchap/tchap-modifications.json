@@ -353,5 +353,14 @@
     "desktop-search-tokenizer-advanced": {
         "comment": "move the search tokenizer mode (N-gram / language-based) into a collapsed advanced section of the message search dialog",
         "files": ["apps/web/src/async-components/views/dialogs/eventindex/ManageEventIndexDialog.tsx"]
+    },
+    "move-and-add-settings-button": {
+        "comment": "Re add setting access buton in roomlistoptions menu. Move up setting button in room info right panel",
+        "files": [
+            "apps/web/src/components/views/right_panel/RoomSummaryCardView.tsx",
+            "apps/web/src/viewmodels/room-list/RoomListItemViewModel.ts",
+            "packages/shared-components/src/room-list/VirtualizedRoomListView/RoomListItemWrapper/RoomListItemView/RoomListItemMoreOptionsMenu.tsx",
+            "packages/shared-components/src/room-list/VirtualizedRoomListView/RoomListItemWrapper/RoomListItemView/RoomListItemView.tsx"
+        ]
     }
 }

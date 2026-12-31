@@ -261,6 +261,10 @@ const RoomSummaryCardView: React.FC<IProps> = ({
                     onSelect={vm.onInviteToRoomClick}
                 />
 
+                {/* :TCHAP: move-and-add-settings-button */}
+                <MenuItem Icon={SettingsIcon} label={_t("common|settings")} onSelect={vm.onRoomSettingsClick} />
+                {/* end :TCHAP: */}
+
                 <Separator />
 
                 <MenuItem Icon={UserProfileIcon} label={_t("common|people")} onSelect={vm.onRoomMembersClick} />
@@ -317,7 +321,7 @@ const RoomSummaryCardView: React.FC<IProps> = ({
                     </>
                 )}
 
-                <MenuItem Icon={SettingsIcon} label={_t("common|settings")} onSelect={vm.onRoomSettingsClick} />
+                {/* :TCHAP: move-setting-button <MenuItem Icon={SettingsIcon} label={_t("common|settings")} onSelect={vm.onRoomSettingsClick} /> */}
 
                 <Separator />
                 <div className="mx_RoomSummaryCard_bottomOptions">

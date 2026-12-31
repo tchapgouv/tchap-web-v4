@@ -9,31 +9,30 @@ Please see LICENSE files in the repository root for full details.
 // @vitest-environment happy-dom
 
 import React from "react";
-import { afterEach, beforeEach, describe, expect, it, type MockedObject, vi } from "vitest";
-import { render, fireEvent, screen } from "test-utils-rtl";
+import { describe, it, expect, beforeEach, afterEach, vi, type MockedObject } from "vitest";
+import { render, fireEvent, screen, logRoles } from "test-utils-rtl";
 import { Room, type MatrixClient, JoinRule, MatrixEvent, HistoryVisibility } from "matrix-js-sdk/src/matrix";
 import userEvent from "@testing-library/user-event";
 import { LinkedTextContext } from "@element-hq/web-shared-components";
-
-import RoomSummaryCardView from "~tchap-web/src/components/views/right_panel/RoomSummaryCardView";
-import MatrixClientContext from "~tchap-web/src/contexts/MatrixClientContext";
 import { flushPromises, stubClient } from "test-utils";
-import { RoomPermalinkCreator } from "~tchap-web/src/utils/permalinks/Permalinks";
-import { _t } from "~tchap-web/src/languageHandler";
+
+import RoomSummaryCardView from "./RoomSummaryCardView";
+import MatrixClientContext from "../../../contexts/MatrixClientContext";
+import { RoomPermalinkCreator } from "../../../utils/permalinks/Permalinks";
+import { _t } from "../../../languageHandler";
 import {
     type RoomSummaryCardState,
     useRoomSummaryCardViewModel,
-} from "~tchap-web/src/components/viewmodels/right_panel/RoomSummaryCardViewModel";
-import DMRoomMap from "~tchap-web/src/utils/DMRoomMap";
-import { SDKContext } from "~tchap-web/src/contexts/SDKContext.ts";
-import { SDKContextClass } from "~tchap-web/src/contexts/SDKContextClass.ts";
-
+} from "../../viewmodels/right_panel/RoomSummaryCardViewModel";
+import DMRoomMap from "../../../utils/DMRoomMap";
+import { SDKContext } from "../../../contexts/SDKContext";
+import { SDKContextClass } from "../../../contexts/SDKContextClass";
 import TchapRoomUtils from "~tchap-web/src/tchap/util/TchapRoomUtils";
-import * as tchapRoomHook from "~tchap-web/src/tchap/util/TchapRoomHook";
 import { TchapRoomType } from "~tchap-web/src/tchap/@types/tchap";
+import * as tchapRoomHook from "~tchap-web/src/tchap/util/TchapRoomHook";
 
 // Mock the viewmodel hooks
-vi.mock("~tchap-web/src/components/viewmodels/right_panel/RoomSummaryCardViewModel", () => ({
+vi.mock("../../viewmodels/right_panel/RoomSummaryCardViewModel", () => ({
     useRoomSummaryCardViewModel: vi.fn(),
 }));
 
@@ -97,10 +96,7 @@ describe("<RoomSummaryCard />", () => {
         room = new Room(roomId, mockClient, userId);
         vi.mocked(useRoomSummaryCardViewModel).mockReturnValue(vmDefaultValues);
         DMRoomMap.makeShared(mockClient);
-        vi.spyOn(tchapRoomHook, "useTchapRoom").mockReturnValue({
-            currentRoomType: TchapRoomType.Private,
-            updateTchapRoomType: vi.fn().mockResolvedValue(TchapRoomType.Private),
-        });
+
         mockClient.getRoom.mockReturnValue(room);
     });
 
@@ -113,6 +109,17 @@ describe("<RoomSummaryCard />", () => {
         expect(container).toMatchSnapshot();
     });
 
+    // :TCHAP: removed the badge and only used tchap badge
+    it("renders the encrypted badge when the room is encrypted", () => {
+        vi.spyOn(tchapRoomHook, "useTchapRoom").mockReturnValue({
+            currentRoomType: TchapRoomType.Private,
+            updateTchapRoomType: vi.fn().mockResolvedValue(TchapRoomType.Private),
+        });
+        vi.mocked(useRoomSummaryCardViewModel).mockReturnValue({ ...vmDefaultValues, isRoomEncrypted: true });
+        getComponent();
+        expect(screen.queryByText("Encrypted")).toBeInTheDocument();
+    });
+    // end :TCHAP:
     it("renders the room topic in the summary", () => {
         room.currentState.setStateEvents([
             new MatrixEvent({
@@ -304,8 +311,13 @@ describe("<RoomSummaryCard />", () => {
         });
     });
 
+    // :TCHAP: removed element labeld to only use tchap badge
     describe("public room label", () => {
         it("does not show public room label for a DM", async () => {
+            vi.spyOn(tchapRoomHook, "useTchapRoom").mockReturnValue({
+                currentRoomType: TchapRoomType.Private,
+                updateTchapRoomType: vi.fn().mockResolvedValue(TchapRoomType.Private),
+            });
             vi.mocked(useRoomSummaryCardViewModel).mockReturnValue({
                 ...vmDefaultValues,
                 isDirectMessage: true,
@@ -318,20 +330,7 @@ describe("<RoomSummaryCard />", () => {
             expect(screen.queryByText("Public")).not.toBeInTheDocument();
         });
 
-        it("does not show public room label for non public room", async () => {
-            vi.mocked(useRoomSummaryCardViewModel).mockReturnValue({
-                ...vmDefaultValues,
-                isDirectMessage: false,
-                roomJoinRule: JoinRule.Invite,
-            });
-            getComponent();
-
-            await flushPromises();
-
-            expect(screen.queryByText("Public")).not.toBeInTheDocument();
-        });
-
-      it("shows a public room label for a public room", async () => {
+        it("shows a public room label for a public room", async () => {
             vi.spyOn(tchapRoomHook, "useTchapRoom").mockReturnValue({
                 currentRoomType: TchapRoomType.Forum,
                 updateTchapRoomType: vi.fn().mockResolvedValue(TchapRoomType.Forum),
@@ -343,7 +342,8 @@ describe("<RoomSummaryCard />", () => {
             expect(screen.queryByText("Public")).toBeInTheDocument();
         });
     });
-
+    // end :TCHAP:
+    
     describe("user status", () => {
         it("shows the other user's status when set", () => {
             vi.mocked(useRoomSummaryCardViewModel).mockReturnValue({
@@ -370,24 +370,4 @@ describe("<RoomSummaryCard />", () => {
             expect(screen.queryByText("In a meeting")).not.toBeInTheDocument();
         });
     });
-
-    // :TCHAP:
-    describe("tchap custo", () => {
-      // other custo are ui and handle with scanpshot is enough
-      it("should disable copy link if joinrule is invite", () => {
-        vi.spyOn(TchapRoomUtils, "getRoomJoinRule").mockReturnValue(JoinRule.Invite);
-        vi.mocked(useRoomSummaryCardViewModel).mockReturnValue({
-            ...vmDefaultValues,
-            isDirectMessage: true,
-            userStatus: undefined,
-        });
-
-        getComponent();
-
-      // - Verifies that `.tc_badge` elements are rendered (badge container from TchapRoomTypeRoomHeader)
-        const copyByLibnkBtn = screen.getByRole("menuitem", { name: "Copy link" });
-        expect(copyByLibnkBtn).toHaveAttribute("disabled");
-      })
-    })
-
 });

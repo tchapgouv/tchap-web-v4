@@ -145,6 +145,31 @@ describe("<RoomListItemMoreOptionsMenu />", () => {
         expect(mockCallbacks.onToggleLowPriority).toHaveBeenCalled();
     });
 
+    // :tchap:
+    it("should show settings option", async () => {
+        const user = userEvent.setup();
+        renderMenu();
+
+        const button = screen.getByRole("button", { name: "More Options" });
+        await user.click(button);
+
+        expect(screen.getByRole("menuitem", { name: "Settings" })).toBeInTheDocument();
+    });
+
+    it("should call onSettingSelection when settings option is clicked", async () => {
+        const user = userEvent.setup();
+        renderMenu();
+
+        const button = screen.getByRole("button", { name: "More Options" });
+        await user.click(button);
+
+        const settingsOption = screen.getByRole("menuitem", { name: "Settings" });
+        await user.click(settingsOption);
+
+        expect(mockCallbacks.onSettingSelection).toHaveBeenCalled();
+    });
+    // end :tchap:
+
     it("should show invite option when canInvite is true", async () => {
         const user = userEvent.setup();
         renderMenu({ canInvite: true });
