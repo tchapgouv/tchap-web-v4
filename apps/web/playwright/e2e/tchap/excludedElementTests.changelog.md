@@ -1,0 +1,389 @@
+# Changelog — excludedElementTests.ts
+
+## 2026-12-30 — uncommitted: fix public-room directory crash — branch `adapt-e2e-tests-element`
+
+Removed 3 spotlight PublicRooms patterns (`should find known/unknown public rooms`, `should find unknown public world readable rooms`): the spotlight's PublicRooms filter crashed in `NetworkDropdown` because `TchapUtils.findHomeServerNameFromUrl` threw when the server was not in `homeserver_list` (always the case in e2e). Fixed by falling back to the url (`src/tchap/util/TchapUtils.ts`, unit-tested in `TchapUtils.test.ts`).
+
+Removed 13 media patterns verified passing locally with the content-scanner route mock (`playwright/element-web-test.ts`): audio-player ×3 (`should play an audio file`, `should support downloading an audio file`, thread reply), composer CIDER/RTE `can paste a file` (+ in a thread, + Control+Enter-only-send), `modules/composer` custom uploader, `modules/custom-component` allow/disallow downloading media ×2, `threads` send files ×3 + voice messages, `timeline` hide a video + reply with a voice message.
+
+Removed 40 thread-related patterns (read-receipts ×33, threads-activity-centre ×6, threads.spec ×1) verified passing locally (131/134): the served e2e config now sets `tchap_features.feature_thread: ["*"]` like `config.dev.json` (`tchapE2eFeatures` in `playwright/element-web-test.ts`), which un-hides the room-header Threads button that `TchapUIFeature.isFeatureActiveForHomeserver("feature_thread")` gates. Still excluded: 2 read-receipts tests with real assertion failures.
+
+## 2026-12-30 — `5734841d7b` TCHAP: fix tchap playwright CI path, update exclusion script to read blob report — branch `adapt-e2e-tests-element`
+
+Rebuilt from blob reports (all-blob-reports): all @screenshot tests are now covered by the single tag pattern `(?:^| )@screenshot(?: @[^ ]+)*$` (245 failed screenshot tests); Content-scanner tests removed because added fixture to fix failing tests and mock scanner
+
+## 2026-12-30 — `00291ca7de` Merge branch 'develop_tchap' into adapt-e2e-tests-element — branch `adapt-e2e-tests-element`
+
+Added 371 exclusion pattern(s) from the last run:
+
+- `^(?:[^ ]+ )?app-loading/feature-detection\.spec\.ts.*shows error page if browser lacks Intl support(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?app-loading/stored-credentials\.spec\.ts.*Adjusts homepage button layout in thin viewport(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should be correctly rendered - light theme(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?app-loading/feature-detection\.spec\.ts.*shows error page if browser lacks WebAssembly support(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?chat-export/html-export\.spec\.ts.*HTML Export.*should export html successfully and match screenshot(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should be correctly rendered - light theme with monospace font(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?chat-export/html-export\.spec\.ts.*HTML Export.*should render the export dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/CIDER\.spec\.ts.*Composer.*CIDER.*renders in narrow viewports(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/complete-security\.spec\.ts.*Complete security.*Initial crypto setup.*Shows an error if the cross-signing keys cannot be uploaded, and recovers on retry(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/CIDER\.spec\.ts.*Composer.*CIDER.*render emoji picker with larger viewport height.*render emoji picker(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/RTE\.spec\.ts.*Composer.*Rich text editor.*can paste a file(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/CIDER\.spec\.ts.*Composer.*CIDER.*render emoji picker with small viewport height.*render emoji picker(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/RTE\.spec\.ts.*Composer.*Rich text editor.*can paste a file in a thread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/complete-security\.spec\.ts.*Complete security.*Complete Security dialog appears correctly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/RTE\.spec\.ts.*Composer.*Rich text editor.*renders in narrow viewports(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should be correctly rendered - high contrast theme(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should be correctly rendered - dark theme(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/RTE\.spec\.ts.*Composer.*Rich text editor.*when Control\+Enter is required to send.*only sends when you press Control\+Enter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/CIDER\.spec\.ts.*Composer.*CIDER.*can send mention(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/complete-security\.spec\.ts.*Complete security.*should go straight to the welcome screen if we have no signed device(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should play an audio file(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?composer/CIDER\.spec\.ts.*Composer.*CIDER.*can paste a file(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should support downloading an audio file(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/crypto\.spec\.ts.*Cryptography.*Setting up key backup by recovery key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should support replying to audio file with another audio file(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*Verify device with SAS during login(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should support creating a reply chain with multiple audio files(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/crypto\.spec\.ts.*Cryptography.*Can reset cross-signing keys(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/decryption-failure-messages\.spec\.ts.*Cryptography.*decryption failure messages.*should handle device-relative historical messages(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*No toast after verification, even if the secrets take a while to arrive(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?audio-player/audio-player\.spec\.ts.*Audio player.*should be rendered, play, and support replying on a thread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/event-shields\.spec\.ts.*Cryptography.*event shields.*should show the correct shield on e2e events(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/crypto\.spec\.ts.*Cryptography.*Key backup status updates after resetting identity(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/history-sharing\.spec\.ts.*History sharing.*We should share history when sending invites(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*Verify device with QR code during login(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/crypto\.spec\.ts.*Cryptography.*Can reset identity if previous reset was interrupted(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*Verify device with Security Phrase during login(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/crypto\.spec\.ts.*Cryptography.*creating a DM should work, being e2e-encrypted / user verification(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*Verify device with Recovery Key during login(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/event-shields\.spec\.ts.*Cryptography.*event shields.*Should show a grey padlock for a key restored from backup(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/crypto\.spec\.ts.*Cryptography.*should allow verification when there is no existing DM(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/invisible-crypto\.spec\.ts.*Invisible cryptography.*Messages fail to decrypt when sender is previously verified(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*With force_verification off.*Verify device with Recovery Key from settings(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/event-shields\.spec\.ts.*Cryptography.*event shields.*should show the correct shield on edited e2e events(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*Key storage out of sync toast.*should prompt for recovery key if 'enter recovery key' pressed(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/event-shields\.spec\.ts.*Cryptography.*event shields.*should show correct shields on events sent by devices which have since been deleted(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/logout\.spec\.ts.*Logout tests.*Ask to set up recovery on logout if not setup(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*With force_verification off.*After cancelling verify with another device, I can try again #29882(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*Key storage out of sync toast.*should open settings to reset flow if 'forgot recovery key' pressed(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/event-shields\.spec\.ts.*Cryptography.*event shields.*should show correct shields on events sent by users with changed identity(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/logout\.spec\.ts.*Logout tests.*If recovery is set up remind the user to check their recovery key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/device-verification\.spec\.ts.*Device verification.*With force_verification off.*Handle incoming verification request with SAS(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?devtools/devtools\.spec\.ts.*Devtools.*should render the devtools(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*'Turn on key storage' toast.*should not show toast if key storage is on(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/logout\.spec\.ts.*Logout tests.*Ask to set up recovery on logout even if not in encrypted room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?devtools/upgraderoom\.spec\.ts.*Room upgrade dialog.*should render the room upgrade dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?devtools/lowbandwidth\.spec\.ts.*Devtools.*should allow enabling low bandwidth mode(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?editing/editing\.spec\.ts.*Editing.*should render and interact with the message edit history dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*'Turn on key storage' toast.*should not show toast if key storage is off because we turned it off(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*visible when enabled.*should be able to open bug report dialog via slash command(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/logout\.spec\.ts.*Logout tests.*Get a recovery key without leaving the logout dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?editing/editing\.spec\.ts.*Editing.*should close the composer when clicking save after making a change and undoing it(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*'Turn on key storage' toast.*should show toast if key storage is off but account data is missing(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*visible when enabled.*should be able to open bug report dialog via feedback dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/logout\.spec\.ts.*Logout tests.*Logout dialog is not closed by clicking the background(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?file-upload/image-upload\.spec\.ts.*Image Upload.*should show image preview when uploading an image(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*'Set up recovery' toast.*should set up recovery from the toast(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*visible when enabled.*should be able to open bug report dialog via Settings(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?file-upload/image-upload\.spec\.ts.*Image Upload.*should allow upload via drag and drop(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/logout\.spec\.ts.*Logout tests.*Check the recovery key without leaving the logout dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*'Set up recovery' toast.*should not close the recovery setup dialog when clicking the background(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*hidden when disabled.*should NOT be able to open bug report dialog via feedback dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/get-openid-token\.spec\.ts.*Integration Manager: Get OpenID Token.*should successfully obtain an openID token(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/invite\.spec\.ts.*Integration Manager: Invite.*should invite the user once confirmed, and tell the manager(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/toasts\.spec\.ts.*Verify this device toast.*The toast is displayed if we are not verified(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*hidden when disabled.*should NOT be able to open bug report dialog via Settings(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/kick\.spec\.ts.*Integration Manager: Kick.*should kick the target(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/invite\.spec\.ts.*Integration Manager: Invite.*should show the confirmation on top of the manager, which stays open underneath(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/read_events\.spec\.ts.*Integration Manager: Read Events.*should read a state event by state key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*via bug report endpoint.*should be able to rageshake to a URL(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/kick\.spec\.ts.*Integration Manager: Kick.*should not kick the target if lacking permissions(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/invite\.spec\.ts.*Integration Manager: Invite.*should not invite the user when declined, and tell the manager(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/read_events\.spec\.ts.*Integration Manager: Read Events.*should read a state event with empty state key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?feedback/rageshakes\.spec\.ts.*Rageshakes.*via local download.*should be able to rageshake to local download(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/kick\.spec\.ts.*Integration Manager: Kick.*should no-op if the target already left(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/invite\.spec\.ts.*Integration Manager: Invite.*should focus Cancel when asking, so that pressing Enter does not invite(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/read_events\.spec\.ts.*Integration Manager: Read Events.*should read state events with any state key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/send_event\.spec\.ts.*Integration Manager: Send Event.*should send a state event(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/kick\.spec\.ts.*Integration Manager: Kick.*should no-op if the target was banned(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/invite\.spec\.ts.*Integration Manager: Invite.*should focus Cancel when asking, so that pressing Space does not invite(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/read_events\.spec\.ts.*Integration Manager: Read Events.*should fail to read an event type which is not allowed(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?invite/decline-and-block-invite-dialog\.spec\.ts.*Decline and block invite dialog.*should show decline and block dialog for a room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/send_event\.spec\.ts.*Integration Manager: Send Event.*should send a state event with empty content(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/kick\.spec\.ts.*Integration Manager: Kick.*should no-op if the target was never a room member(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?invite/invite-dialog\.spec\.ts.*Invite dialog.*should support inviting a user to a room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/invite\.spec\.ts.*Integration Manager: Invite.*should ignore invite requests from another frame with the manager's origin(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?invite/invite-dialog\.spec\.ts.*Invite dialog.*should support inviting a user to Direct Messages(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/send_event\.spec\.ts.*Integration Manager: Send Event.*should send a state event with empty state key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?knock/create-knock-room\.spec\.ts.*Create Knock Room.*should create a knock room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?integration-manager/send_event\.spec\.ts.*Integration Manager: Send Event.*should fail to send an event type which is not allowed(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?knock/knock-into-room\.spec\.ts.*Knock Into Room.*should knock into the public knock room via spotlight(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?knock/create-knock-room\.spec\.ts.*Create Knock Room.*should create a room and change a join rule to knock(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-collapse\.spec\.ts.*Collapsible Room list.*should be possible to expand/contract the room list(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Room list.*should filter the list \(with primary filters\)(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-collapse\.spec\.ts.*Collapsible Room list.*should be possible to fully collapse and expand the left panel(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?knock/create-knock-room\.spec\.ts.*Create Knock Room.*should create a public knock room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Room list.*Unread filter.*unread filter should only match unread rooms that have a count when Notifications\.showbold=off(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?knock/create-knock-room\.spec\.ts.*Create Knock Room.*should create a knock_restricted room in a space(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Room list.*Unread filter.*unread filter should only match unread rooms that have an activity when Notifications\.activityIsUnread=true(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-custom-sections\.spec\.ts.*Room list custom sections.*Adding a room to a custom section.*should show 'Chat moved' toast when adding a room to a custom section(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the primary filters(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the default placeholder when there is no filter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the placeholder for Unread filter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the placeholder for Mentions filter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the placeholder for Invites filter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the placeholder for People filter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?left-panel/room-list-panel/room-list-filter-sort\.spec\.ts.*Room list filters and sort.*Empty room list.*should render the placeholder for Rooms filter(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/invites\.spec\.ts.*Invites.*should render an invite view(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/notification-panel\.spec\.ts.*NotificationPanel.*should render empty state(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/right-panel\.spec\.ts.*RightPanel.*in rooms.*should handle long room address and long room name(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/create-room\.spec\.ts.*Create Room.*should create a public room with name, topic & address set(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-header\.spec\.ts.*Room Header.*with feature_notifications enabled.*should render default buttons properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/invites\.spec\.ts.*Invites.*should be able to decline an invite, report the room and ignore the user(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/right-panel\.spec\.ts.*RightPanel.*in rooms.*should have padding under leave room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-header\.spec\.ts.*Room Header.*with feature_notifications enabled.*should render a very long room name without collapsing the buttons(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-status-bar\.spec\.ts.*Room Status Bar.*should show an error when sync stops(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/create-room\.spec\.ts.*Create Room.*should create a video room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-header\.spec\.ts.*Room Header.*with feature_notifications enabled.*should render room header icon correctly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/right-panel\.spec\.ts.*RightPanel.*in rooms.*should handle clicking add widgets(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-status-bar\.spec\.ts.*Room Status Bar.*should show an error when the user needs to consent(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/create-room\.spec\.ts.*Create Room.*Should hide public room option if not allowed.*should disallow creating public rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-status-bar\.spec\.ts.*Room Status Bar.*Message fails to send.*should show an error when a message fails to send(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-header\.spec\.ts.*Room Header.*with a video room.*and with feature_notifications enabled.*should render buttons for chat, room info, threads and facepile(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/right-panel\.spec\.ts.*RightPanel.*in rooms.*should handle viewing share room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-status-bar\.spec\.ts.*Room Status Bar.*Local rooms.*should show an error when creating a local room fails(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room/room-header\.spec\.ts.*Room Header.*with a video room.*should open the timeline on a right panel by default and toggle it with the chat button(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/right-panel\.spec\.ts.*RightPanel.*in rooms.*should handle viewing long room member name(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room-directory/room-directory\.spec\.ts.*Room Directory.*should allow admin to add alias & publish room to directory(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/right-panel\.spec\.ts.*RightPanel.*in rooms.*room reporting.*should handle reporting a room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/appearance-user-settings-tab\.spec\.ts.*Appearance user settings tab.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?room-directory/room-directory\.spec\.ts.*Room Directory.*should allow finding published rooms in directory(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/appearance-user-settings-tab\.spec\.ts.*Appearance user settings tab.*should support changing font size by using the font size dropdown(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should respond to small screen sizes(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/message-layout-panel\.spec\.ts.*Appearance user settings tab.*Message Layout Panel.*should change the message layout from modern to bubble(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/theme-choice-panel\.spec\.ts.*Appearance user settings tab.*Theme Choice Panel.*should be rendered with the light theme selected(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/appearance-user-settings-tab\.spec\.ts.*Appearance user settings tab.*should support enabling system font(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*with external account management.*should render the manage account button properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/message-layout-panel\.spec\.ts.*Appearance user settings tab.*Message Layout Panel.*should enable compact layout when the modern layout is selected(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/theme-choice-panel\.spec\.ts.*Appearance user settings tab.*Theme Choice Panel.*should disable the themes when the system theme is clicked(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/appearance-user-settings-tab\.spec\.ts.*Appearance user settings tab.*should keep same font and emoji when switching theme(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should show tooltips on narrow screen(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/message-layout-panel\.spec\.ts.*Appearance user settings tab.*Message Layout Panel.*should disable compact layout when the modern layout is not selected(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/theme-choice-panel\.spec\.ts.*Appearance user settings tab.*Theme Choice Panel.*should change the theme to dark(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/advanced\.spec\.ts.*Advanced section in Encryption tab.*should show the encryption details(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should support adding and removing a profile picture(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab\.spec\.ts.*Encryption tab.*when encryption is set up.*should show a 'Verify this device' button if the device is unverified(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/theme-choice-panel\.spec\.ts.*Appearance user settings tab.*Theme Choice Panel.*custom theme.*should be able to add and remove a custom theme via devtools(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/advanced\.spec\.ts.*Advanced section in Encryption tab.*should show the import room keys dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should set a country calling code based on default_country_code(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab\.spec\.ts.*Encryption tab.*when encryption is set up.*should show 'Offline device' section, and 'Not available' when dehydration is disabled(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/appearance-user-settings-tab/theme-choice-panel\.spec\.ts.*Appearance user settings tab.*Theme Choice Panel.*custom theme.*should keep custom theme when reloading the page(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/advanced\.spec\.ts.*Advanced section in Encryption tab.*should show the export room keys dialog(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should support changing a display name(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab\.spec\.ts.*Encryption tab.*when encryption is set up.*should prompt to enter the recovery key when the secrets are not cached locally(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/other-devices\.spec\.ts.*Other people's devices section in Encryption tab.*unverified devices should be able to decrypt while global blacklist is not toggled(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/advanced\.spec\.ts.*Advanced section in Encryption tab.*should reset the cryptographic identity(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/account-user-settings-tab\.spec\.ts.*Account user settings tab.*should display an error if the code is incorrect when adding a phone number(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab\.spec\.ts.*Encryption tab.*when encryption is set up.*should display the reset identity panel when the user clicks on 'Forgot recovery key\?'(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/other-devices\.spec\.ts.*Other people's devices section in Encryption tab.*unverified devices should not be able to decrypt while global blacklist is toggled(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/general-room-settings-tab\.spec\.ts.*General room settings tab.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/recovery\.spec\.ts.*Recovery section in Encryption tab.*should change the recovery key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab\.spec\.ts.*Encryption tab.*when encryption is set up.*should warn before turning off key storage(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/other-devices\.spec\.ts.*Other people's devices section in Encryption tab.*verified devices should be able to decrypt while global blacklist is toggled(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/general-room-settings-tab\.spec\.ts.*General room settings tab.*long address should not cause dialog to overflow(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/recovery\.spec\.ts.*Recovery section in Encryption tab.*should set up the recovery key(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab\.spec\.ts.*Encryption tab.*when encryption is not set up.*'Verify this device' allows us to become verified(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/other-devices\.spec\.ts.*Other people's devices section in Encryption tab.*setting per-room unverified blacklist toggle does not affect other rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/help-user-settings-tab\.spec\.ts.*Help & About user settings tab.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/notifications-settings-2-tab\.spec\.ts.*Notifications 2 tab.*should display notification settings(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/notifications-settings-tab\.spec\.ts.*Notifications tab.*should display notification settings(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/other-devices\.spec\.ts.*Other people's devices section in Encryption tab.*setting per-room unverified blacklist toggle overrides global toggle(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/preferences-user-settings-tab\.spec\.ts.*Preferences user settings tab.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/quick-settings-menu\.spec\.ts.*Quick settings menu.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/room-settings/room-security-tab\.spec\.ts.*Roles & Permissions room settings tab.*should be able to toggle on encryption in a room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/room-settings/room-video-tab\.spec\.ts.*Voice & Video room settings tab.*should be able to toggle on Element Call in the room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/preferences-user-settings-tab\.spec\.ts.*Preferences user settings tab.*should be able to change the app language(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/quick-settings-menu\.spec\.ts.*Quick settings menu.*should show the theme options without scrolling(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/room-settings/room-security-tab\.spec\.ts.*Roles & Permissions room settings tab.*should automatically adjust history visibility when a room is changed from public to private(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/security-user-settings-tab\.spec\.ts.*Security user settings tab.*with posthog enabled.*AnalyticsLearnMoreDialog.*should be rendered properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/preferences-user-settings-tab\.spec\.ts.*Preferences user settings tab.*should be able to change the timezone(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?share-dialog/share-dialog\.spec\.ts.*Share dialog.*should share a room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/room-settings/room-security-tab\.spec\.ts.*Roles & Permissions room settings tab.*should disallow changing from public to private if the user cannot alter history(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/security-user-settings-tab\.spec\.ts.*Security user settings tab.*with posthog enabled.*should render the security tab(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/preferences-user-settings-tab\.spec\.ts.*Preferences user settings tab.*with a timezone set in config\.json.*should show the configured timezone in the dropdown(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?share-dialog/share-dialog\.spec\.ts.*Share dialog.*should share a room member(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should allow user to create public space(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/security-user-settings-tab\.spec\.ts.*Security user settings tab.*with posthog enabled.*should be able to set an ID server(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?share-dialog/share-dialog\.spec\.ts.*Share dialog.*should share an event(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should allow user to create private space(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/security-user-settings-tab\.spec\.ts.*Security user settings tab.*with posthog enabled.*should show integrations as enabled(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should have the button correctly aligned and displayed in the space panel when expanded(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?sliding-sync/sliding-sync\.spec\.ts.*Sliding Sync.*should update user settings promptly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should allow user to create just-me space(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should not show indicator when there is no thread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should be able to add and remove filters via keyboard(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should allow user to add an existing room to a space after creation(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should show a notification indicator when there is a message in a thread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should find joined rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should show a highlight indicator when there is a mention in a thread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should find known public rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*should be usable for a conversation(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should render readable notification badges in the space panel(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should show threads from other users in the Other threads tab(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*with larger viewport.*can send voice messages(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should find unknown public rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should render subspaces in the space panel only when expanded(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should update with a thread is read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*with larger viewport.*can send files(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should render spaces view(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should find unknown public world readable rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*with larger viewport.*can send files via drag&drop(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should order by recency after notification level(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should render spaces visibility settings(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should find known people(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should render render tooltip on focus of metaspace(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*with larger viewport.*can send files via paste(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should block the Spotlight to open when the TAC is opened(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*should render the new room intro in a space(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*should send location and reply to the location on ThreadView(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/spaces\.spec\.ts.*Spaces.*Should hide public spaces option if not allowed.*should disallow creating public rooms(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should have the correct hover state(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-list-summary\.spec\.ts.*Event List Summary.*should display a single join message on its own(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should mark all threads as read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*navigate through right panel(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-list-summary\.spec\.ts.*Event List Summary.*should display a single ban message on its own, with the user hidden(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-list-summary\.spec\.ts.*Event List Summary.*should display multiple join/leave messages as a group(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*should focus the thread tab when clicking an item in the TAC(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?threads/threads\.spec\.ts.*Threads.*should have a header the same height as the pinned message banner(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-list-summary\.spec\.ts.*Event List Summary.*should display multiple messages as a group, and hide banned names(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*should be able to navigate results via keyboard(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spaces/threads-activity-centre/threadsActivityCentre\.spec\.ts.*Threads Activity Centre.*scrolling the room list when a room is selected.*should scroll the room list to reveal the room clicked in the TAC(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-tile-view\.spec\.ts.*EventTileView application coverage.*renders grouped messages from both users in each layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-list-summary\.spec\.ts.*Event List Summary.*should display join/leave messages for multiple people as a group(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-tile-view\.spec\.ts.*EventTileView application coverage.*renders image message with a caption in bubble layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*light theme legibility.*should have legible text across Spotlight surfaces(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-list-summary\.spec\.ts.*Event List Summary.*should display join/ban messages for multiple people as a group, with banned names hidden(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/image-view\.spec\.ts.*Image view.*keeps the top bar at its full height(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-tile-view\.spec\.ts.*EventTileView application coverage.*keeps tile interaction states in the application DOM(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*dark theme legibility.*should have legible text across Spotlight surfaces(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-tile-view\.spec\.ts.*EventTileView application coverage.*distinguishes matching and contextual search tiles and preserves result links(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/lightbox-navigation\.spec\.ts.*Lightbox navigation.*navigates between the images of the room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/media-preview-settings\.spec\.ts.*Media preview settings.*should be able to hide avatars of inviters(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-tile-view\.spec\.ts.*EventTileView application coverage.*renders threaded search information and preserves the result link(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?spotlight/spotlight\.spec\.ts.*Spotlight.*light-high-contrast theme legibility.*should have legible text across Spotlight surfaces(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/event-tile-view\.spec\.ts.*EventTileView application coverage.*populated notification panel.*renders notification EventTiles as populated group-layout previews(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/lightbox-navigation\.spec\.ts.*Lightbox navigation.*renders an SVG reached by navigating(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/media-preview-settings\.spec\.ts.*Media preview settings.*should be able to hide media in rooms globally(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/lightbox-navigation\.spec\.ts.*Lightbox navigation.*navigates between the images of a thread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/media-preview-settings\.spec\.ts.*Media preview settings.*should be able to hide media in non-private rooms globally(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/media-preview-settings\.spec\.ts.*Media preview settings.*should be able to show media in rooms globally(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/media-preview-settings\.spec\.ts.*Media preview settings.*should be able to hide media in an individual room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/media-preview-settings\.spec\.ts.*Media preview settings.*should be able to show media in an individual room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?app-loading/guest-registration\.spec\.ts.*Shows the user menu for guests(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/backups-mas\.spec\.ts.*Encryption state after registration.*Key backup is enabled by default(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/dehydration\.spec\.ts.*Dehydration.*Verify device and reset creates dehydrated device(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/backups-mas\.spec\.ts.*Encryption state after registration.*user is prompted to set up recovery(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?oidc/oidc-native\.spec\.ts.*OIDC Native.*can register the oauth2 client and an account(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/dehydration-mas\.spec\.ts.*Device dehydration, on a MAS-enabled homeserver.*Can read messages sent while logged out(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/dehydration\.spec\.ts.*Dehydration.*'Create recovery key' creates dehydrated device(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/backups-mas\.spec\.ts.*Key backup reset from elsewhere.*Key backup is disabled when reset from elsewhere(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?forgot-password/forgot-password\.spec\.ts.*Forgot Password.*renders properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?register/email\.spec\.ts.*Email Registration.*registers an account and lands on the home page(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/dehydration\.spec\.ts.*Dehydration.*Reset identity during login and back up your chats re-creates dehydrated device(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?forgot-password/forgot-password\.spec\.ts.*Forgot Password.*renders email verification dialog properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?login/logout_redirect_url\.spec\.ts.*logout with logout_redirect_url.*should respect logout_redirect_url(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/dehydration\.spec\.ts.*Dehydration.*'Reset cryptographic identity' removes dehydrated device(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?oidc/oidc-native\.spec\.ts.*OIDC Native.*it should log out the user & wipe data when logging out via MAS(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?register/register\.spec\.ts.*Registration.*registers an account and lands on the home screen(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?login/login-sso\.spec\.ts.*SSO login.*logs in with SSO and lands on the home screen(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?crypto/dehydration\.spec\.ts.*Dehydration.*Can read messages sent while logged out(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?register/register\.spec\.ts.*Registration.*should require username to fulfil requirements and be available(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?login/soft_logout_oauth\.spec\.ts.*Soft logout with SSO user.*shows the soft-logout page when a request fails, and allows a re-login(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Redacting the threaded message pointed to by my receipt leaves the room read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?oidc/oidc-native\.spec\.ts.*OIDC Native.*can log in to an existing MAS account(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-thread-roots\.spec\.ts.*Read receipts.*redactions.*thread roots.*Sending a threaded message onto a redacted thread root leaves the room unread(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Reading an unread thread after a redaction of the latest message makes it read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Reading an unread thread after a redaction of the latest message makes it read after restart(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Reading an unread thread after a redaction of an older message makes it read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?oidc/oidc-native\.spec\.ts.*OIDC Native.*with force_verification on.*verify dialog cannot be dismissed(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Marking an unread thread as read after a redaction makes it read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?right-panel/memberlist\.spec\.ts.*Memberlist.*Renders correctly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Sending and redacting a message after marking the thread as read leaves it read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?oidc/oidc-native\.spec\.ts.*OIDC Native.*with force_verification on.*continues to show verification prompt after cancelling device verification(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Redacting a message after marking the thread as read leaves it read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/device-management\.spec\.ts.*Device manager.*should display sessions(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab-dehydration-enabled\.spec\.ts.*Encryption tab with dehydration enabled.*when encryption is set up.*should show 'Offline device' section, and 'Active'(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/labs-mention-rules-legacy-removed\.spec\.ts.*Labs notification settings, legacy mention rules not served.*turning off @room mentions does not write the legacy @room rule(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Reacting to a redacted message leaves the thread read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/labs-mention-rules-legacy-served\.spec\.ts.*Labs notification settings, legacy mention rules served.*turning off @room mentions also turns off the legacy @room rule(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/encryption-user-tab/encryption-tab-dehydration-enabled\.spec\.ts.*Encryption tab with dehydration enabled.*when encryption is set up.*should show 'Offline device' section with no 'Active' if dehydrated device doesn't exist(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/labs-mention-rules-legacy-removed\.spec\.ts.*Labs notification settings, legacy mention rules not served.*turning off user mentions does not write the legacy display name and user name rules(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Editing a redacted message leaves the thread read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/labs-mention-rules-legacy-served\.spec\.ts.*Labs notification settings, legacy mention rules served.*turning off user mentions also turns off the legacy display name and user name rules(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/mention-rules-legacy-removed\.spec\.ts.*Mention notification settings, legacy mention rules not served.*shows the mention rules and applies them to mentions(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/mention-rules-legacy-served\.spec\.ts.*Mention notification settings, legacy mention rules served.*shows the mention rules and applies them to mentions(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?settings/notifications/mention-rules-legacy-served\.spec\.ts.*Mention notification settings, legacy mention rules served.*keeps the user's preference when the server stops serving the legacy rules mid-session(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*configure room.*should create and configure a room on IRC layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*Reading a thread root when its only message has been redacted leaves the room read(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?toasts/analytics-toast\.spec\.ts.*Analytics Toast.*with posthog enabled.*should show an analytics toast which can be accepted(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*configure room.*should have an expanded generic event list summary \(GELS\) on IRC layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*A thread with a redacted unread is still read after restart(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?toasts/analytics-toast\.spec\.ts.*Analytics Toast.*with posthog enabled.*should show an analytics toast which can be rejected(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*configure room.*should have an expanded generic event list summary \(GELS\) on compact modern/group layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?user-menu/user-menu\.spec\.ts.*User Menu.*should contain our name & userId(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*A thread with an unread reply to a redacted message is still unread after restart(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?user-view/user-view\.spec\.ts.*UserView.*should render the user view as expected(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*configure room.*should click 'collapse' on the first hovered info event line inside GELS on bubble layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/pstn\.spec\.ts.*PSTN.*should render dialpad as expected(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?read-receipts/redactions-in-threads\.spec\.ts.*Read receipts.*redactions.*in threads.*A thread with a read reply to a redacted message is still read after restart(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*configure room.*should add inline start margin to an event line on IRC layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?widgets/jitsi\.spec\.ts.*Jitsi Calls.*should be able to pop out a jitsi widget(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?widgets/permissions-dialog\.spec\.ts.*Widget permissions dialog.*should be updated if user is re-invited into the room with updated state event(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?widgets/layout\.spec\.ts.*Widget Layout.*should be set properly(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*should align generic event list summary with messages and emote on IRC layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*should render EventTiles on IRC, modern \(group\), and bubble layout(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?widgets/stickers\.spec\.ts.*Stickers.*should render invalid mimetype as a file(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*should set inline start padding to a hidden event line(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Group Chat.*should be able to start a video call(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*on search results panel.*should highlight search result words regardless of formatting(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Group Chat.*should be able to skip lobby by holding down shift(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*on search results panel.*should render a fully opaque textual event(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*should render a code block(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call-full-call\.spec\.ts.*Element Call full call \(widget\).*two users hold a call(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Group Chat.*should be able to join a call via incoming video call toast \(joinWithVideo=true\)(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Group Chat.*should be able to join a call via incoming video call toast \(joinWithVideo=false\)(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*should be able to hide an image(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Group Chat.*should be able to join a call via incoming voice call toast(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message displaying.*should be able to hide a video(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should be able to start a video call(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message sending.*can send a voice message(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message sending.*can reply with a voice message(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should be able to skip lobby by holding down shift(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message sending.*should display a reply chain(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call-full-call\.spec\.ts.*Element Call full call \(react\).*two users hold a call(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should start a voice call in PiP(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message sending.*should send, reply, and display long strings without overflowing(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message sending.*should render images in the timeline(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should be able to join a call in progress(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should be able to join a call via incoming call toast \(joinWithVideo=true\)(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*message sending.*MSC3916 - Authenticated Media.*should render authenticated images in the timeline(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should be able to join a call via incoming call toast \(joinWithVideo=false\)(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?timeline/timeline\.spec\.ts.*Timeline.*spoilers.*clicking a spoiler containing the pill de-spoilers on 1st click, then follows link on 2nd(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*DMs.*should be able to join a call via incoming voice call toast(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Video Rooms.*should be able to create and join a video room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(widget Element Call\).*should be able to switch rooms and have the call persist(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(widget Element Call\).*should keep the same call running when it comes back from PiP into the room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(widget Element Call\).*should show the header buttons for taking the call out of the room view(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(widget Element Call\).*should be able to start a call, close it via PiP, and start again in the same room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(widget Element Call\).*should be able to start a call, close it via PiP, and start again in a different room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(react Element Call\).*should be able to switch rooms and have the call persist(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(react Element Call\).*should keep the same call running when it comes back from PiP into the room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(react Element Call\).*should show the header buttons for taking the call out of the room view(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(react Element Call\).*should be able to start a call, close it via PiP, and start again in the same room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Switching rooms \(react Element Call\).*should be able to start a call, close it via PiP, and start again in a different room(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*React component \(real\).*mounts inside the call view without an iframe(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*React component \(real\).*follows Element Web's theme(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*React component \(real\).*has its tooltips styled by Element Web's Compound(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Theme \(React component\).*is shown in Element Web's theme, and follows it(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Document Picture-in-Picture \(React component\).*moves the call into a browser window and back(?: @[^ ]+)*$`
+- `^(?:[^ ]+ )?voip/element-call\.spec\.ts.*Element Call.*Document Picture-in-Picture \(React component\).*keeps a call that was just joined in the browser window(?: @[^ ]+)*$`

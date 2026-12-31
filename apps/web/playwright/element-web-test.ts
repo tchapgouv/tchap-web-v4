@@ -7,6 +7,7 @@ Please see LICENSE files in the repository root for full details.
 */
 
 import {
+    type BrowserContext,
     type ExpectMatcherState,
     type MatcherReturnType,
     type Page,
@@ -72,6 +73,41 @@ export function hideReleaseAnnouncements(config: Partial<Config>): Partial<Confi
     };
 }
 
+// :TCHAP: e2e — enable the Tchap homeserver-gated UI features that config.dev.json enables in
+// production (currently: the threads button). Without this the feature is off for the test
+// homeserver and every spec clicking it hangs waiting for a hidden button.
+function tchapE2eFeatures(config: Partial<Config>): Partial<Config> {
+    return {
+        ...config,
+        // tchap_features is a Tchap extension, absent from the upstream Config type
+        tchap_features: {
+            feature_thread: ["*"],
+            ...(config as { tchap_features?: Record<string, string[]> }).tchap_features,
+        },
+    } as Partial<Config>;
+}
+// end :TCHAP:
+
+// :TCHAP: e2e — pretend the content scanner reports every media as clean. No scanner service
+// exists in the test environment (the scanner URL defaults to the test homeserver), so without
+// this every media would stay in the "scanning" state and media tests would fail.
+async function mockContentScanner(context: BrowserContext): Promise<void> {
+    await context.route("**/_matrix/media_proxy/**", (route) => {
+        const pathname = new URL(route.request().url()).pathname;
+        if (pathname.includes("/scan")) {
+            return route.fulfill({
+                contentType: "application/json",
+                body: JSON.stringify({ clean: true, scanned: true }),
+            });
+        }
+        if (pathname.includes("/public_key")) {
+            return route.fulfill({ contentType: "application/json", body: JSON.stringify({ public_key: "test" }) });
+        }
+        return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
+    });
+}
+// end :TCHAP:
+
 type CombinedTestFixtures = PlaywrightTestArgs & TestFixtures;
 export type Fixtures = _Fixtures<CombinedTestFixtures, Services & WorkerOptions, CombinedTestFixtures>;
 export const test = base.extend<TestFixtures>({
@@ -111,10 +147,14 @@ export const test = base.extend<TestFixtures>({
         await routeConfigJson(
             context,
             homeserver.baseUrl,
-            hideReleaseAnnouncements(config),
+            // :TCHAP: enable Tchap UI features on top of the per-test config
+            hideReleaseAnnouncements(tchapE2eFeatures(config)),
             labsFlags,
             disablePresence,
         );
+
+        // :TCHAP: mock the content scanner so media tests behave as upstream
+        await mockContentScanner(context);
 
         // Firefox and WebKit block service workers (see playwright.config.ts), so Element shows a
         // "Failed to load service worker" toast, which can cover whatever the test clicks next.

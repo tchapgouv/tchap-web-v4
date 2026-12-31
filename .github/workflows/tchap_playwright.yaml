@@ -1,0 +1,192 @@
+# Manually run a subset of the Playwright e2e tests (e.g. a single spec file)
+# against a fresh Tchap build, sharded across parallel jobs like element-web's
+# build-and-test.yaml.
+#
+# Usage: Actions -> "Tchap Playwright e2e" -> Run workflow
+#   project:     Playwright project (default Chrome)
+#   grep:        optional --grep title filter
+#   shard_count: number of parallel shards (default 4; 1 disables sharding)
+name: Tchap Playwright e2e
+on:
+    workflow_dispatch:
+        inputs:
+            project:
+                description: "Playwright project"
+                required: true
+                type: choice
+                options: [Chrome, Firefox, WebKit, Dendrite, Pinecone]
+                default: Chrome
+            shard_count:
+                description: "Number of parallel shards (default 4; 1 disables sharding)"
+                required: false
+                type: string
+                default: "5"
+    pull_request:
+        types: [opened, synchronize, reopened]
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+    cancel-in-progress: true
+
+env:
+    # These must be set for fetchdep.sh to get the right branch
+    REPOSITORY: ${{ github.repository }}
+    PR_NUMBER: ${{ github.event.pull_request.number }}
+
+jobs:
+    build:
+        name: "Build Tchap webapp"
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+            - name: pnpm cache
+              uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+              with:
+                  node-version: "lts/*"
+                  cache: "pnpm"
+
+            - name: Install Dependencies
+              run: "pnpm install --frozen-lockfile"
+
+            - name: "Copy the config file at the right place"
+              working-directory: apps/web
+              run: "cp config.dev.json config.json"
+
+            - name: Build
+              working-directory: apps/web
+              env:
+                  CI_PACKAGE: true
+              run: "VERSION=$(scripts/get-version-from-git.sh) pnpm run build"
+
+            - name: Upload build in artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: webapp
+                  path: apps/web/webapp
+                  retention-days: 1
+
+    playwright:
+        name: "Run Playwright tests [${{ matrix.runner }}/${{ inputs.shard_count || 5 }}] [${{ inputs.project || 'Chrome' }}]"
+        needs: build
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                runner: [1, 2, 3, 4, 5]
+        env:
+            # Like element-web: N parallel runners on PRs, 1 on schedule/cron
+            NUM_RUNNERS: ${{ inputs.shard_count || 5 }}
+            SHARD: ${{ format('{0}/{1}', matrix.runner, inputs.shard_count || 5) }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+            - name: pnpm cache
+              uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+              with:
+                  node-version: "lts/*"
+                  cache: "pnpm"
+
+            - name: Install Dependencies
+              run: "pnpm install --frozen-lockfile"
+
+            - name: 📥 Download webapp artifact
+              uses: actions/download-artifact@v4
+              with:
+                  name: webapp
+                  path: apps/web/webapp
+
+            - name: Setup playwright
+              uses: ./.github/actions/setup-playwright
+              with:
+                  needs-webkit: ${{ inputs.project == 'WebKit' }}
+                  write-cache: true
+
+            - name: Run Playwright tests
+              working-directory: apps/web
+              env:
+                  # inputs.* are empty on push events: fall back to the dispatch defaults
+                  TEST_PATH: 'playwright/e2e'
+                  PLAYWRIGHT_PROJECT: ${{ inputs.project || 'Chrome' }}
+              run: |
+                  # Shard across the matrix runners, like element-web's vitest job
+                  pnpm test:playwright --trace=off --reporter=blob --shard=${SHARD} --project=${PLAYWRIGHT_PROJECT} -- ${TEST_PATH}
+
+            - name: Upload blob report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  # Include run id + attempt so the merge job can download exactly the
+                  # blobs produced by this CI trigger (and no stale ones from re-runs).
+                  name: blob-report-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.runner }}-${{ inputs.project || 'Chrome' }}
+                  path: apps/web/blob-report
+                  retention-days: 1
+                  # The blob reporter only writes blob-report/ once the run starts; a missing
+                  # directory means the run aborted early and must fail the shard loudly.
+                  if-no-files-found: error
+
+    merge-reports:
+        name: Merge blob reports
+        needs: [playwright]
+        if: always()
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+            - name: pnpm cache
+              uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+              with:
+                  node-version: "lts/*"
+                  cache: "pnpm"
+                  cache-dependency-path: pnpm-lock.yaml
+
+            - name: Install Dependencies
+              run: "pnpm install --frozen-lockfile"
+
+            - name: Download blob reports from GitHub Actions Artifacts
+              uses: actions/download-artifact@v4
+              with:
+                  # Only the blob reports uploaded by this run/attempt (see the upload name).
+                  pattern: blob-report-${{ github.run_id }}-${{ github.run_attempt }}-*
+                  run-id: ${{ github.run_id }}
+                  path: apps/web/all-blob-reports
+                  merge-multiple: true
+
+            # download-artifact only warns when the pattern matches nothing, so make what
+            # was actually downloaded visible in the log.
+            - name: List downloaded blob reports
+              working-directory: apps/web
+              run: find all-blob-reports -maxdepth 2 2>/dev/null || echo "::warning::all-blob-reports missing or empty"
+
+            # On failure, print the new exclusions (patterns + changelog section) in the
+            # log as a copy-paste block instead of opening a PR. Nothing is written to disk.
+            # Runs BEFORE merge-reports: the script reads the blob zips, and merge-reports
+            # extracts loose .jsonl files into the same directory.
+            - name: Show new exclusions to copy-paste
+              if: needs.playwright.result == 'failure'
+              working-directory: apps/web
+              run: node playwright/e2e/tchap/updateExcludedElementTests.ts --print --blob-dir=all-blob-reports
+
+            # Merge whenever at least one shard produced a blob report, success or failure.
+            - name: Merge into HTML Report
+              working-directory: apps/web
+              if: always()
+              run: |
+                  if ! find all-blob-reports -type f -name '*.zip' 2>/dev/null | grep -q .; then
+                      echo "::warning::No blob reports downloaded; skipping HTML merge"
+                      exit 0
+                  fi
+                  pnpm playwright merge-reports --reporter=html ./all-blob-reports
+
+            - name: Upload HTML report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: html-report
+                  path: playwright-report
+                  retention-days: 14
+                  if-no-files-found: warn
+
+            - name: Check status of tests
+              if: needs.playwright.result != 'success'
+              run: exit 1

@@ -19,3 +19,10 @@
 
 # File from translations checkin scripts.
 modules/tchap-translations/tmp/*
+
+# :TCHAP:
+# created for pasting generated blob report locally in playwright tests and used to update excludedTests
+/all-blob-reports
+# generated  with merge-reports
+/playwright-report
+# end :TCHAP:

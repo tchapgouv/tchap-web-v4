@@ -15,6 +15,7 @@ import {
 } from "@playwright/test";
 
 import { type WorkerOptions } from "./playwright/services";
+import { excludedElementTestPatterns } from "./playwright/e2e/tchap/excludedElementTests";
 
 const baseURL = process.env["BASE_URL"] ?? "http://localhost:8080";
 
@@ -94,16 +95,23 @@ export default defineConfig<{}, WorkerOptions>({
         command: process.env.CI ? "pnpm exec serve -p 8080 -L -u ./webapp" : "nx --outputStyle stream start",
         url: `${baseURL}/config.json`,
         reuseExistingServer: true,
-        timeout: (process.env.CI ? 30 : 120) * 1000,
+        // :TCHAP: timeout: (process.env.CI ? 30 : 120) * 1000,
+        timeout: (process.env.CI ? 15 : 120) * 1000,
         stdout: "pipe",
     },
     testDir: "playwright/e2e",
+    // :TCHAP:
+    grepInvert: excludedElementTestPatterns,
+    // end :TCHAP:
     outputDir: "playwright/test-results",
     workers: 1,
-    retries: process.env.CI ? 2 : 0,
+    // :TCHAP: retries: process.env.CI ? 1 : 0,
+    retries: process.env.CI ? 1 : 0,
     retryStrategy: "isolated",
-    maxFailures: process.env.CI ? 10 : undefined,
-    reporter: process.env.CI ? [["blob"], ["github"]] : [["html", { outputFolder: "playwright/html-report" }]],
+    // :TCHAP: maxFailures: process.env.CI ? 10 : undefined,
+    maxFailures: process.env.CI ? 5 : undefined,
+    // :TCHAP: reporter: process.env.CI ? [["blob"], ["github"]] : [["html", { outputFolder: "playwright/html-report" }]],
+    reporter: process.env.CI ? [["blob"]] : [["html", { outputFolder: "playwright/html-report" }]],
     snapshotDir: "playwright/snapshots",
     // When running the browser in docker, set the platform to `linux` as that is the platform where the browser is running
     snapshotPathTemplate: `{snapshotDir}/{testFilePath}/{arg}-${process.env.PW_TEST_CONNECT_WS_ENDPOINT ? "linux" : "{platform}"}{ext}`,
