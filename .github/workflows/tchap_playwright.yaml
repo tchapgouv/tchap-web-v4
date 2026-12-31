@@ -67,7 +67,7 @@ jobs:
                   retention-days: 1
 
     playwright:
-        name: "Run Playwright tests [${{ matrix.runner }}/${{ inputs.shard_count || 4 }}] [${{ inputs.project || 'Chrome' }}]"
+        name: "Run Playwright tests [${{ matrix.runner }}/${{ inputs.shard_count || 5 }}] [${{ inputs.project || 'Chrome' }}]"
         needs: build
         runs-on: ubuntu-latest
         strategy:
@@ -109,10 +109,8 @@ jobs:
                   TEST_PATH: 'playwright/e2e'
                   PLAYWRIGHT_PROJECT: ${{ inputs.project || 'Chrome' }}
               run: |
-                  args=("${TEST_PATH}" "--project=${PLAYWRIGHT_PROJECT}")
                   # Shard across the matrix runners, like element-web's vitest job
-                  args+=("--shard=${SHARD}")
-                  pnpm test:playwright -- "${args[@]}" --trace=off --reporter=blob
+                  pnpm test:playwright --trace=off --reporter=blob --shard=${SHARD} --project=${PLAYWRIGHT_PROJECT} -- ${TEST_PATH}
 
             - name: Upload blob report
               if: always()
