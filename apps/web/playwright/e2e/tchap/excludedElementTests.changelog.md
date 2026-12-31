@@ -6,6 +6,8 @@ Removed 3 spotlight PublicRooms patterns (`should find known/unknown public room
 
 Removed 13 media patterns verified passing locally with the content-scanner route mock (`playwright/element-web-test.ts`): audio-player ×3 (`should play an audio file`, `should support downloading an audio file`, thread reply), composer CIDER/RTE `can paste a file` (+ in a thread, + Control+Enter-only-send), `modules/composer` custom uploader, `modules/custom-component` allow/disallow downloading media ×2, `threads` send files ×3 + voice messages, `timeline` hide a video + reply with a voice message.
 
+Removed 40 thread-related patterns (read-receipts ×33, threads-activity-centre ×6, threads.spec ×1) verified passing locally (131/134): the served e2e config now sets `tchap_features.feature_thread: ["*"]` like `config.dev.json` (`tchapE2eFeatures` in `playwright/element-web-test.ts`), which un-hides the room-header Threads button that `TchapUIFeature.isFeatureActiveForHomeserver("feature_thread")` gates. Still excluded: 2 read-receipts tests with real assertion failures.
+
 ## 2026-12-30 — `5734841d7b` TCHAP: fix tchap playwright CI path, update exclusion script to read blob report — branch `adapt-e2e-tests-element`
 
 Rebuilt from blob reports (all-blob-reports): all @screenshot tests are now covered by the single tag pattern `(?:^| )@screenshot(?: @[^ ]+)*$` (245 failed screenshot tests); Content-scanner tests removed because added fixture to fix failing tests and mock scanner

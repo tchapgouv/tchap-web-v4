@@ -73,6 +73,21 @@ export function hideReleaseAnnouncements(config: Partial<Config>): Partial<Confi
     };
 }
 
+// :TCHAP: e2e — enable the Tchap homeserver-gated UI features that config.dev.json enables in
+// production (currently: the threads button). Without this the feature is off for the test
+// homeserver and every spec clicking it hangs waiting for a hidden button.
+function tchapE2eFeatures(config: Partial<Config>): Partial<Config> {
+    return {
+        ...config,
+        // tchap_features is a Tchap extension, absent from the upstream Config type
+        tchap_features: {
+            feature_thread: ["*"],
+            ...(config as { tchap_features?: Record<string, string[]> }).tchap_features,
+        },
+    } as Partial<Config>;
+}
+// end :TCHAP:
+
 // :TCHAP: e2e — pretend the content scanner reports every media as clean. No scanner service
 // exists in the test environment (the scanner URL defaults to the test homeserver), so without
 // this every media would stay in the "scanning" state and media tests would fail.
@@ -132,7 +147,8 @@ export const test = base.extend<TestFixtures>({
         await routeConfigJson(
             context,
             homeserver.baseUrl,
-            hideReleaseAnnouncements(config),
+            // :TCHAP: enable Tchap UI features on top of the per-test config
+            hideReleaseAnnouncements(tchapE2eFeatures(config)),
             labsFlags,
             disablePresence,
         );
